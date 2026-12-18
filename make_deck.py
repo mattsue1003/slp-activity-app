@@ -103,6 +103,23 @@ def table(head_cells, rows, cls="adj", colors=None):
     trs = "".join("<tr>" + "".join(f'<td style="--c:var(--{colors[i % len(colors)]})">{c}</td>' if j == 0 else f"<td>{c}</td>" for j, c in enumerate(r)) + "</tr>" for i, r in enumerate(rows))
     return f'<div class="tbl grow"><table class="{cls}"><tr>{th}</tr>{trs}</table></div>'
 
+DECK = "https://mattsue1003.github.io/slp-activity-app/"
+REPO = "https://github.com/mattsue1003/slp-activity-app/tree/main/apps"
+def exa(key, href, title, desc):
+    return (f'<a class="ex" href="{href}" target="_blank" rel="noopener"><div class="ph"><img src="img/ex/{key}.jpg" alt="{esc(title)} 畫面" loading="lazy"></div>'
+            f'<div class="row"><span><b>{esc(title)}</b><small>{esc(desc)}</small></span><img class="q" src="img/qr/{key}.svg" alt="{esc(title)} QR code"></div></a>')
+def embed(title, c, eyebrow, h2, src, qr, items, extra, qtitle="開新分頁玩", qsub="手機掃 QR，或點這裡"):
+    lis = "".join(f"<li>{i}</li>" for i in items)
+    href = src if src.startswith("http") else DECK + src
+    return slide(title, c, eyebrow, h2, f'''  <div class="embed">
+    <iframe src="{src}" title="{esc(title)}" loading="lazy" allow="fullscreen"></iframe>
+    <aside>
+      {qrbtn(href, qr, qtitle, qsub)}
+      <ol class="ol" style="font-size:16.5px;gap:8px">{lis}</ol>
+      {extra}
+    </aside>
+  </div>''')
+
 S = []
 
 # ───────── 1 封面
@@ -192,10 +209,24 @@ table(["你觀察到的", "可能的原因", "可以怎麼做"], [
     ["伸手又縮回來", "不喜歡黏黏的觸感", "換成磁鐵、魔鬼氈，或先把貼紙撕一半"],
 ], colors=["blue", "amber", "mag", "green"]) + note("mag", "重點", "<b>先觀察、再調整。</b>這張表的右邊那一欄，就是下一段要講的「活動分級」。")))
 
+S.append(slide("體驗站①：先玩三個網頁教案，再拆它", "blue", '第一段　體驗站①<span class="time">8 分鐘</span>', "體驗站①：拿出手機，先當孩子玩一個，再拆它",
+'<div class="exgrid" style="--m:3;flex:1">' + "".join(ex(*i) for i in [
+    ("something-strange", "哪裡怪怪的", "找出圖裡不合理的地方，再說為什麼"),
+    ("emotion-bear-class", "熊熊心情教室", "看熊臉辨識情緒，有語音"),
+    ("sticker-creation", "標籤貼紙畫生成器", "圓點貼紙貼出圖畫，三段難度"),
+]) + "</div>" +
+note("blue", "玩完回答三題", "① 玩一題要做哪幾個步驟？　② 哪一步對孩子要求最高，是六個面向的哪一個？　③ 你會先調哪裡？<b>下一頁起可以投影一起玩。</b>")))
+S.append(embed("體驗：哪裡怪怪的", "blue", "第一段　體驗站①　投影一起玩", "一起玩：哪裡怪怪的？找到了，還要說得出為什麼", GH + "something-strange/", "something-strange",
+    ["先找出不合理的地方（視覺搜尋）", "再說「為什麼怪」（語言表達、因果）", "同一張圖，兩種難度的要求"], note("blue", "拆拆看", "孩子找得到但說不出來，卡在哪一個面向？")))
+S.append(embed("體驗：熊熊心情教室", "blue", "第一段　體驗站①　投影一起玩", "一起玩：熊熊心情教室，從表情到「什麼時候會這樣」", GH + "emotion-bear-class/", "emotion-bear-class",
+    ["共 9 站，挑一兩站玩就好", "看臉 → 說名稱 → 連到情境", "注意它怎麼給提示、怎麼結束"], note("blue", "拆拆看", "這一站的語言要求是指認、命名，還是敘述？")))
+S.append(embed("體驗：標籤貼紙畫生成器", "blue", "第一段　體驗站①　投影一起玩", "一起玩：標籤貼紙畫，跟你們的點點貼是同一種活動", GH + "sticker-creation/", "sticker-creation",
+    ["選圖案，切換三種玩法、三段難度", "印出來就是手作教具", "看它怎麼把「難度」做成選項"], note("blue", "拆拆看", "它轉了哪幾個旋鈕？點的大小、數量，還是有沒有顏色提示？")))
+
 S.append(slide("實作①：分析自己的一個教案", "blue", '第一段　實作①<span class="time">10 分鐘</span>', "實作①：拿一個你正在用的手作教案，拆開來看",
 '''  <div class="cols" style="--n:2;gap:22px">
     <ul class="check">
-      <li><label><input type="checkbox" id="p1"><span><b>選一個教案</b><br><small class="muted">最近帶過、有一個孩子卡住的那一個。</small></span></label></li>
+      <li><label><input type="checkbox" id="p1"><span><b>選一個教案</b><br><small class="muted">最近帶過的手作教案，或剛剛玩的那個網頁教案。</small></span></label></li>
       <li><label><input type="checkbox" id="p2"><span><b>寫出 5–8 個步驟</b><br><small class="muted">一個步驟一個動作，從坐下到收拾。</small></span></label></li>
       <li><label><input type="checkbox" id="p3"><span><b>每一步寫需要的能力</b><br><small class="muted">用六個面向想，寫最重要的一兩個就好。</small></span></label></li>
       <li><label><input type="checkbox" id="p4"><span><b>圈出卡關的那一步</b><br><small class="muted">想一個孩子，他是在哪一步停下來的？</small></span></label></li>
@@ -344,6 +375,30 @@ S.append(slide("為什麼把手作教案變成 App", "green", "第三段　手�
   </div>
 ''' + note("green", "建議的順序", "<b>繪本共讀 → 手作操作 → App 練習和換題目 → 回到實物和生活。</b>App 是其中一站，不是全部。")))
 
+
+S.append(slide("體驗站②：五個示範 App，每個都是三關", "green", '第三段　體驗站②<span class="time">10 分鐘</span>', "體驗站②：五個示範 App，都從你們的手作教案變來的",
+'<div class="exgrid" style="--m:5;flex:1">' + "".join(exa(*i) for i in [
+    ("app-demo", DECK + "demo.html", "毛毛蟲吃水果", "配對 → 聽指令 → 排順序"),
+    ("app-cups", DECK + "apps/cups.html", "疊疊杯", "排序：3、4、5 個杯子"),
+    ("app-sort", DECK + "apps/sort.html", "放進哪一個籃子", "分類：2 類、3 類、很像的 3 類"),
+    ("app-clue", DECK + "apps/clue.html", "猜猜我是誰", "線索：越給越少"),
+    ("app-dots", DECK + "apps/dots.html", "聖誕點點貼", "一對一 → 顏色 → 數量"),
+]) + "</div>" +
+'<div class="noterow" style="--k:2">' + note("green", "每人挑兩個玩", "三關都玩到結束畫面。記下：<b>第 1 關到第 3 關，它只改了哪一個旋鈕？</b>") +
+note("amber", "都可以拿去改", f"五個都是單一檔案，{A(REPO, '下載程式檔')}，交給 AI 換題目就是你的 App。") + "</div>"))
+S.append(embed("示範 App：疊疊杯", "green", "第三段　體驗站②　排序機制", "疊疊杯：從最大的開始疊，每一關多一個杯子", "apps/cups.html", "app-cups",
+    ["<b>手作原型</b>　疊疊杯", "<b>旋鈕</b>　數量：3 → 4 → 5 個", "<b>語言</b>　大、小、最大、還要、高高"],
+    prompt("做出這個 App 的指令", "用 Canvas 做平板小遊戲「疊疊杯」：4–6 歲自閉症兒童，老師陪玩。畫面下方有幾個大小、顏色不同的杯子，孩子從最大的開始依序點，點對的杯子會疊到上方的塔。分三關：3 個、4 個、5 個杯子，每關 3 題。點錯不扣分，只說「找更大的」。不計時、可關聲音、有完成畫面。繁體中文。")))
+S.append(embed("示範 App：放進哪一個籃子", "green", "第三段　體驗站②　組合（分類）機制", "放進哪一個籃子：類別越來越多、越來越像", "apps/sort.html", "app-sort",
+    ["<b>手作原型</b>　切水果玩具、玩具車", "<b>旋鈕</b>　類別：2 類 → 3 類 → 水果／蔬菜／點心", "<b>語言</b>　類別名稱、「這是吃的」"],
+    prompt("做出這個 App 的指令", "用 Canvas 做平板小遊戲「放進哪一個籃子」：畫面中間出現一個表情符號物品，下方有籃子，孩子點正確的籃子。第 1 關分「吃的／車子」，第 2 關加「動物」，第 3 關分「水果／蔬菜／點心」，每關 6 題。答錯的籃子變淡可再選，不扣分、不計時、可關聲音。繁體中文。")))
+S.append(embed("示範 App：猜猜我是誰", "green", "第三段　體驗站②　線索機制", "猜猜我是誰：線索越給越少，選項越來越多", "apps/clue.html", "app-clue",
+    ["<b>手作原型</b>　昆蟲觸感手作、觸摸書", "<b>旋鈕</b>　提示：三個全給 → 一個一個給 → 只給一個", "<b>語言</b>　聽懂描述、推測；第 3 關換孩子出題"],
+    prompt("做出這個 App 的指令", "用 Canvas 做平板小遊戲「猜猜我是誰」：題目是昆蟲和小動物，每個有 3 個第一人稱線索（例如「我有八隻腳」）。第 1 關三個線索全部顯示、2 選 1；第 2 關先給一個，按「再給一個線索」才多一個、3 選 1；第 3 關只給一個線索、4 選 1。線索要朗讀，有「再聽一次」。答錯不扣分。繁體中文。")))
+S.append(embed("示範 App：聖誕點點貼", "green", "第三段　體驗站②　一對一對應", "聖誕點點貼：每一關只多一個要求", "apps/dots.html", "app-dots",
+    ["<b>手作原型</b>　聖誕點點貼紙畫", "<b>旋鈕</b>　要求：貼滿 → 指定顏色 → 指定數量", "<b>語言</b>　顏色、數數、「貼好了」"],
+    prompt("做出這個 App 的指令", "用 Canvas 做平板小遊戲「聖誕點點貼」：一棵聖誕樹上有虛線圓圈，點圓圈就貼上一個貼紙並唸出數到幾。第 1 關每個圈圈貼一個（3–5 個）；第 2 關要先選顏色，只能貼指定的顏色；第 3 關有 8 個圈圈，只貼指定的數量，貼好按「貼好了」，可以點一下拿掉。不計時、不扣分、可關聲音。繁體中文。")))
+
 S.append(slide("三條路線：現成模板、AI 做專屬 App、改別人做好的", "green", "第三段　手作教案變 App　三條路線", "三條路線：從最簡單的開始",
 '''  <div class="route r3">
     <div class="box" style="--c:var(--blue)"><h3>路線 A　一題多玩</h3><span class="sub">現成遊戲模板　約 5 分鐘</span>
@@ -353,7 +408,7 @@ S.append(slide("三條路線：現成模板、AI 做專屬 App、改別人做好
       <ul><li>用說的、打字的，描述玩法和三個關卡</li><li>提示和回饋照你的教案設計</li><li>追問修改，發布成連結</li></ul>
       <p class="fit"><b>適合</b>　模板沒有的玩法、特定孩子的提示方式。</p></div>
     <div class="box" style="--c:var(--green)"><h3>路線 C　改別人做好的</h3><span class="sub">教案知識庫　回家慢慢試</span>
-      <ul><li>430 則教案可搜尋，兒童適用的有 146 則</li><li><b>下載程式檔</b>，交給 AI 改成自己的題目</li><li>不用從零開始</li></ul>
+      <ul><li>430 則教案可搜尋，兒童適用的有 146 則</li><li><b>下載程式檔</b>，交給 AI 改成自己的題目</li><li>今天的五個示範 App 也能下載來改</li></ul>
       <p class="fit"><b>適合</b>　看到喜歡的教案，想換成自己的主題。</p></div>
   </div>
 ''' + note("amber", "三條都會用到今天前半段", "不管哪一條，<b>題目是什麼、分成幾關、每關多難</b>，都來自你的活動分析和分級。")))
@@ -418,7 +473,7 @@ S.append(slide("路線 B 先玩一下：示範 App「毛毛蟲吃水果」", "ma
 f'''  <div class="embed">
     <iframe src="demo.html" title="示範 App：毛毛蟲吃水果" loading="lazy"></iframe>
     <aside>
-      <a class="qrbtn" style="grid-template-columns:1fr" href="demo.html" target="_blank" rel="noopener"><span>開新分頁玩 ↗<small>投影時點這裡放大</small></span></a>
+      {qrbtn(DECK + "demo.html", "app-demo", "開新分頁玩", "手機掃 QR，或點這裡")}
       <ol class="ol" style="font-size:17.5px;gap:9px">
         <li><b>第 1 關</b>　看著範例，2 選 1 找一樣的</li>
         <li><b>第 2 關</b>　聽指令，3 選 1；有「給我提示」</li>
@@ -636,17 +691,17 @@ def idx(title):
         if f'data-title="{esc(title)}"' in s: return i + 1
     raise KeyError(title)
 ag = [("mag", "開場", "三個常見的卡關、你們帶過的活動", "8′", "你們已經在做的事，和三個常見的卡關"),
-      ("blue", "活動分析", "拆步驟、看需求、找卡關點＋實作①", "25′", "活動分析是什麼"),
+      ("blue", "活動分析", "拆步驟、看需求｜體驗站①：玩三個網頁教案再拆它＋實作①", "25′", "活動分析是什麼"),
       ("mag", "活動分級", "能力階梯、四大機制、八個旋鈕、三個級別＋實作②", "25′", "活動分級是什麼"),
-      ("blue", "路線 A　一題多玩", "AI 出題組，現成模板換玩法", "10′", "路線 A 先玩一下：一題多玩"),
-      ("mag", "路線 B、C　AI 做專屬 App", "六要素指令、Gemini Canvas、發布；教案知識庫下載來改", "20′", "路線 B 先玩一下：示範 App「毛毛蟲吃水果」"),
+      ("green", "體驗站②＋路線 A", "玩五個示範 App；一題多玩：AI 出題組、換玩法", "15′", "路線 A 先玩一下：一題多玩"),
+      ("mag", "路線 B、C　AI 做專屬 App", "六要素指令、Gemini Canvas、發布；教案知識庫下載來改", "15′", "路線 B 先玩一下：示範 App「毛毛蟲吃水果」"),
       ("green", "實作③　手作教案變 App", "兩人一組做出來、交換試玩、分享連結", "25′", "實作③：把一個手作教案變成 App"),
       ("sky", "收尾", "檢查清單、提示詞庫、設計單、更多教案", "7′", "帶到協會之前的檢查清單")]
 links = "".join(f'<a href="#s{idx(t)}"><span class="no" style="--c:var(--{c})">{i}</span><span><strong>{a}</strong><small>{b}</small></span><em>{m}</em></a>'
                 for i, (c, a, b, m, t) in enumerate(ag))
 S[S.index("@@AGENDA@@")] = f'''<section class="slide" data-title="今天的地圖">
   <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>今天的地圖　120 分鐘</div>
-  <h2>前半堂學會拆和調，後半堂動手做出 App</h2>
+  <h2>少講多做：先玩、再拆、再調，最後自己做出 App</h2>
   <nav class="agenda" aria-label="課程地圖" style="flex:1;align-content:space-evenly">{links}</nav>
   <div class="learn"><span>上完課你會：拆解一個教案的步驟和需求</span><span>把同一個活動分成三個級別</span><span>用 AI 把手作教案做成可以分享的 App</span></div>
 </section>

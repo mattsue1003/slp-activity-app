@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>聖誕點點貼｜示範 App（三關分級）</title>
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:#F6F2E8;color:#2B2A28;display:flex;flex-direction:column;user-select:none}
+header{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:2px solid #E4DCCB;background:#FFFDF8}
+header b{font-size:clamp(18px,3.2vmin,26px)}header .sp{flex:1}
+button{font:inherit;cursor:pointer;border:2px solid #2B2A28;background:#fff;border-radius:14px;padding:8px 16px;font-weight:700;font-size:clamp(15px,2.6vmin,20px);color:inherit}
+button:focus-visible{outline:4px solid #3B64A0;outline-offset:2px}
+.lv button.on{background:#2B2A28;color:#fff}
+main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:2vmin 3vmin;gap:2vmin;text-align:center}
+.steps{display:flex;gap:10px}
+.steps i{width:clamp(18px,3.4vmin,30px);height:clamp(18px,3.4vmin,30px);border-radius:50%;border:2px solid #B9B09C;background:#fff}
+.steps i.ok{background:#F2C14E;border-color:#C9962B}.steps i.now{border-color:#2B2A28;border-width:3px}
+.ask{font-size:clamp(24px,5.2vmin,50px);font-weight:900;line-height:1.35}
+.ask small{display:block;font-size:.5em;font-weight:700;color:#6B665C;margin-top:.3em}
+.opts{display:flex;gap:3vmin;justify-content:center;align-items:flex-end;flex-wrap:wrap;width:100%}
+.opt{font-size:clamp(54px,13vmin,130px);line-height:1;width:min(22vw,28vmin);aspect-ratio:1;display:grid;place-items:center;background:#fff;border:4px solid #2B2A28;border-radius:26px;padding:0;position:relative;transition:opacity .4s,transform .2s}
+.opt .cap{position:absolute;left:0;right:0;bottom:5%;font-size:clamp(14px,2.8vmin,24px);font-weight:900}
+.opt.no{opacity:.25;pointer-events:none}.opt.yes{border-color:#3F8A5B;background:#E5F3E9;transform:scale(1.06)}
+.opt.hint{border-color:#3B64A0;box-shadow:0 0 0 8px #CFDCF0}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;align-items:center}
+.msg{min-height:1.5em;font-size:clamp(20px,4vmin,38px);font-weight:900;color:#3F8A5B}
+.end{font-size:clamp(28px,6vmin,60px);font-weight:900;line-height:1.5}.end .stars{font-size:1.3em;letter-spacing:.1em}
+.big{font-size:clamp(70px,16vmin,160px);line-height:1;background:#fff;border:3px dashed #B9B09C;border-radius:24px;padding:1.2vmin 4vmin}
+footer{padding:8px 16px;font-size:13px;color:#6B665C;text-align:center;border-top:1px solid #E4DCCB}
+.tree{position:relative;width:min(60vw,52vmin);aspect-ratio:1/1.05;background:#3F8A5B;clip-path:polygon(50% 0,100% 88%,60% 88%,60% 100%,40% 100%,40% 88%,0 88%)}
+.wrap{position:relative;width:min(60vw,52vmin);aspect-ratio:1/1.05}
+.wrap .tree{position:absolute;inset:0;width:auto}
+.dot{position:absolute;width:13%;aspect-ratio:1;border-radius:50%;border:4px dashed #fff;background:rgba(255,255,255,.25);padding:0;transform:translate(-50%,-50%)}
+.dot.on{border-style:solid;border-color:#2B2A28;background:var(--k)}
+.pal button{width:clamp(48px,9vmin,84px);aspect-ratio:1;border-radius:50%;padding:0;background:var(--k)}
+.pal button.on{box-shadow:0 0 0 6px #2B2A28}
+@media (max-height:560px){.ask small{display:none}footer{display:none}main{gap:1vmin;padding:1vmin 2vmin}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<header><b>🎄 聖誕點點貼</b><span class="sp"></span><span class="lv" id="lv"></span><button id="snd" aria-pressed="true">🔊 聲音開</button></header>
+<main id="app"></main>
+<footer>示範 App：一對一對應 → 顏色 → 數量；每一關只多一個要求。沒有計時、答錯不扣分、聲音可以關。</footer>
+<script>
+const LV=["第 1 關　每個圈圈貼一個","第 2 關　貼指定的顏色","第 3 關　貼指定的數量"], N=3, app=document.getElementById('app');
+let lv=0,q=0,sound=true;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function say(t){ if(!sound||!('speechSynthesis' in window))return; try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-TW';u.rate=.85;speechSynthesis.speak(u)}catch(e){} }
+function head(){ return '<div class="steps">'+Array.from({length:N},(_,i)=>`<i class="${i<q?'ok':i===q?'now':''}"></i>`).join('')+'</div>' }
+function nav(){ document.getElementById('lv').innerHTML=LV.map((t,i)=>`<button class="${i===lv?'on':''}" data-l="${i}" aria-label="${t}">${i+1}</button>`).join(' ');
+  document.querySelectorAll('#lv button').forEach(b=>b.onclick=()=>{lv=+b.dataset.l;q=0;next()}) }
+function next(){ nav(); if(q>=N) return finish(); round(lv) }
+function done(text,wait){ const m=document.getElementById('msg'); if(m) m.textContent=text||'答對了！'; say(text||'答對了'); q++; setTimeout(next,wait||1600) }
+function finish(){
+  app.innerHTML=`<div class="end"><div class="stars">⭐⭐⭐</div>${LV[lv].split('　')[0]}完成了！</div>
+  <div class="row"><button id="re">再玩一次</button>${lv<LV.length-1?'<button id="up">下一關 →</button>':''}<button id="stop">結束，收平板</button></div>`;
+  say('完成了，你好棒');
+  document.getElementById('re').onclick=()=>{q=0;next()};
+  if(lv<LV.length-1) document.getElementById('up').onclick=()=>{lv++;q=0;next()};
+  document.getElementById('stop').onclick=()=>{app.innerHTML='<div class="end">今天玩完了 👋<br><span style="font-size:.6em;color:#6B665C">把平板交給老師，回到教具</span></div><div class="row"><button onclick="q=0;lv=0;next()">重新開始</button></div>'} }
+document.getElementById('snd').onclick=e=>{sound=!sound;e.currentTarget.textContent=sound?'🔊 聲音開':'🔇 聲音關';e.currentTarget.setAttribute('aria-pressed',sound);if(!sound&&window.speechSynthesis)speechSynthesis.cancel()};
+const POS=[[50,22],[40,40],[60,40],[32,58],[50,58],[68,58],[24,76],[42,76],[58,76],[76,76]];
+const COL={紅色:'#D94B4B',黃色:'#F2D54E',藍色:'#4C7BC9'};
+function round(l){ const names=Object.keys(COL); let cur=names[0], target, need, slots;
+  if(l===0){ slots=3+q; need=slots; target=null }
+  else if(l===1){ slots=4+q; need=slots; target=shuffle(names)[0]; cur=null }
+  else { slots=8; need=[3,5,6][q%3]; target=null }
+  const pos=shuffle(POS).slice(0,slots);
+  const ask=l===0?'每個圈圈貼一個貼紙':l===1?`全部貼「${target}」的貼紙`:`只貼 ${need} 個，貼好按「貼好了」`;
+  app.innerHTML=head()+`<div class="ask">${ask}<small>${LV[l]}</small></div>
+   <div class="wrap"><div class="tree"></div>${pos.map((p,i)=>`<button class="dot" data-i="${i}" style="left:${p[0]}%;top:${p[1]}%" aria-label="圈圈"></button>`).join('')}</div>
+   <div class="row pal">${l===1?names.map(n=>`<button data-c="${n}" style="--k:${COL[n]}" aria-label="${n}"></button>`).join(''):''}${l===2?'<button id="ok">貼好了</button>':''}</div><div class="msg" id="msg"></div>`;
+  say(ask);
+  const count=()=>app.querySelectorAll('.dot.on').length;
+  app.querySelectorAll('.pal button[data-c]').forEach(b=>b.onclick=()=>{cur=b.dataset.c;app.querySelectorAll('.pal button').forEach(x=>x.classList.toggle('on',x===b));say(cur)});
+  app.querySelectorAll('.dot').forEach(d=>d.onclick=()=>{
+    if(l===1){ if(!cur){say('先選顏色');return} if(cur!==target){say('要貼'+target+'的喔');return} }
+    if(l===2&&d.classList.contains('on')){ d.classList.remove('on'); return }
+    if(d.classList.contains('on')) return;
+    d.classList.add('on'); d.style.setProperty('--k',COL[cur||names[0]]); const c=count(); say(String(c));
+    if(l<2&&c===need) done(`貼了 ${c} 個，貼滿了！`,2000) });
+  if(l===2) document.getElementById('ok').onclick=()=>{ const c=count(); if(c===need) done(`剛剛好 ${c} 個！`,2000); else { document.getElementById('msg').textContent=''; say(c<need?'還不夠，再貼':'太多了，點一下可以拿掉') } } }
+next();
+</script>
+</body></html>
