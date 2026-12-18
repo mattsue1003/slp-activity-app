@@ -1,0 +1,1124 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%272%27 y=%272%27 width=%2713%27 height=%2713%27 rx=%273%27 fill=%27%23E8475F%27/%3E%3Crect x=%2717%27 y=%272%27 width=%2713%27 height=%2713%27 rx=%273%27 fill=%27%231A73E8%27/%3E%3Crect x=%272%27 y=%2717%27 width=%2713%27 height=%2713%27 rx=%273%27 fill=%27%23F5A623%27/%3E%3Crect x=%2717%27 y=%2717%27 width=%2713%27 height=%2713%27 rx=%273%27 fill=%27%2322B357%27/%3E%3C/svg%3E">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>活動分析・活動分級・手作教案變 App｜聽語系研究生</title>
+<meta name="claude:search" content="兩小時實作課的網頁簡報，共 40 頁：活動分析、活動分級，再用 AI 把手作教案變成教學 App。用方向鍵逐頁翻，內含可複製的指令、勾選清單和一個三關分級的示範小遊戲。白底粗黑字、彩色小方塊的簡報風格。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: 1280×720 舞台逐頁簡報（電腦）／整頁捲動（手機）；白底、粗黑字、彩色小方塊點綴（米洛風） */
+:root{
+  --bg:#EDEBE5; --paper:#FFFEFA; --ink:#1B1A18; --muted:#66625B; --line:#E4E0D6; --soft:#F3F0E8;
+  --mag:#D7306E; --blue:#1773EA; --lime:#D5F066; --amber:#FBA705; --sky:#47B2E4; --green:#06C755;
+  --on-acc:#FFFFFF; --code:#F6F3EB;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .22  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color-scheme:light;
+  --f-display:"Montserrat","Noto Sans TC",system-ui,sans-serif;
+  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--grain),var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+/* ── top bar ── */
+.bar{position:fixed;top:0;left:0;right:0;z-index:30;height:56px;display:flex;align-items:center;gap:14px;
+  padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));padding-top:env(safe-area-inset-top,0px);
+  background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--paper)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{width:26px;height:26px;display:grid;grid-template-columns:1fr 1fr;gap:3px;flex:none}
+.mark i{border-radius:3px}.mark i:nth-child(1){background:var(--mag)}.mark i:nth-child(2){background:var(--lime)}.mark i:nth-child(3){background:var(--blue)}.mark i:nth-child(4){background:var(--amber)}
+.brand b{font-family:var(--f-display);font-weight:900;letter-spacing:.06em;font-size:15px;white-space:nowrap}
+.brand span{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .sp{flex:1}
+.prog{font-family:var(--f-display);font-weight:800;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.pill:hover{background:var(--ink);color:var(--paper)}
+.progress{position:fixed;top:calc(56px + env(safe-area-inset-top,0px));left:0;height:3px;background:linear-gradient(90deg,var(--mag),var(--amber),var(--lime),var(--sky),var(--blue));z-index:30;transition:width .3s}
+
+/* ── stage ── */
+.viewport{position:fixed;inset:calc(59px + env(safe-area-inset-top,0px)) 0 0 0;overflow:hidden}
+.stage{width:1280px;height:720px;transform-origin:0 0;position:relative}
+.slide{position:absolute;inset:0;background:var(--grain),var(--paper);
+  padding:36px 64px 72px;overflow:auto;display:none;flex-direction:column;gap:16px}
+.slide.on{display:flex}
+.navbtn{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:25;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;font-size:18px;display:grid;place-items:center}
+.navbtn.prev{left:max(16px,env(safe-area-inset-left,0px))}.navbtn.next{left:calc(max(16px,env(safe-area-inset-left,0px)) + 54px)}
+
+/* scroll mode (phones / toggle) */
+body.scroll .viewport{position:static;display:block;overflow:visible;padding:calc(72px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 120px max(16px,env(safe-area-inset-left,0px))}
+body.scroll .stage{width:auto;height:auto;transform:none!important;display:flex;flex-direction:column;gap:22px;max-width:1180px;margin:0 auto}
+body.scroll .slide{position:relative;display:flex;overflow:visible;padding:28px clamp(16px,4vw,48px)}
+body.scroll{background:var(--grain),var(--bg)}
+body.scroll .slide{border-radius:10px;box-shadow:0 1px 2px rgba(60,50,30,.08),0 10px 28px rgba(60,50,30,.08)}
+body.scroll .navbtn{display:none}
+
+/* ── type ── */
+.eyebrow{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.eyebrow .sq{width:10px;height:10px;border-radius:2px;background:var(--c,var(--mag))}
+h1,h2,h3{margin:0;text-wrap:balance;letter-spacing:.01em}
+h2{font-size:42px;line-height:1.2;font-weight:900}
+h3{font-size:20px;font-weight:900}
+.lede{font-size:20px;color:var(--muted);margin:0;max-width:80ch}
+p{margin:0}
+.hl{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--lime) 85%,transparent) 62%)}
+.muted{color:var(--muted)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.kbd{display:inline-block;font-family:var(--f-mono);font-size:.85em;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:0 7px;background:var(--paper)}
+
+/* ── cover ── */
+.cover{justify-content:center;gap:22px;overflow:hidden}
+.cover-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;position:relative}
+.cover-main{display:flex;flex-direction:column;gap:22px;min-width:0}
+.slide>:not(.confetti):first-child,.slide>.confetti+*{margin-top:auto}.slide>:last-child{margin-bottom:auto}
+.steps>li:first-child{margin-top:auto}.steps>li:last-child{margin-bottom:auto}
+.cover .confetti{position:absolute;inset:0;pointer-events:none}
+.cover .confetti i{position:absolute;border-radius:4px;opacity:.95;animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.cover .confetti i{animation:none}*{transition:none!important}}
+.cover h1{font-size:84px;line-height:1.08;font-weight:900;position:relative}
+.cover h1 .en{display:block;font-family:var(--f-display);font-size:30px;letter-spacing:.32em;font-weight:900;margin-bottom:18px}
+.cover h1 .en b{color:var(--mag)}
+.cover .meta{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:14px 48px;position:relative;border-top:1px solid var(--line);padding-top:20px;margin-top:6px}
+.cover .meta div{padding:0}
+.coverqr{position:relative;justify-self:center;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px 12px 12px;box-shadow:0 6px 20px rgba(60,50,30,.10)}
+.coverqrs{display:flex;gap:18px;justify-self:center;align-items:stretch}.coverqrs .coverqr{justify-self:auto;text-decoration:none;flex:0 0 auto;width:200px;padding:12px}.coverqr.line{border-color:var(--green);box-shadow:0 6px 20px rgba(6,199,85,.18)}.coverqr.line b{color:var(--green)}.coverqrs .coverqr b{font-size:20px;white-space:nowrap}
+.coverqr img{width:170px;height:170px}.coverqr span{word-break:break-all}
+.coverqr span{font-size:14px;color:var(--muted);line-height:1.5}.coverqr b{display:block;margin-bottom:4px;font-size:22px;color:var(--ink)}
+.cover .meta small{display:block;font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.08em}
+.cover .meta strong{font-size:20px}
+
+.intro{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,2fr) minmax(0,0.78fr);gap:36px;align-items:center;flex:1;min-height:0;max-height:600px}
+.intro-photo{width:100%;aspect-ratio:1;object-fit:cover;object-position:60% 30%;border-radius:14px;border:1px solid var(--line);max-width:100%}
+.intro-bio{display:flex;flex-direction:column;gap:16px;min-width:0}
+.intro-bio h2{font-size:36px}
+.intro-cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px}
+.intro-cols h3{font-size:15px;color:var(--muted);letter-spacing:.08em;margin-bottom:8px}
+.bio{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:15.5px;line-height:1.45}
+.bio li{padding-left:16px;position:relative}.bio li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:2px;background:var(--blue)}
+.introqrs{display:flex;flex-direction:column;gap:12px;min-width:0}.introqrs .fbcard{padding:12px 10px;gap:6px}.introqrs .fbcard img{max-width:118px}.introqrs .fbcard b{font-size:16px}.introqrs .fbcard .fbbtn{font-size:13px;padding:6px 12px}.introqrs .fbcard.site{border:2px solid var(--ink)}
+.intro-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.fbcard{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:22px 18px;border:1px solid var(--line);border-radius:14px;background:var(--paper);box-shadow:0 6px 20px rgba(60,50,30,.10);text-decoration:none;color:var(--ink)}
+.fbcard img{width:100%;max-width:200px;aspect-ratio:1;background:#fff}
+.fbcard b{font-size:21px;line-height:1.35}
+.fbcard span{font-size:14px;color:var(--muted)}
+.fbcard .fbbtn{background:#1877F2;color:#fff;border-radius:999px;padding:8px 16px;font-weight:900;font-size:14px}
+.fbcard:hover .fbbtn{background:#0E5FD0}
+.ai3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;flex:1;min-height:0;max-height:600px}
+.ai3 .ai{display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:28px 30px}
+.ai-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ai-h h3{font-size:36px;font-family:var(--f-display);color:var(--c)}
+.ai-h span{font-size:15px;color:var(--muted);font-family:var(--f-display)}
+.ai-best{font-size:21px;font-weight:900;line-height:1.4}
+.ai3 .bio{font-size:18.5px;gap:14px;line-height:1.5}
+.ai3 .bio li::before{background:var(--c);top:.6em}
+.ai3-today{font-size:17px;line-height:1.55;background:color-mix(in srgb,var(--c) 10%,var(--paper));border-radius:10px;padding:12px 16px}
+.ai3-today b{display:block;font-size:13px;letter-spacing:.1em;color:var(--c);margin-bottom:2px}
+.dl{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--paper)}
+.dl b{font-size:15px}
+.dl-row{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:10px 14px}.dl-row b{margin-right:4px}
+
+.dl a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15.5px;padding:6px 4px;border-radius:8px}
+.dl a:hover{background:var(--soft)}
+.ext{font-family:var(--f-display);font-size:11px;font-weight:900;color:#fff;border-radius:5px;padding:3px 7px;min-width:46px;text-align:center}
+.ext.w{background:#2B579A}.ext.i{background:var(--mag)}.ext.x{background:#217346}
+/* balance: two-column slides fill the height and spread their items */
+.slide>.cols{flex:1;min-height:0;max-height:660px;align-items:stretch}
+.slide>.cols>div,.slide>.cols>ul{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:0}
+.slide>.cols>.box{display:flex;flex-direction:column;justify-content:center;gap:12px}
+.slide>.cols>.tbl{justify-content:center}
+.note{font-size:16px;padding:16px 20px;line-height:1.6}
+.check label{font-size:18px}
+.slide>.cols>div>.note{flex:1;align-items:center}
+.slide>.cols>.check>li{flex:1;display:flex}.slide>.cols>.check>li>label{flex:1;align-items:center}
+.slide>.cols>.check>li>label input{margin-top:0}
+/* ── generic grids ── */
+.cols{display:grid;gap:24px;grid-template-columns:repeat(var(--n,2),minmax(0,1fr))}
+.box{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:var(--paper)}
+.box.fill{background:var(--soft);border-color:transparent}
+.list{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.stats{display:flex;flex-wrap:wrap}
+.stats div{padding:4px 28px;border-left:1px solid var(--line);text-align:center}.stats div:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font-family:var(--f-display);font-weight:900;font-size:40px;line-height:1.1}
+.stats span{font-size:13px;color:var(--muted);font-weight:700}
+
+/* ── agenda ── */
+.agenda{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;counter-reset:a}
+.agenda a{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.agenda a:hover strong{color:var(--blue)}
+.agenda .no{width:30px;height:30px;border-radius:6px;display:grid;place-items:center;font-family:var(--f-display);font-weight:900;font-size:14px;background:var(--c);color:var(--on-acc)}
+.agenda .no.dk{color:#18181B}
+.agenda strong{font-size:17px}.agenda small{display:block;color:var(--muted);font-size:13px;line-height:1.4}
+.agenda em{font-style:normal;font-family:var(--f-display);font-weight:800;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.agenda .brk{grid-column:1/-1;display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;font-weight:700}
+.agenda .brk::before,.agenda .brk::after{content:"";flex:1;border-top:1px dashed var(--line)}
+
+/* ── portfolio cards (webtech) ── */
+.works{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:16px 18px;flex:1;min-height:0;max-height:620px}
+.work{display:flex;flex-direction:column;gap:8px;min-height:0;text-decoration:none;color:var(--ink)}
+.work .ph{flex:1;min-height:90px;border-radius:8px;overflow:hidden;background:var(--soft);border:1px solid var(--line);max-width:100%}
+.work .ph img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
+.work:hover .ph img{transform:scale(1.05)}
+.work .t{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-weight:900;font-size:15px;line-height:1.35}
+.work .t::after{content:"↗";font-family:var(--f-display);border:1px solid var(--line);border-radius:6px;width:24px;height:24px;flex:none;display:grid;place-items:center;font-size:12px;color:var(--muted)}
+.work .k{font-size:12px;color:var(--muted)}
+.work .k span+span::before{content:"｜";color:var(--line);margin:0 2px}
+
+/* ── stepper ── */
+.stepper{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:minmax(0,1fr);gap:26px;flex:1;min-height:0}
+.stepper>*{min-height:0}
+.stepper .prompt{max-height:40%;overflow:auto;flex:none}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;overflow:auto;min-width:0}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:10px 12px;border-radius:10px;cursor:pointer;border:1.5px solid transparent}
+.steps li .n{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-family:var(--f-display);font-weight:900;font-size:13px;color:var(--muted);background:var(--paper)}
+.steps li b{display:block;font-size:17.5px;line-height:1.4}
+.steps li p{font-size:15.5px;color:var(--muted);line-height:1.55;display:none;margin-top:4px}
+.steps li.cur{background:var(--soft);border-color:var(--ink)}
+.steps li.cur .n{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.steps li.cur p{display:block}
+.steps li .inl{display:none}
+.steps li.done .n{background:var(--lime);border-color:var(--lime);color:#18181B}
+.shot{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.shot .frame{flex:1;min-height:0;border-radius:10px;overflow:hidden;background:#0F1012;border:1px solid var(--line);display:grid;place-items:center;cursor:zoom-in;position:relative}
+.shot .frame img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain;display:block}
+body.scroll .shot .frame img{position:static;width:100%;height:auto}
+.shot figcaption{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+.shot .hint{font-family:var(--f-display);font-weight:700;white-space:nowrap}
+.stepbar{display:flex;gap:4px}.stepbar i{height:4px;flex:1;border-radius:2px;background:var(--line)}.stepbar i.on{background:var(--ink)}
+
+/* ── prompt block ── */
+.prompt{position:relative;background:var(--code);border-radius:10px;padding:14px 16px 14px 16px;font-family:var(--f-body);font-size:15.5px;line-height:1.7;white-space:pre-wrap;border:1px solid var(--line);min-width:0}
+.prompt .lab{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--f-display);font-weight:800;font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:6px;white-space:normal}
+.copy{border:1.5px solid var(--ink);background:var(--paper);border-radius:999px;font-size:12px;font-weight:700;padding:2px 12px;cursor:pointer;letter-spacing:0;text-transform:none;font-family:var(--f-body)}
+.copy.ok{background:var(--lime);border-color:var(--lime);color:#18181B}
+
+/* callouts */
+.note{display:flex;gap:12px;align-items:flex-start;border-radius:10px;padding:12px 16px;background:color-mix(in srgb,var(--c,var(--amber)) 14%,var(--paper));border:1px solid color-mix(in srgb,var(--c,var(--amber)) 40%,var(--paper));font-size:14.5px}
+.note b:first-child{flex:none;font-weight:900}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;color:var(--muted);font-weight:800}
+td.num{font-family:var(--f-display);font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+.tbl{overflow-x:auto}
+
+.check{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;font-size:17px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--blue);margin-top:3px;flex:none}
+.check input:checked+span{color:var(--muted);text-decoration:line-through}
+
+/* floating CTAs (webtech) */
+.ctas{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:25;display:flex;gap:10px}
+.cta{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:10px 18px;font-weight:900;font-size:14px;text-decoration:none;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.cta.o{background:var(--amber);color:#18181B}.cta.g{background:var(--green);color:#fff}
+
+/* toc */
+.toc{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,var(--bg) 96%,transparent);display:none;overflow:auto;padding:calc(76px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.toc.on{display:block}
+.toc ol{max-width:980px;margin:0 auto;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+.toc a{display:flex;gap:10px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);background:var(--paper)}
+.toc a i{font-style:normal;font-family:var(--f-display);font-weight:900;color:var(--muted);width:26px}
+.toc a.cur{border-color:var(--ink)}
+.lightbox{position:fixed;inset:0;z-index:60;background:rgba(10,10,12,.88);display:none;place-items:center;padding:24px;cursor:zoom-out}
+.lightbox.on{display:grid}.lightbox img{max-width:100%;max-height:100%;border-radius:8px}
+
+.endqrs,.slide>.cols>.endqrs{display:flex;flex-direction:row;justify-content:flex-start;gap:16px}.endqrs .fbcard{width:210px;padding:18px 14px}.endqrs .fbcard.survey{border:2px solid var(--mag)}
+.qr{width:150px;height:150px;background:#fff;border-radius:10px;padding:6px;flex:none}
+.big-poster{height:100%;max-height:560px;border-radius:8px;border:1px solid var(--line)}
+
+@media (max-width:900px){
+  h2{font-size:28px}.cover h1{font-size:44px}.cover h1 .en{font-size:18px;letter-spacing:.2em}
+  .cols,.stepper{grid-template-columns:minmax(0,1fr)!important}
+  .works{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;max-height:none}.work .ph{flex:none;aspect-ratio:16/9}
+  .agenda{grid-template-columns:minmax(0,1fr)}
+  .shot .frame{min-height:200px}
+  .brand span,.prog{display:none}
+  .stats b{font-size:30px}.stats div{padding:4px 14px}
+  .cover .meta{gap:10px 24px}.cover .meta strong{font-size:16px}
+  .ctas .cta{padding:9px 14px;font-size:13px}
+  .cover .confetti{display:none}
+  .slide>.cols{max-height:none}.slide>.cols>div,.slide>.cols>ul{justify-content:flex-start}.slide>.cols>div>.note,.slide>.cols>.check>li{flex:none}
+  .ai3{grid-template-columns:minmax(0,1fr);max-height:none}
+  .intro{grid-template-columns:minmax(0,1fr);max-height:none}.intro-cols{grid-template-columns:minmax(0,1fr)}.intro-photo{max-width:320px}.introqrs{flex-direction:row;flex-wrap:wrap}.introqrs .fbcard{flex:1 1 140px}.intro-bio h2{font-size:26px}.fbcard{max-width:320px}
+  .cover h1{font-size:36px}
+  body.scroll .steps{overflow:visible}
+  body.scroll .steps li{cursor:default;border-color:var(--line);background:var(--paper)}
+  body.scroll .steps li p{display:block}
+  body.scroll .steps li .n{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  body.scroll .steps li .inl{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);margin-top:10px;cursor:zoom-in}
+  body.scroll .stepper .shot{display:none}
+  body.scroll .stepper>*{min-height:auto}
+  body.scroll .stepper .prompt{max-height:none}
+  .cover-grid{grid-template-columns:minmax(0,1fr);gap:24px}.endqrs{flex-wrap:wrap}.endqrs .fbcard{width:100%;max-width:280px}.coverqr{justify-self:start;padding:16px}.coverqrs{justify-self:start;flex-wrap:wrap}.coverqr img{width:150px;height:150px}
+}
+@media (max-width:520px){.works{grid-template-columns:minmax(0,1fr)}.ctas .cta.o{display:none}}
+
+/* ── 教案範例卡（截圖＋QR） ── */
+.exgrid{display:grid;grid-template-columns:repeat(var(--m,3),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:12px 14px;min-height:0;flex:1;max-height:560px}
+.ex{display:flex;flex-direction:column;gap:6px;min-height:0;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--paper);text-decoration:none;color:var(--ink);transition:border-color .2s}
+.ex:hover{border-color:var(--ink)}
+.ex .ph{flex:1;min-height:60px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.ex .ph img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.ex .row{display:grid;grid-template-columns:minmax(0,1fr) 62px;gap:8px;align-items:center}
+.ex b{display:block;font-size:15px;line-height:1.3}
+.ex small{display:block;font-size:12.5px;color:var(--muted);line-height:1.4}
+.ex .q{width:62px;height:62px;background:#fff;border-radius:4px}
+.slide>.cols>.exgrid{display:grid;justify-content:stretch;gap:12px 14px}.slide>.cols>.typecol{justify-content:flex-start}
+.embed{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:22px;flex:1;min-height:0;max-height:560px}
+.embed iframe{width:100%;height:100%;min-height:420px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.embed aside{display:flex;flex-direction:column;gap:12px}
+.cmp td,.cmp th{font-size:15px;padding:8px 10px}.cmp td:first-child{font-weight:900;white-space:nowrap;width:12%}
+.cmp th:nth-child(2){color:#1A73E8}.cmp th:nth-child(3){color:var(--ink)}
+.exgrid.tight .ex .ph{display:none}.exgrid.tight{grid-auto-rows:auto;align-content:start}
+.typecol{display:flex;flex-direction:column;gap:12px;min-width:0}
+.keys{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.keys li{display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:16px;line-height:1.5}
+.keys li i{font-style:normal;width:24px;height:24px;border-radius:6px;background:var(--c);color:#fff;display:grid;place-items:center;font-family:var(--f-display);font-weight:900;font-size:12px;margin-top:2px}
+.tools{display:flex;flex-wrap:wrap;gap:6px}.tools .tag{background:color-mix(in srgb,var(--c) 14%,var(--paper))}
+.typeslide .prompt{font-size:14.5px;line-height:1.6}
+/* 四大機制 */
+.mech{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;flex:1;min-height:0;max-height:520px}
+.mech .box{display:flex;flex-direction:column;gap:8px;padding:16px;border-top:6px solid var(--c)}
+.mech h3{font-size:28px;color:var(--c)}
+.mech p{font-size:16.5px;line-height:1.55}.mech .ig{border-top:1px dashed var(--line);padding-top:8px}.mech p b{color:var(--ink)}
+.mech .say{margin-top:auto;font-size:15.5px!important;background:color-mix(in srgb,var(--c) 12%,var(--paper));border-radius:8px;padding:8px 10px;font-size:14.5px;font-weight:700}
+/* 發展 */
+.dev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;flex:1;min-height:0;max-height:540px}
+.ladder{display:flex;flex-direction:column;gap:8px}
+.ladder div{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--paper)}
+.ladder div i{font-style:normal;width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font-family:var(--f-display);font-weight:900;color:#fff;background:var(--c)}
+.ladder div b{font-size:17px}.ladder div small{display:block;color:var(--muted);font-size:13.5px;line-height:1.45}
+.ladder div.mid{border:2px solid var(--ink)}
+.excol{display:flex;flex-direction:column;gap:10px;min-height:0}.slide>.cols>.excol{justify-content:flex-start}.excol>.exgrid{flex:1;min-height:0}
+.easy{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:8px}
+.easy .elab{writing-mode:vertical-rl;background:var(--c);color:#fff;font-weight:700;font-size:13px;letter-spacing:.1em;border-radius:8px;padding:8px 4px;text-align:center}
+.ez{display:grid;grid-template-columns:62px minmax(0,1fr) 50px;gap:7px;align-items:center;border:2px dashed color-mix(in srgb,var(--c) 70%,var(--paper));border-radius:10px;padding:6px;background:color-mix(in srgb,var(--c) 6%,var(--paper));text-decoration:none;color:var(--ink)}
+.ez:hover{border-style:solid}
+.ez .t{width:62px;height:46px;object-fit:cover;object-position:top;border-radius:4px;display:block}
+.ez b{display:block;font-size:13.5px;line-height:1.25}.ez small{display:block;font-size:11.5px;color:var(--muted);line-height:1.3}
+.ez .q{width:50px;height:50px;background:#fff;border-radius:3px}
+@media (max-width:900px){.easy{grid-template-columns:minmax(0,1fr)}.easy .elab{writing-mode:horizontal-tb}}
+/* 七種教案總覽 */
+.types7{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;flex:1;min-height:0;max-height:540px}
+.t7{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:12px;background:color-mix(in srgb,var(--c) 10%,var(--paper));border:1px solid color-mix(in srgb,var(--c) 35%,var(--paper));text-decoration:none;color:var(--ink)}
+.t7:hover{border-color:var(--ink)}
+.t7 i{font-style:normal;font-family:var(--f-display);font-weight:900;font-size:28px;color:var(--c);line-height:1}
+.t7 b{font-size:20px}.t7 small{font-size:14px;color:var(--muted);line-height:1.5}
+.t7 .tag{align-self:flex-start;margin-top:auto;background:var(--paper)}
+@media (max-width:900px){
+  .embed{grid-template-columns:minmax(0,1fr);max-height:none}.embed iframe{height:70vh}
+  .exgrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;max-height:none}.ex .ph{flex:none;aspect-ratio:16/10}
+  .mech,.types7{grid-template-columns:minmax(0,1fr);max-height:none}.dev{grid-template-columns:minmax(0,1fr);max-height:none}
+}
+@media (max-width:520px){.exgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* ── 居家陪伴版新增 ── */
+.pain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;flex:1;min-height:0;max-height:520px}
+.pain .box{justify-content:flex-start;padding:22px;border-top:6px solid var(--c);gap:10px}
+.pain .q{font-size:24px;font-weight:900;line-height:1.45;color:var(--ink)}
+.pain .a{margin-top:auto;font-size:16px;color:var(--muted);line-height:1.55;border-top:1px dashed var(--line);padding-top:10px}
+.pain .a b{color:var(--c)}
+.learn{display:flex;flex-wrap:wrap;gap:10px}
+.learn span{border:1.5px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
+.can{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.can .box{justify-content:flex-start;padding:18px;border-top:6px solid var(--c)}
+.can h3{font-size:22px;color:var(--c)}.can p{font-size:16px;line-height:1.55}
+.can .eg{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;margin-top:auto}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;flex:1;min-height:0;max-height:560px}
+.two .box{justify-content:flex-start;padding:20px;border-top:6px solid var(--c);gap:10px}
+.two h3{font-size:26px;color:var(--c)}.two .sub{font-size:14px;color:var(--muted)}
+.ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:7px;font-size:16.5px;line-height:1.55}
+.formula{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.formula div{border-radius:12px;padding:12px 14px;background:color-mix(in srgb,var(--c) 12%,var(--paper));border:1.5px solid color-mix(in srgb,var(--c) 45%,var(--paper))}
+.formula b{display:block;font-size:20px;color:var(--c)}.formula small{display:block;font-size:14px;line-height:1.45;color:var(--ink)}
+.bad{border:2px dashed var(--line);border-radius:12px;padding:12px 16px;font-size:16px;line-height:1.6;color:var(--muted)}
+.bad b{color:var(--mag)}
+.adj{width:100%;border-collapse:collapse}.adj th,.adj td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;font-size:16px;line-height:1.5;vertical-align:top}
+.adj th{font-size:14px;color:var(--muted)}.adj td:first-child{font-weight:900;white-space:nowrap;color:var(--c,var(--ink))}
+.case .box{justify-content:flex-start;gap:8px;padding:18px}
+.case h3{font-size:19px}.case .who{font-size:17px;line-height:1.6}
+.case .res{counter-reset:r;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.case .res li{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:16px;line-height:1.5}
+.case .res li::before{counter-increment:r;content:counter(r);width:26px;height:26px;border-radius:7px;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px;margin-top:1px}
+.case .tagline{font-size:13px;color:var(--muted)}
+.noterow{display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));gap:14px}
+a.go{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}a.go:hover{color:var(--ink)}
+.wsrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;flex:1;min-height:0}
+.wsc{margin:0;display:flex;flex-direction:column;gap:6px;min-height:0;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:10px;padding:8px;background:var(--paper)}
+.wsc>a{flex:1;min-height:0;display:block;background:#fff;border-radius:6px;overflow:hidden}
+.wsc img{width:100%;height:100%;object-fit:contain;display:block}
+.wsc figcaption{display:flex;align-items:center;gap:8px;font-size:15px}.wsc figcaption b{font-size:17px}
+.wsc .tool{font-size:12.5px;color:var(--c);font-weight:700}.wsc figcaption .go{margin-left:auto;font-size:13px}
+.adj.ch td{font-size:14px;padding:5px 8px}.adj.ch td:first-child{color:var(--blue)}
+.case .note{flex:none!important}.case .cols>div>.box{flex:1}
+@media (max-width:900px){.noterow,.pain,.can,.two,.formula{grid-template-columns:minmax(0,1fr);max-height:none}}
+/* ── 版面填滿：內容撐滿上下左右，重心不偏上、不偏左（桌機逐頁模式） ── */
+@media (min-width:901px){
+  .cols,.dev,.ai3,.mech,.exgrid,.two,.pain,.can{max-height:none}
+  /* 步驟頁：左邊步驟平均分布、字放大 */
+  .steps{justify-content:space-between}
+  .steps>li:first-child{margin-top:0}.steps>li:last-child{margin-bottom:0}
+  .steps>li b{font-size:20px}.steps>li p{font-size:16.5px}
+  .stepper .prompt{max-height:46%}
+  /* 第 3 頁 三個狀況 */
+  .pain{flex:1;min-height:0}
+  .pain .box{display:flex;flex-direction:column;justify-content:space-evenly;padding:28px 30px}
+  .pain .q{font-size:34px;line-height:1.5}
+  .pain .a{margin-top:0;font-size:22px;line-height:1.7;padding-top:18px}
+  /* 第 4 頁 議程 */
+  .agenda{flex:1;min-height:0;grid-auto-rows:minmax(0,1fr);align-content:stretch;gap:12px 36px}
+  .agenda a{padding:10px 0}
+  .agenda strong{font-size:23px}.agenda small{font-size:16px}.agenda em{font-size:18px}
+  .learn span{font-size:17px;padding:8px 16px}
+  /* 第 6 頁 四件事 */
+  .can{flex:1;min-height:0}
+  .can .box{display:flex;flex-direction:column;justify-content:space-evenly;padding:24px}
+  .can h3{font-size:30px}.can p{font-size:21px;line-height:1.65}.can .eg{font-size:17.5px;margin-top:0}
+  .noterow .note{font-size:17.5px}
+  /* 第 7、8 頁 ChatGPT／Gemini 兩欄 */
+  .two{flex:1;min-height:0}
+  .two .box{display:flex;flex-direction:column;justify-content:space-between;padding:26px 28px}
+  .two h3{font-size:32px}.two .sub{font-size:16px}
+  .two .bio{font-size:22px;gap:18px;line-height:1.5;flex:1;justify-content:space-evenly}
+  .two .ol{font-size:21px;gap:0;flex:1;justify-content:space-evenly;line-height:1.5}
+  .two .ai3-today{font-size:18px}
+  /* 第 11 頁 五要素 */
+  .formula div{padding:16px 18px}.formula b{font-size:22px}.formula small{font-size:16px}
+  .bad{font-size:18px}
+  /* 第 12 頁 能力階梯 */
+  .dev{flex:1;min-height:0}
+  .dev .ladder{height:100%}
+  .dev .ladder div{flex:1;padding:12px 16px}
+  .dev .ladder div b{font-size:21px}.dev .ladder div small{font-size:16px}
+  .dev>div:last-child{height:100%}
+  .dev>div:last-child>.box{flex:1;justify-content:space-evenly}
+  .dev>div:last-child>.note{font-size:18px}
+  .dev .bio{font-size:21px!important;gap:40px!important;margin-top:24px!important}
+  .dev>div:last-child>.box{justify-content:center!important;padding:28px 30px}
+  .dev>div:last-child>.box h3{font-size:24px}
+  .dev .cols .box p{font-size:16px!important}
+  /* 第 14 頁 調整表 */
+  .slide>.cols>.tbl:has(.adj){display:flex;flex-direction:column}
+  .adj:not(.ch){height:100%}
+  .adj:not(.ch) th{font-size:16px}.adj:not(.ch) td{font-size:19px;padding:14px 12px}
+  /* 案例頁 */
+  .case .who{font-size:21px;line-height:1.75}
+  .case h3{font-size:23px}
+  .case .box{justify-content:space-evenly!important}
+  .case .res{flex:1;justify-content:space-evenly}
+  .case .res li{font-size:19px;line-height:1.55}
+  .case .prompt{font-size:16px}
+  /* 檢查清單、帶走三件事 */
+  .check label{font-size:20px}
+  .slide>.cols>div>.note{font-size:18px}
+  /* 卡片牆（現成工具、資料庫） */
+  .exgrid{flex:1;min-height:0}
+  .ex b{font-size:17px}.ex small{font-size:14px}
+  .ex .q{width:72px;height:72px}.ex .row{grid-template-columns:minmax(0,1fr) 72px}
+}
+</style>
+
+
+<style>
+/* ── 本堂課新增的版型（外觀沿用玩轉世代簡報：白底、粗黑字、彩色小方塊） ── */
+.cover h1 em{font-style:normal;color:var(--mag)}
+.embed{grid-template-columns:minmax(0,1fr) 300px;max-height:none}
+.embed iframe{min-height:0}
+.embed aside{justify-content:space-between}
+.qrbtn{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center;background:var(--paper);border:1.5px solid var(--ink);border-radius:10px;padding:10px;text-decoration:none;color:var(--ink);font-weight:900;font-size:16px;line-height:1.4}
+.qrbtn:hover{background:var(--soft)}
+.qrbtn img{width:84px;height:84px;display:block;background:#fff;border-radius:4px}
+.qrbtn small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.route{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;flex:1;min-height:0}
+.route.r3{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.route .box{display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:24px 26px;border-top:6px solid var(--c)}
+.route h3{font-size:30px;color:var(--c)}.route .sub{font-size:16px;color:var(--muted)}
+.route ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px;font-size:19px;line-height:1.5}
+.route .fit{font-size:17px;background:color-mix(in srgb,var(--c) 10%,var(--paper));border-radius:10px;padding:10px 14px}
+.route.r3 .box{padding:20px 20px}.route.r3 h3{font-size:25px}.route.r3 ul{font-size:17px}.route.r3 .fit{font-size:15.5px}.route.r3 .sub{font-size:14.5px}
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;flex:1;min-height:0}
+.six .box{display:flex;flex-direction:column;justify-content:space-evenly;gap:6px;padding:16px 20px;border-left:6px solid var(--c)}
+.six h3{font-size:24px;color:var(--c)}.six p{font-size:17px;line-height:1.5}.six .eg{font-size:15.5px;color:var(--muted)}
+.lv3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;flex:1;min-height:0}
+.lv3 .box{display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:20px 22px;border-top:6px solid var(--c)}
+.lv3 h3{font-size:27px;color:var(--c)}.lv3 p{font-size:17.5px;line-height:1.55}.lv3 p b{color:var(--ink)}
+.lv3 .say{font-size:16px;font-weight:700;background:color-mix(in srgb,var(--c) 12%,var(--paper));border-radius:8px;padding:9px 12px}
+.sheet{width:100%;border-collapse:collapse}
+.sheet td{border:1px solid var(--line);padding:10px 14px;font-size:17px;line-height:1.5;vertical-align:top;background:var(--paper)}
+.sheet td:first-child{width:23%;font-weight:900;background:var(--soft)}
+.sheet small{color:var(--muted);font-size:14px;display:block}
+.time{display:inline-block;font-family:var(--f-display);font-weight:800;background:var(--ink);color:var(--paper);border-radius:999px;padding:1px 10px;font-size:.8em;vertical-align:middle;margin-left:8px;letter-spacing:0}
+.agenda strong{font-size:20px}.agenda small{font-size:14.5px}.agenda em{font-size:14px}
+.adj th{font-size:15px}.adj td{font-size:17px}
+.adj.sm td{font-size:15.5px;padding:8px 9px}
+.adj.k8 td{padding:7px 10px!important;font-size:16.5px}
+.ladder.l6{gap:6px}.ladder.l6 div{padding:6px 14px}.ladder.l6 div i{width:36px;height:36px}.ladder.l6 div{grid-template-columns:36px 1fr}
+@media (min-width:901px){
+  .can .box{display:flex;flex-direction:column;justify-content:space-evenly}
+  .can{flex:1;min-height:0}.can h3{font-size:26px}.can p{font-size:18.5px}.can .eg{font-size:16px;margin-top:0}
+  .two .box{justify-content:space-evenly}
+  .formula b{font-size:21px}.formula small{font-size:15.5px}
+  .prompt{font-size:17px}
+  .note{font-size:17.5px}
+  .mech{flex:1;min-height:0}.mech .box{justify-content:space-between}
+  .mech p,.lv3 p{font-size:17.5px}
+  .adj td{padding:11px 10px}
+  .tbl.grow{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}.tbl.grow table{height:100%}
+}
+@media (max-width:900px){.route,.route.r3,.six,.lv3{grid-template-columns:minmax(0,1fr)}.embed{grid-template-columns:minmax(0,1fr)}.embed iframe{min-height:520px}}
+</style>
+<header class="bar">
+  <div class="brand"><span class="mark"><i></i><i></i><i></i><i></i></span><b>手作教案 × AI</b><span>活動分析・活動分級・把手作教案變成 App</span></div>
+  <div class="sp"></div>
+  <span class="prog" id="prog">1 / 20</span>
+  <button class="pill" id="btnToc" title="目錄 (T)">目錄</button>
+  <button class="pill" id="btnMode" title="切換逐頁／捲動">捲動閱讀</button>
+  <button class="pill" id="btnFs" title="全螢幕 (F)">全螢幕</button>
+</header>
+<div class="progress" id="bar"></div>
+
+<main class="viewport" id="vp"><div class="stage" id="stage">
+
+<!-- 1 封面 -->
+<section class="slide cover" data-title="封面">
+  <div class="confetti" aria-hidden="true">
+    <i style="left:70%;top:9%;width:46px;height:46px;background:var(--blue)"></i>
+    <i style="left:84%;top:16%;width:22px;height:22px;background:var(--lime);animation-delay:-2s"></i>
+    <i style="left:93%;top:8%;width:30px;height:30px;background:var(--mag);animation-delay:-1s"></i>
+    <i style="left:80%;top:80%;width:54px;height:54px;background:var(--amber);animation-delay:-3s"></i>
+    <i style="left:93%;top:62%;width:26px;height:26px;background:var(--sky);animation-delay:-1.5s"></i>
+  </div>
+  <div class="cover-main" style="position:relative;max-width:1000px">
+  <div class="eyebrow"><span class="sq"></span>聽語系研究生　自閉症兒童教學　實作課</div>
+  <h1 style="font-size:66px;line-height:1.16"><span class="en">手作教案 <b>×</b> AI</span>先會<em>拆</em>、再會<em>調</em>，<br>把手作教案變成 App</h1>
+  <p class="lede" style="font-size:25px;color:var(--ink)">活動分析、活動分級的概念與實作，再用 AI 下指令做出自己的教學 App</p>
+  <div class="meta" style="grid-template-columns:repeat(4,minmax(0,max-content))">
+    <div><small>時間</small><strong>12/21（一）09:00–11:00</strong></div>
+    <div><small>使用工具</small><strong>Gemini、ChatGPT、教案知識庫</strong></div>
+    <div><small>講師</small><strong>蔡欣潔 護理師</strong></div>
+    <div><small>教材設計</small><strong>鍾孟修 職能治療師</strong></div>
+  </div>
+  </div>
+</section>
+<section class="slide" data-title="今天的地圖">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>今天的地圖　120 分鐘</div>
+  <h2>前半堂學會拆和調，後半堂動手做出 App</h2>
+  <nav class="agenda" aria-label="課程地圖" style="flex:1;align-content:space-evenly"><a href="#s3"><span class="no" style="--c:var(--mag)">0</span><span><strong>開場</strong><small>三個常見的卡關、你們帶過的活動</small></span><em>8′</em></a><a href="#s5"><span class="no" style="--c:var(--blue)">1</span><span><strong>活動分析</strong><small>拆步驟、看需求、找卡關點＋實作①</small></span><em>25′</em></a><a href="#s10"><span class="no" style="--c:var(--mag)">2</span><span><strong>活動分級</strong><small>能力階梯、四大機制、八個旋鈕、三個級別＋實作②</small></span><em>25′</em></a><a href="#s21"><span class="no" style="--c:var(--blue)">3</span><span><strong>路線 A　一題多玩</strong><small>AI 出題組，現成模板換玩法</small></span><em>10′</em></a><a href="#s24"><span class="no" style="--c:var(--mag)">4</span><span><strong>路線 B、C　AI 做專屬 App</strong><small>六要素指令、Gemini Canvas、發布；教案知識庫下載來改</small></span><em>20′</em></a><a href="#s33"><span class="no" style="--c:var(--green)">5</span><span><strong>實作③　手作教案變 App</strong><small>兩人一組做出來、交換試玩、分享連結</small></span><em>25′</em></a><a href="#s35"><span class="no" style="--c:var(--sky)">6</span><span><strong>收尾</strong><small>檢查清單、提示詞庫、設計單、更多教案</small></span><em>7′</em></a></nav>
+  <div class="learn"><span>上完課你會：拆解一個教案的步驟和需求</span><span>把同一個活動分成三個級別</span><span>用 AI 把手作教案做成可以分享的 App</span></div>
+</section>
+<section class="slide" data-title="你們已經在做的事，和三個常見的卡關">
+  <div class="eyebrow" style="--c:var(--mag)"><span class="sq"></span>開場　先想一想</div>
+  <h2>繪本＋手作已經很好了，常卡在這三件事</h2>
+  <div class="pain">
+    <div class="box" style="--c:var(--blue)"><div class="q">「孩子做到一半卡住，我不確定是聽不懂，還是哪裡做不到。」</div><div class="a"><b>今天的答案</b>：活動分析。把活動拆成步驟，看每一步需要什麼能力。<br>→ 第一段</div></div>
+    <div class="box" style="--c:var(--mag)"><div class="q">「同一份教具，有的孩子一下就做完，有的完全做不了。」</div><div class="a"><b>今天的答案</b>：活動分級。同一個活動調成三個難度，每個孩子都有剛剛好的挑戰。<br>→ 第二段</div></div>
+    <div class="box" style="--c:var(--green)"><div class="q">「教具做了好幾個晚上，用一兩次就破了，題目也換不了。」</div><div class="a"><b>今天的答案</b>：用 AI 把教案變成 App。題目隨時換、可以一直練、每一關就是一個級別。<br>→ 第三段</div></div>
+  </div>
+<div class="note" style="--c:var(--mag)"><b>今天的原則</b><span>App 不取代繪本和手作。<b>先分析、再分級，最後才請 AI 動手</b>；最懂孩子的人是你，不是 AI。</span></div>
+</section>
+<section class="slide" data-title="你們帶過的活動，每一個都可以拆、可以調">
+  <div class="eyebrow" style="--c:var(--mag)"><span class="sq"></span>開場　從你們的教案出發</div>
+  <h2>你們帶過的這些活動，每一個都可以拆、可以調、可以變 App</h2>
+<div class="tbl grow"><table class="adj sm"><tr><th>你們帶過的活動</th><th>主要在練什麼</th><th>分級可以轉的旋鈕</th><th>可以變成的 App 玩法</th></tr><tr><td style="--c:var(--mag)">疊疊杯</td><td>輪流、等待、大小、「還要」「高高」</td><td>杯子數量、等待的時間</td><td>排順序：從大排到小</td></tr><tr><td style="--c:var(--blue)">繪本共讀（買東西主題）</td><td>共同注意、指認、命名</td><td>問句：指一指 → 這是什麼 → 為什麼</td><td>聽指令點圖</td></tr><tr><td style="--c:var(--amber)">玩具車、工程車</td><td>動詞：推、裝、倒；表達要求</td><td>一步驟 → 兩步驟指令</td><td>配對：車子和它的聲音</td></tr><tr><td style="--c:var(--green)">切水果玩具</td><td>水果名稱、「切」「給我」</td><td>選項數量：2 → 3 → 6</td><td>配對、分類：水果／不是水果</td></tr><tr><td style="--c:var(--sky)">昆蟲觸感手作＋觸摸書</td><td>觸覺形容詞、身體部位</td><td>材料的觸感、選項相似度</td><td>線索猜謎：一個一個給提示</td></tr><tr><td style="--c:var(--ink)">故事順序拼圖</td><td>先後順序、因果、說故事</td><td>3 張 → 4 張 → 5 張</td><td>排順序，再說一次</td></tr><tr><td style="--c:var(--mag)">聖誕點點貼</td><td>一對一對應、顏色、數量</td><td>點的數量、貼紙大小</td><td>數一數、點一樣多的</td></tr></table></div><div class="note" style="--c:var(--mag)"><b>說明</b><span>整理自課前看到的同學活動紀錄。<b>孩子的照片不放進簡報，也不放進 AI。</b>今天的實作，就從這些教案裡選一個。</span></div>
+</section>
+<section class="slide" data-title="活動分析是什麼">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>第一段　活動分析</div>
+  <h2>活動分析：把活動拆開，看它「需要孩子具備什麼」</h2>
+  <div class="route">
+    <div class="box" style="--c:var(--blue)"><h3>① 拆步驟</h3><span class="sub">步驟分析（task analysis）</span>
+      <ul><li>從孩子坐下來，到作品完成、收拾好</li><li>一個步驟只有<b>一個動作</b>，寫成看得見的行為</li><li>拆到「換一個人照著做，也做得出來」</li></ul>
+      <p class="fit"><b>例</b>　不寫「完成手作」，寫「撕下一張水果貼紙」「貼在毛毛蟲肚子上」。</p></div>
+    <div class="box" style="--c:var(--mag)"><h3>② 看需求</h3><span class="sub">每一步需要什麼能力（activity demands）</span>
+      <ul><li>這一步要用到哪些<b>感覺、動作、認知、語言、社會情緒</b>？</li><li>材料、座位、聲音、時間，對孩子有什麼要求？</li><li>哪一步的要求，超過這個孩子現在的能力？</li></ul>
+      <p class="fit"><b>例</b>　「撕貼紙」要指尖捏、雙手配合；有的孩子不喜歡黏黏的觸感。</p></div>
+  </div>
+<div class="note" style="--c:var(--blue)"><b>對聽語人的用處</b><span>孩子沒反應，不一定是語言問題。可能是剪刀不會用、坐不住、教室太吵。<b>拆開來看，才知道要教什麼、要改什麼。</b>　<small class="muted">參考：AOTA 職能治療實務架構第四版（2020）</small></span></div>
+</section>
+<section class="slide" data-title="活動需求的六個面向">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>第一段　活動分析　看需求</div>
+  <h2>每一個步驟，從六個面向問一次</h2>
+  <div class="six">
+    <div class="box" style="--c:var(--blue)"><h3>感覺</h3><p>要看、要聽、要摸什麼？</p><p class="eg">膠水黏黏的、鈴鼓很大聲、圖卡太花</p></div>
+    <div class="box" style="--c:var(--mag)"><h3>動作</h3><p>坐多久？手要做什麼？</p><p class="eg">撕、剪、捏、對準、雙手一起用</p></div>
+    <div class="box" style="--c:var(--amber)"><h3>認知</h3><p>要注意多久、記住幾件事？</p><p class="eg">配對、分類、順序、兩步驟指令</p></div>
+    <div class="box" style="--c:var(--green)"><h3>語言溝通</h3><p>要聽懂什麼、要表達什麼？</p><p class="eg">聽指令、指認、命名、短句、輪流說</p></div>
+    <div class="box" style="--c:var(--sky)"><h3>社會情緒</h3><p>要等、要輪流、要接受失敗嗎？</p><p class="eg">等老師發材料、跟同學共用、被糾正</p></div>
+    <div class="box" style="--c:var(--ink)"><h3>環境與材料</h3><p>在哪裡做？東西好拿、好分辨嗎？</p><p class="eg">座位、桌面雜物、材料大小、流程提示</p></div>
+  </div>
+<div class="note" style="--c:var(--amber)"><b>小提醒</b><span>不用每一格都寫滿。<b>先找出要求最高的那一格</b>，通常就是孩子卡住的地方。</span></div>
+</section>
+<section class="slide" data-title="範例：繪本共讀＋貼水果手作">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>第一段　活動分析　範例</div>
+  <h2>範例：讀完毛毛蟲繪本，做「毛毛蟲吃水果」貼貼畫</h2>
+<div class="tbl grow"><table class="adj"><tr><th>步驟</th><th>需要的能力</th><th>常見的卡關點</th></tr><tr><td style="--c:var(--blue)">1　坐好聽故事</td><td>坐著 5 分鐘、看著書、聽連續的語句</td><td>坐不住；圖太多不知道看哪裡</td></tr><tr><td style="--c:var(--amber)">2　回答「毛毛蟲吃了什麼？」</td><td>記住剛剛的內容、聽懂問句、指認或說出名稱</td><td>聽懂了但說不出來；問句太長</td></tr><tr><td style="--c:var(--mag)">3　從盒子裡拿指定的水果貼紙</td><td>聽指令、在 6–8 個裡面找出一個</td><td>選項太多；一直拿自己喜歡的那個</td></tr><tr><td style="--c:var(--green)">4　撕下貼紙</td><td>指尖捏、雙手配合、忍受黏黏的觸感</td><td>撕不起來；不喜歡黏的感覺</td></tr><tr><td style="--c:var(--sky)">5　貼到毛毛蟲肚子的格子裡</td><td>對準位置、依照順序（第一天、第二天…）</td><td>貼歪就生氣；不知道順序</td></tr><tr><td style="--c:var(--ink)">6　說一說作品、收拾</td><td>用短句敘述、聽到「結束了」能停下來</td><td>不想結束；不知道什麼時候算做完</td></tr></table></div><div class="note" style="--c:var(--blue)"><b>看這張表</b><span>六個步驟裡，只有第 2、3、6 步主要在練語言。<b>第 1、4、5 步卡住，孩子就走不到你要教的地方。</b></span></div>
+</section>
+<section class="slide" data-title="同樣做不到，原因不同，做法就不同">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>第一段　活動分析　找卡關點</div>
+  <h2>孩子「拿不到正確的貼紙」，原因可能有四種</h2>
+<div class="tbl grow"><table class="adj"><tr><th>你觀察到的</th><th>可能的原因</th><th>可以怎麼做</th></tr><tr><td style="--c:var(--blue)">老師說完，他沒有動作</td><td>指令太長，沒聽懂</td><td>指令縮成兩三個字：「拿蘋果」；搭配圖卡</td></tr><tr><td style="--c:var(--amber)">看了一下，隨便拿一個</td><td>選項太多，找不到</td><td>從 8 個減到 2 個；貼紙排成一排、不重疊</td></tr><tr><td style="--c:var(--mag)">每次都拿同一個</td><td>太喜歡那一個，或不想換</td><td>先讓他拿喜歡的，再輪到老師指定的</td></tr><tr><td style="--c:var(--green)">伸手又縮回來</td><td>不喜歡黏黏的觸感</td><td>換成磁鐵、魔鬼氈，或先把貼紙撕一半</td></tr></table></div><div class="note" style="--c:var(--mag)"><b>重點</b><span><b>先觀察、再調整。</b>這張表的右邊那一欄，就是下一段要講的「活動分級」。</span></div>
+</section>
+<section class="slide" data-title="實作①：分析自己的一個教案">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>第一段　實作①<span class="time">10 分鐘</span></div>
+  <h2>實作①：拿一個你正在用的手作教案，拆開來看</h2>
+  <div class="cols" style="--n:2;gap:22px">
+    <ul class="check">
+      <li><label><input type="checkbox" id="p1"><span><b>選一個教案</b><br><small class="muted">最近帶過、有一個孩子卡住的那一個。</small></span></label></li>
+      <li><label><input type="checkbox" id="p2"><span><b>寫出 5–8 個步驟</b><br><small class="muted">一個步驟一個動作，從坐下到收拾。</small></span></label></li>
+      <li><label><input type="checkbox" id="p3"><span><b>每一步寫需要的能力</b><br><small class="muted">用六個面向想，寫最重要的一兩個就好。</small></span></label></li>
+      <li><label><input type="checkbox" id="p4"><span><b>圈出卡關的那一步</b><br><small class="muted">想一個孩子，他是在哪一步停下來的？</small></span></label></li>
+    </ul>
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+<div class="prompt"><div class="lab">指令・請 AI 幫忙拆（先自己拆，再對照）<button class="copy">複製</button></div>我是語言治療的研究生，在帶 4–6 歲的自閉症兒童。我的活動是：（讀完毛毛蟲繪本後，請孩子依指令拿水果貼紙，貼到毛毛蟲肚子上）。請幫我做活動分析：1. 拆成 6–8 個步驟，每步一個動作；2. 每一步列出需要的感覺、動作、認知、語言溝通、社會情緒能力；3. 指出自閉症兒童最可能卡住的 3 個步驟和原因。用表格、繁體中文。</div><div class="note" style="--c:var(--amber)"><b>保護孩子</b><span>不要輸入孩子的姓名、照片、診斷書內容。寫「5 歲、會說單詞、不喜歡黏黏的」就夠了。</span></div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="活動分級是什麼">
+  <div class="eyebrow" style="--c:var(--mag)"><span class="sq"></span>第二段　活動分級</div>
+  <h2>活動分級：把難度調到「剛剛好的挑戰」</h2>
+  <div class="dev">
+    <div class="ladder">
+      <p class="muted" style="font-weight:700">同一個活動，三種感覺</p>
+      <div style="--c:var(--mag)"><i>難</i><span><b>太難：挫折、逃避</b><small>推開教具、離開座位、哭鬧，或完全靠老師幫忙</small></span></div>
+      <div class="mid" style="--c:var(--green)"><i>好</i><span><b>剛剛好：需要一點努力，大部分做得到</b><small>願意再試一次、做完會看老師、會笑</small></span></div>
+      <div style="--c:var(--blue)"><i>易</i><span><b>太簡單：無聊、亂玩</b><small>很快做完、開始玩材料、不看老師</small></span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div class="box" style="flex:1;display:flex;flex-direction:column;justify-content:space-evenly"><h3 style="color:var(--mag);font-size:26px">分級和調整，差在哪裡</h3>
+        <ul class="bio" style="font-size:18.5px;gap:12px">
+          <li><b>分級（grading）</b>：活動不變，把要求一階一階調高或調低，目標是能力進步。</li>
+          <li><b>調整（adapting）</b>：改工具、材料或環境，讓孩子現在就能參與。例：貼紙換成磁鐵。</li>
+          <li>兩個常常一起用：<b>先調整讓他做得到，再分級讓他進步。</b></li>
+        </ul></div>
+<div class="note" style="--c:var(--mag)"><b>一句話</b><span>活動分析告訴你「卡在哪裡」，活動分級告訴你「那一格要調多少」。</span></div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="孩子的遊戲能力階梯">
+  <div class="eyebrow" style="--c:var(--mag)"><span class="sq"></span>第二段　活動分級　先看孩子在哪一層</div>
+  <h2>先看孩子在哪一層：從他做得到的那一層開始</h2>
+  <div class="dev">
+    <div class="ladder" style="--c:var(--sky)">
+      <p class="muted" style="font-weight:700">遊戲能力的階梯（孩子由下往上長）</p>
+      <div style="--c:var(--mag)"><i>4</i><span><b>自主、複雜規則</b><small>輪流出題、計分、自己說故事。可以請他當小老師</small></span></div>
+      <div class="mid" style="--c:var(--amber)"><i>3</i><span><b>簡單規則</b><small>一句話講得完的規則：「一樣的就拿走」「輪到你」</small></span></div>
+      <div class="mid" style="--c:var(--green)"><i>2</i><span><b>配對、分類</b><small>找一樣的、分顏色、排大小。很多孩子從這裡開始</small></span></div>
+      <div style="--c:var(--blue)"><i>1</i><span><b>感覺、動作</b><small>摸、敲、疊、推、倒。疊疊杯、玩具車、觸摸書在這一層</small></span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div class="box" style="flex:1;display:flex;flex-direction:column;justify-content:space-evenly"><h3 style="color:var(--green);font-size:26px">用在分級</h3>
+        <ul class="bio" style="font-size:18.5px;gap:12px">
+          <li><b>先觀察</b>：他會配對嗎？聽得懂一句話的規則嗎？</li>
+          <li><b>暖身放低一層</b>：先成功，才會想玩下去。</li>
+          <li><b>挑戰只加一點</b>：多一個選項、多一張卡就好。</li>
+          <li><b>App 也有層次</b>：第 1 層的孩子需要實物，不急著用平板。</li>
+        </ul></div>
+<div class="note" style="--c:var(--green)"><b>跟 AI 說</b><span>「他會配對，但兩個步驟的規則會忘記」，AI 就知道要設計在第 2、3 層。</span></div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="四大遊戲機制：配對、組合、排序、線索">
+  <div class="eyebrow" style="--c:var(--mag)"><span class="sq"></span>第二段　活動分級　一份圖卡四種玩法</div>
+  <h2>一份水果圖卡，四種玩法：配對、組合、排序、線索</h2>
+  <div class="mech">
+    <div class="box" style="--c:var(--mag)"><h3>配對</h3><p><b>做法</b>　桌上放 2 張，老師拿 1 張，請他找一樣的。</p><p><b>變簡單</b>　實物配實物。</p><p><b>變難</b>　實物配圖卡、圖卡配文字。</p><p class="ig"><b>變成 App</b>　看範例，點一樣的圖。</p><p class="say">「蘋果的好朋友在哪裡？」</p></div>
+    <div class="box" style="--c:var(--amber)"><h3>組合</h3><p><b>做法</b>　把屬於同一組的放在一起：水果放盤子、車子放停車場。</p><p><b>變簡單</b>　只分 2 類。</p><p><b>變難</b>　3 類，或「紅色的水果」。</p><p class="ig"><b>變成 App</b>　把圖拖進正確的籃子。</p><p class="say">「這個要放哪裡？」</p></div>
+    <div class="box" style="--c:var(--blue)"><h3>排序</h3><p><b>做法</b>　依大小、數量或故事的先後排好。</p><p><b>變簡單</b>　只排 3 張。</p><p><b>變難</b>　5 張，或抽掉一張問少了誰。</p><p class="ig"><b>變成 App</b>　照順序點選，再說一次。</p><p class="say">「毛毛蟲先吃什麼？」</p></div>
+    <div class="box" style="--c:var(--green)"><h3>線索</h3><p><b>做法</b>　蓋住一張，老師給提示：「紅紅的、圓圓的」，他來猜。</p><p><b>變簡單</b>　桌上留 2 張讓他選。</p><p><b>變難</b>　換他給提示、老師猜。</p><p class="ig"><b>變成 App</b>　提示一個一個出現。</p><p class="say">「猜猜我藏了哪一個？」</p></div>
+  </div>
+<div class="note" style="--c:var(--green)"><b>為什麼先學這四個</b><span>你們的手作教具幾乎都落在這四種裡。<b>知道是哪一種機制，就知道怎麼分級，也知道要請 AI 做哪一種 App。</b></span></div>
+</section>
+<section class="slide" data-title="可以調的八個旋鈕">
+  <div class="eyebrow" style="--c:var(--mag)"><span class="sq"></span>第二段　活動分級　怎麼調</div>
+  <h2>八個旋鈕：一次只轉一個</h2>
+<div class="tbl grow"><table class="adj k8"><tr><th>旋鈕</th><th>變簡單 ←</th><th>→ 變難</th></tr><tr><td style="--c:var(--mag)">選項數量</td><td>2 選 1</td><td>3 選 1 → 6 選 1 → 相似的選項</td></tr><tr><td style="--c:var(--amber)">提示多寡</td><td>示範、指給他看、圖卡提示</td><td>只說一次 → 不給提示</td></tr><tr><td style="--c:var(--blue)">材料</td><td>實物 → 照片</td><td>彩色圖卡 → 線條圖 → 文字</td></tr><tr><td style="--c:var(--green)">語言要求</td><td>指認、點選</td><td>單詞 → 短句 → 說出順序和原因</td></tr><tr><td style="--c:var(--sky)">步驟數量</td><td>一個步驟、一步一指令</td><td>兩步驟 → 自己完成整個流程</td></tr><tr><td style="--c:var(--ink)">動作要求</td><td>大張、厚卡、魔鬼氈</td><td>小貼紙、要對準、用剪刀</td></tr><tr><td style="--c:var(--mag)">時間與份量</td><td>3 題就結束</td><td>5 題 → 10 題；等待變長</td></tr><tr><td style="--c:var(--amber)">社會情境</td><td>一對一</td><td>和老師輪流 → 和一個同學輪流 → 小組</td></tr></table></div><div class="note" style="--c:var(--amber)"><b>為什麼一次只轉一個</b><span>同時把選項變多、提示拿掉，孩子失敗時你不知道是哪一個造成的。</span></div>
+</section>
+<section class="slide" data-title="提示階層就是一種分級">
+  <div class="eyebrow" style="--c:var(--mag)"><span class="sq"></span>第二段　活動分級　你們已經會的</div>
+  <h2>你們熟悉的提示階層，就是在做分級</h2>
+  <div class="dev">
+    <div class="ladder l6">
+      <p class="muted" style="font-weight:700">提示由少到多（孩子越獨立，越往上）</p>
+      <div class="mid" style="--c:var(--green)"><i>0</i><span><b>獨立完成</b><small>老師只說一次指令</small></span></div>
+      <div style="--c:var(--blue)"><i>1</i><span><b>視覺提示</b><small>圖卡、流程圖、正確答案的框框亮起來</small></span></div>
+      <div style="--c:var(--sky)"><i>2</i><span><b>手勢提示</b><small>老師指一下、看一下正確的位置</small></span></div>
+      <div style="--c:var(--amber)"><i>3</i><span><b>口語提示</b><small>「紅紅的、圓圓的那個」、說出第一個音</small></span></div>
+      <div style="--c:var(--mag)"><i>4</i><span><b>示範</b><small>老師做一次給他看，再換他</small></span></div>
+      <div style="--c:var(--ink)"><i>5</i><span><b>肢體協助</b><small>輕扶手肘或手背，帶著他完成</small></span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div class="box" style="flex:1;display:flex;flex-direction:column;justify-content:space-evenly"><h3 style="color:var(--mag);font-size:26px">用在教案裡</h3>
+        <ul class="bio" style="font-size:18.5px;gap:12px">
+          <li><b>記下今天用到第幾層</b>：這就是孩子在這個活動的級別。</li>
+          <li><b>有計畫地撤除</b>：連續幾次成功，就往上一層。</li>
+          <li><b>等一下再提示</b>：先等 3–5 秒，給他自己想的時間。</li>
+        </ul></div>
+<div class="note" style="--c:var(--green)"><b>接到 App</b><span>App 裡的「給我提示」按鈕、答錯後錯的選項變淡，就是把提示階層做進畫面裡。</span></div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="自閉症孩子的分級，多想四件事">
+  <div class="eyebrow" style="--c:var(--mag)"><span class="sq"></span>第二段　活動分級　自閉症兒童</div>
+  <h2>帶自閉症的孩子，分級時多想這四件事</h2>
+  <div class="can">
+    <div class="box" style="--c:var(--blue)"><h3>① 可以預期</h3><p>開始、過程、結束都看得見：流程圖、「還有 3 題」、固定的結束方式。</p><p class="eg">變難時，流程和版面不要跟著變。</p></div>
+    <div class="box" style="--c:var(--mag)"><h3>② 感覺負荷</h3><p>聲音、光線、觸感可能就是最難的那一格。先調環境，再調題目。</p><p class="eg">音效可以關、畫面不要閃、材料換觸感。</p></div>
+    <div class="box" style="--c:var(--amber)"><h3>③ 用他的興趣</h3><p>題目換成他喜歡的主題（車子、恐龍、數字），同樣的難度，願意做得更久。</p><p class="eg">興趣是動機，不是獎賞而已。</p></div>
+    <div class="box" style="--c:var(--green)"><h3>④ 不比快</h3><p>不計時、不搶答、不扣分。重複、簡單、做得到，比刺激重要。</p><p class="eg">成功的次數夠多，再加一點點難度。</p></div>
+  </div>
+  <div class="noterow" style="--k:2"><div class="note" style="--c:var(--blue)"><b>每個孩子不一樣</b><span>有的孩子喜歡音效、有的會摀耳朵。上面是起點，以你對這個孩子的觀察為準。</span></div><div class="note" style="--c:var(--mag)"><b>變難的訊號要清楚</b><span>跟孩子說「今天多一個選項喔」，不要偷偷變難。</span></div></div>
+</section>
+<section class="slide" data-title="範例：同一本繪本，三個級別">
+  <div class="eyebrow" style="--c:var(--mag)"><span class="sq"></span>第二段　活動分級　範例</div>
+  <h2>同一本毛毛蟲繪本，分成三個級別</h2>
+  <div class="lv3">
+    <div class="box" style="--c:var(--blue)"><h3>第 1 級　找一樣的</h3><p><b>做法</b>　老師拿出蘋果圖卡，孩子從 2 張裡面找一樣的。</p><p><b>提示</b>　範例一直放在桌上（視覺提示）。</p><p><b>語言要求</b>　指或拿，不用說。</p><p class="say">「找一樣的。」</p></div>
+    <div class="box" style="--c:var(--amber)"><h3>第 2 級　聽指令選</h3><p><b>做法</b>　不給範例，只說「毛毛蟲想吃蘋果」，從 3 張裡面選。</p><p><b>提示</b>　等 5 秒，需要時才指一下。</p><p><b>語言要求</b>　聽懂名稱；鼓勵跟著說「蘋果」。</p><p class="say">「毛毛蟲想吃蘋果。」</p></div>
+    <div class="box" style="--c:var(--mag)"><h3>第 3 級　排順序、說故事</h3><p><b>做法</b>　把 1 個蘋果、2 個梨子、3 個李子依故事順序排好。</p><p><b>提示</b>　只在一開始示範第一張。</p><p><b>語言要求</b>　用「先…再…最後…」說一次。</p><p class="say">「毛毛蟲先吃什麼？」</p></div>
+  </div>
+<div class="note" style="--c:var(--green)"><b>等一下會看到</b><span>這三個級別，就是示範 App 裡的第 1、2、3 關。<b>手作怎麼分級，App 就怎麼分關。</b></span></div>
+</section>
+<section class="slide" data-title="什麼時候升級、降級">
+  <div class="eyebrow" style="--c:var(--mag)"><span class="sq"></span>第二段　活動分級　怎麼決定</div>
+  <h2>看孩子的表現決定：升一級、停在這一級，還是降一級</h2>
+  <div class="lv3">
+    <div class="box" style="--c:var(--green)"><h3>升一級</h3><p>不用提示，大部分題目都做對（例如 5 題對 4 題），而且<b>連續兩次上課</b>都這樣。</p><p>做完還想再玩、開始自己加變化。</p><p class="say">一次只轉一個旋鈕。</p></div>
+    <div class="box" style="--c:var(--amber)"><h3>留在這一級</h3><p>有時對、有時需要提示。這就是剛剛好的位置。</p><p>換題目、換主題、換玩法，<b>難度不變</b>，讓他多成功幾次。</p><p class="say">同一份題目，換玩法。</p></div>
+    <div class="box" style="--c:var(--mag)"><h3>降一級</h3><p>連續答錯、每一題都要示範，或出現推開、離座、哭鬧。</p><p>馬上退回上一個做得到的級別，<b>用成功結束</b>今天的活動。</p><p class="say">降級不是退步，是找回起點。</p></div>
+  </div>
+<div class="note" style="--c:var(--blue)"><b>這是常用的經驗做法</b><span>「5 題對 4 題、連續兩次」是方便記錄的起點，不是固定標準。請依孩子和督導老師的建議調整。</span></div>
+</section>
+<section class="slide" data-title="實作②：把教案分成三級">
+  <div class="eyebrow" style="--c:var(--mag)"><span class="sq"></span>第二段　實作②<span class="time">8 分鐘</span></div>
+  <h2>實作②：把剛剛拆好的教案，分成三個級別</h2>
+  <div class="cols" style="--n:2;gap:22px">
+    <div class="tbl" style="padding:14px"><table class="sheet">
+      <tr><td>卡關的那一步</td><td>　<small>例：從盒子裡拿指定的水果貼紙</small></td></tr>
+      <tr><td>我要轉哪個旋鈕</td><td>　<small>例：選項數量、提示多寡</small></td></tr>
+      <tr><td>第 1 級</td><td>　<small>例：2 選 1，範例放在旁邊</small></td></tr>
+      <tr><td>第 2 級</td><td>　<small>例：3 選 1，只聽指令</small></td></tr>
+      <tr><td>第 3 級</td><td>　<small>例：依故事順序排，再說一次</small></td></tr>
+      <tr><td>過關的樣子</td><td>　<small>例：不用提示，5 題對 4 題</small></td></tr>
+    </table></div>
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+<div class="prompt"><div class="lab">指令・請 AI 幫忙分級<button class="copy">複製</button></div>這是我的活動分析（貼上剛剛的表格）。孩子卡在第（3）步，原因是（選項太多找不到）。請依「選項數量、提示多寡、材料、語言要求」這些旋鈕，設計三個級別：每一級寫做法、老師說的一句話、給什麼提示、過關的樣子。一次只改變一個旋鈕，並再給一個「今天狀況不好」時用的最簡單版本。</div><div class="note" style="--c:var(--mag)"><b>兩個人互相看</b><span>把第 1 級念給旁邊的同學聽：他照著做，做得出來嗎？做不出來，就是還不夠具體。</span></div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="為什麼把手作教案變成 App">
+  <div class="eyebrow" style="--c:var(--green)"><span class="sq"></span>第三段　手作教案變 App</div>
+  <h2>手作和 App 各有強項：手作先教，App 接著練</h2>
+  <div class="route">
+    <div class="box" style="--c:var(--amber)"><h3>手作教具</h3><span class="sub">你們現在的做法，請繼續</span>
+      <ul><li><b>摸得到</b>：撕、貼、拿、放，有真實的感覺和動作</li><li><b>面對面</b>：共同注意、眼神、輪流都在這裡發生</li><li><b>作品帶得走</b>：給家長看、回家再說一次</li></ul>
+      <p class="fit"><b>限制</b>　做一份很花時間、題目固定、容易壞、難度不好調。</p></div>
+    <div class="box" style="--c:var(--green)"><h3>App（平板、手機）</h3><span class="sub">今天要學的</span>
+      <ul><li><b>題目隨時換</b>：同一個玩法，換成車子、恐龍、他的生活照</li><li><b>每一關就是一個級別</b>：分級直接做進去</li><li><b>回饋一致</b>：每次答對的反應都一樣，孩子好預期</li></ul>
+      <p class="fit"><b>限制</b>　沒有實物操作；孩子可能只想自己滑，不看人。</p></div>
+  </div>
+<div class="note" style="--c:var(--green)"><b>建議的順序</b><span><b>繪本共讀 → 手作操作 → App 練習和換題目 → 回到實物和生活。</b>App 是其中一站，不是全部。</span></div>
+</section>
+<section class="slide" data-title="三條路線：現成模板、AI 做專屬 App、改別人做好的">
+  <div class="eyebrow" style="--c:var(--green)"><span class="sq"></span>第三段　手作教案變 App　三條路線</div>
+  <h2>三條路線：從最簡單的開始</h2>
+  <div class="route r3">
+    <div class="box" style="--c:var(--blue)"><h3>路線 A　一題多玩</h3><span class="sub">現成遊戲模板　約 5 分鐘</span>
+      <ul><li>請 AI 把教案整理成<b>題組文字</b>，整批貼上</li><li>同一份題目切換 27 種玩法</li><li>今天一定做得出來</li></ul>
+      <p class="fit"><b>適合</b>　圖卡配對、分類、順序、指認、命名。</p></div>
+    <div class="box" style="--c:var(--mag)"><h3>路線 B　AI 做專屬 App</h3><span class="sub">Gemini Canvas 或 ChatGPT　約 15 分鐘</span>
+      <ul><li>用說的、打字的，描述玩法和三個關卡</li><li>提示和回饋照你的教案設計</li><li>追問修改，發布成連結</li></ul>
+      <p class="fit"><b>適合</b>　模板沒有的玩法、特定孩子的提示方式。</p></div>
+    <div class="box" style="--c:var(--green)"><h3>路線 C　改別人做好的</h3><span class="sub">教案知識庫　回家慢慢試</span>
+      <ul><li>430 則教案可搜尋，兒童適用的有 146 則</li><li><b>下載程式檔</b>，交給 AI 改成自己的題目</li><li>不用從零開始</li></ul>
+      <p class="fit"><b>適合</b>　看到喜歡的教案，想換成自己的主題。</p></div>
+  </div>
+<div class="note" style="--c:var(--amber)"><b>三條都會用到今天前半段</b><span>不管哪一條，<b>題目是什麼、分成幾關、每關多難</b>，都來自你的活動分析和分級。</span></div>
+</section>
+<section class="slide" data-title="路線 A 先玩一下：一題多玩">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>第三段　路線 A　先玩一下</div>
+  <h2>先當孩子玩一次：同一份題目，換三種玩法</h2>
+  <div class="embed">
+    <iframe src="https://mattsue1003.github.io/one-set-many-games/" title="一題多玩" loading="lazy" allow="fullscreen"></iframe>
+    <aside>
+      <a class="qrbtn" href="https://mattsue1003.github.io/one-set-many-games/" target="_blank" rel="noopener"><img src="img/qr/one-set-many-games.svg" alt="開新分頁玩 QR code"><span>開新分頁玩 ↗<small>手機掃 QR，或點這裡</small></span></a>
+      <ol class="ol" style="font-size:18px;gap:10px">
+        <li>左邊選題組「台灣水果猜猜看」</li>
+        <li>玩 <b>配對連連看</b></li>
+        <li>按 🔀 換成 <b>分類大挑戰</b></li>
+        <li>再換成 <b>排順序</b>（題組改選「刷牙五步驟」）</li>
+      </ol>
+      <div class="note" style="--c:var(--blue)"><b>玩完想一想</b><span>這三種玩法，各在活動分級的哪一級？</span></div>
+    </aside>
+  </div>
+</section>
+<section class="slide" data-title="路線 A：請 AI 把教案變成題組">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>第三段　路線 A　做自己的題組</div>
+  <h2>請 AI 把教案整理成題組文字，整批貼進一題多玩</h2>
+  <div class="cols" style="--n:2;gap:22px">
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+<div class="prompt"><div class="lab">指令・產生題組文字（Gemini 或 ChatGPT）<button class="copy">複製</button></div>我在帶 4–6 歲自閉症兒童，教案是毛毛蟲繪本的「水果詞彙」。請幫我出 8 題，每題一行，格式固定為：
+題目｜答案｜錯誤選項（用逗號分隔）｜分類
+規則：題目用一個表情符號（例如 🍎），答案是它的名稱，錯誤選項給 2 個同類的名稱，分類寫「水果」或「不是水果」。只輸出這 8 行，不要其他說明。繁體中文。</div>      <div class="prompt" style="font-family:var(--f-mono);font-size:16px"><div class="lab">AI 會給你像這樣的文字</div>🍎｜蘋果｜梨子,草莓｜水果
+🍐｜梨子｜蘋果,橘子｜水果
+🧀｜起司｜蛋糕,香腸｜不是水果</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div class="box" style="flex:1;display:flex;flex-direction:column;justify-content:space-evenly"><h3 style="font-size:24px;color:var(--blue)">貼進去的四個步驟</h3>
+        <ol class="ol" style="font-size:18.5px;gap:10px">
+          <li>一題多玩右上角按 <b>＋ 新增題組</b>，取一個名字</li>
+          <li>把 AI 給的文字<b>整批貼上</b>（一行一題）</li>
+          <li>想用自己的教具照片：每一題可以<b>上傳圖片</b></li>
+          <li>回首頁挑玩法；題組存在這台裝置的瀏覽器裡</li>
+        </ol></div>
+<div class="note" style="--c:var(--mag)"><b>照片注意</b><span>可以拍教具、拍繪本以外的實物；<b>不要上傳孩子的臉</b>。繪本內頁有著作權，請用實物或表情符號代替。</span></div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="路線 A：玩法模板對上活動分級">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>第三段　路線 A　玩法就是級別</div>
+  <h2>同一份題目，換玩法就是在換級別</h2>
+  <div class="cols" style="--n:2;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:20px">
+<div class="tbl grow"><table class="adj"><tr><th>級別</th><th>一題多玩的玩法</th><th>孩子要做的事</th></tr><tr><td style="--c:var(--blue)">第 1 級</td><td>🎴 閃卡、🔗 配對連連看</td><td>看題目和答案、點一下配成一對</td></tr><tr><td style="--c:var(--amber)">第 2 級</td><td>🗂️ 分類大挑戰、⭕ 是非搶答</td><td>判斷屬於哪一類、對還是錯</td></tr><tr><td style="--c:var(--amber)">第 2 級</td><td>👀 少了誰、🃏 翻牌記憶</td><td>記住幾張卡，再找出來</td></tr><tr><td style="--c:var(--mag)">第 3 級</td><td>🪜 排順序</td><td>依故事或生活步驟的順序點選</td></tr><tr><td style="--c:var(--mag)">第 3 級</td><td>🕵️ 線索猜謎、💬 說說看</td><td>聽線索推測；用自己的話說</td></tr></table></div>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div class="box" style="flex:1;display:flex;flex-direction:column;justify-content:space-evenly"><h3 style="font-size:23px;color:var(--mag)">帶自閉症孩子的設定</h3>
+        <ul class="bio" style="font-size:17.5px;gap:9px">
+          <li>倒數秒數選<b>「不計時」</b></li>
+          <li>隊伍數選 <b>1 隊</b>，不比輸贏</li>
+          <li>怕聲音的孩子，先把<b>音效關掉</b></li>
+          <li>字的大小選<b>特大</b></li>
+        </ul></div>
+<div class="note" style="--c:var(--mag)"><b>先不要用</b><span>打地鼠、射氣球、傳炸彈、團隊搶答：要搶快、會突然出聲音，等孩子很熟了再試。</span></div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="路線 B 先玩一下：示範 App「毛毛蟲吃水果」">
+  <div class="eyebrow" style="--c:var(--mag)"><span class="sq"></span>第三段　路線 B　先看成品</div>
+  <h2>路線 B 的成品長這樣：三關就是剛剛的三個級別</h2>
+  <div class="embed">
+    <iframe src="demo.html" title="示範 App：毛毛蟲吃水果" loading="lazy"></iframe>
+    <aside>
+      <a class="qrbtn" style="grid-template-columns:1fr" href="demo.html" target="_blank" rel="noopener"><span>開新分頁玩 ↗<small>投影時點這裡放大</small></span></a>
+      <ol class="ol" style="font-size:17.5px;gap:9px">
+        <li><b>第 1 關</b>　看著範例，2 選 1 找一樣的</li>
+        <li><b>第 2 關</b>　聽指令，3 選 1；有「給我提示」</li>
+        <li><b>第 3 關</b>　從少排到多，再說一次</li>
+      </ol>
+      <div class="note" style="--c:var(--green)"><b>找找看</b><span>沒有計時、答錯不扣分、聲音可以關、每關 5 題、有清楚的結束畫面。</span></div>
+    </aside>
+  </div>
+</section>
+<section class="slide" data-title="哪些手作教案適合變成 App">
+  <div class="eyebrow" style="--c:var(--mag)"><span class="sq"></span>第三段　路線 B　選教案</div>
+  <h2>手作教案怎麼對應到 App 的玩法</h2>
+<div class="tbl grow"><table class="adj"><tr><th>你的手作教案</th><th>變成 App 的玩法</th><th>分級可以轉的旋鈕</th></tr><tr><td style="--c:var(--blue)">圖卡配對、找一樣的</td><td>看範例，點一樣的圖</td><td>選項 2 → 3 → 6 個；相似度</td></tr><tr><td style="--c:var(--amber)">聽指令拿東西</td><td>聽語音，點正確的圖</td><td>指令長度；有沒有「再聽一次」</td></tr><tr><td style="--c:var(--mag)">故事順序卡</td><td>依順序點選或拖曳</td><td>3 張 → 4 張 → 5 張</td></tr><tr><td style="--c:var(--green)">詞彙分類（吃的／穿的）</td><td>把圖拖進兩個籃子</td><td>2 類 → 3 類；類別的相似度</td></tr><tr><td style="--c:var(--sky)">情緒臉譜</td><td>看情境圖，選表情</td><td>2 種 → 4 種情緒；加上「為什麼」</td></tr><tr><td style="--c:var(--ink)">輪流遊戲</td><td>畫面顯示「換老師」「換我」</td><td>等待時間；輪流的人數</td></tr></table></div><div class="note" style="--c:var(--amber)"><b>不適合變成 App 的</b><span>口腔動作、需要真正摸到的感覺經驗、和同學面對面的互動。這些留在手作和真人活動裡。</span></div>
+</section>
+<section class="slide" data-title="App 指令六要素">
+  <div class="eyebrow" style="--c:var(--mag)"><span class="sq"></span>第三段　路線 B　下指令</div>
+  <h2>App 指令六要素：前半堂的分析和分級，直接寫進去</h2>
+  <div class="formula" style="grid-template-columns:repeat(6,minmax(0,1fr))">
+    <div style="--c:var(--blue)"><b>① 給誰用</b><small>年齡、能力、誰陪著玩（不寫姓名）</small></div>
+    <div style="--c:var(--amber)"><b>② 教學目標</b><small>聽指令指認水果名稱</small></div>
+    <div style="--c:var(--green)"><b>③ 玩法與題目</b><small>怎麼操作、有哪些題目</small></div>
+    <div style="--c:var(--mag)"><b>④ 分成三關</b><small>每一關只改一個旋鈕</small></div>
+    <div style="--c:var(--sky)"><b>⑤ 提示與回饋</b><small>答對、答錯、提示按鈕</small></div>
+    <div style="--c:var(--ink)"><b>⑥ 外觀與限制</b><small>大按鈕、不計時、可關聲音</small></div>
+  </div>
+  <div class="cols" style="--n:2;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:18px">
+    <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+      <div class="bad" style="font-size:17px"><b>不夠清楚</b>　「幫我做一個教自閉症小孩的遊戲。」<br>→ AI 會做出有計時、有扣分、很花俏的遊戲。</div>
+<div class="note" style="--c:var(--blue)"><b>不知道怎麼寫</b><span>最後加一句：「開始做之前，先問我 5 個你需要知道的問題。」</span></div>
+    </div>
+<div class="prompt"><div class="lab">完整指令（六要素都有）<button class="copy">複製</button></div>請用 Canvas 做一個平板上玩的教學小遊戲網頁「毛毛蟲吃水果」。①使用者：4–6 歲自閉症兒童，由老師一對一陪著玩。②目標：聽指令指認水果名稱。③題目：蘋果、梨子、草莓、橘子、香蕉、葡萄、西瓜，用表情符號當圖。④分三關，每關 5 題：第 1 關畫面上方有範例，2 選 1 找一樣的；第 2 關沒有範例，朗讀並顯示「毛毛蟲想吃○○」，3 選 1；第 3 關把 1 個、2 個、3 個水果從少排到多。⑤答對：星星加一句「答對了」；答錯：不扣分，錯的選項變淡，可以再選；第 2 關有「再聽一次」和「給我提示」按鈕。⑥外觀：米白底、大圖大按鈕、畫面乾淨不閃爍、不計時、右上角可以關聲音、每關結束有「完成了」畫面和「結束」按鈕。繁體中文。</div>
+  </div>
+</section>
+<section class="slide" data-title="路線 B 實作：Gemini Canvas 五個步驟">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>第三段　路線 B　實作：Gemini Canvas</div>
+  <h2>Gemini Canvas：貼上指令，兩分鐘做出 App</h2>
+  <div class="stepper" data-stepper>
+    <ol class="steps"><li data-img="img/c01_prompt.jpg" data-cap="操作畫面（截圖的題目是另一堂課的例子，操作位置相同）"><span class="n">1</span><div><b>開新對話，選「Canvas」，貼上指令</b><p>用 Google 帳號登入 gemini.google.com。輸入框下方的工具選 Canvas，貼上六要素指令。</p></div></li><li data-img="img/c02_toolbar.jpg" data-cap="寫完會直接顯示預覽；上方有「程式碼／預覽／匯出／分享」"><span class="n">2</span><div><b>等它寫完，看預覽</b><p>大約 1–2 分鐘。右邊出現可以操作的畫面，上方有工具列。</p></div></li><li data-img="img/c03_full.jpg" data-cap="全螢幕預覽。Gemini 常會自己多加功能，不要的直接請它拿掉"><span class="n">3</span><div><b>按全螢幕，自己玩一次</b><p>三關都玩一次。看到計時、計分、太花俏的動畫，下一步請它拿掉。</p></div></li><li data-img="img/c04_question.jpg" data-cap="逐題檢查：題目、答案、字的大小"><span class="n">4</span><div><b>逐題檢查內容</b><p>題目和答案由你把關。用孩子的眼睛看：知道要點哪裡嗎？知道什麼時候結束嗎？</p></div></li><li data-img="img/c05_correct.jpg" data-cap="答對的回饋：太刺激就請它改得安靜一點"><span class="n">5</span><div><b>檢查答對、答錯的回饋</b><p>彩帶和音效太強，就說「答對只要一顆星星和一句話」。</p></div></li></ol>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <figure class="shot" style="flex:1"><div class="stepbar"></div><div class="frame"><img alt=""></div><figcaption><span class="cap"></span><span class="hint">↓ 下一步</span></figcaption></figure>
+      <div class="noterow" style="--k:2"><a class="qrbtn" href="https://gemini.google.com/" target="_blank" rel="noopener"><img src="img/qr/gemini.svg" alt="Gemini QR code"><span>Gemini ↗<small>gemini.google.com</small></span></a><a class="qrbtn" href="https://chatgpt.com/" target="_blank" rel="noopener"><img src="img/qr/chatgpt.svg" alt="ChatGPT QR code"><span>ChatGPT ↗<small>備案：一樣貼上指令</small></span></a></div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="追問修改：一次改一件事">
+  <div class="eyebrow" style="--c:var(--mag)"><span class="sq"></span>第三段　路線 B　追問修改</div>
+  <h2>第一版一定不完美：一次請它改一件事</h2>
+  <div class="cols" style="--n:2;gap:20px">
+<div class="prompt"><div class="lab">太刺激<button class="copy">複製</button></div>請修改：拿掉計時和分數，答對只顯示一顆星星和「答對了」，不要彩帶和閃爍。其他地方不要改。</div><div class="prompt"><div class="lab">太難或太簡單<button class="copy">複製</button></div>第 2 關改成先 2 選 1，連續答對 3 題才變成 3 選 1。其他地方不要改。</div><div class="prompt"><div class="lab">加上提示階層<button class="copy">複製</button></div>第 2 關答錯一次後，正確答案的外框變成藍色；再錯一次，朗讀「是這一個」並讓正確答案輕輕放大。</div><div class="prompt"><div class="lab">換成孩子喜歡的主題<button class="copy">複製</button></div>題目全部換成交通工具：公車、火車、飛機、摩托車、腳踏車、船、救護車。玩法和三關都不變。</div><div class="prompt"><div class="lab">讓老師好操作<button class="copy">複製</button></div>加一個老師用的小選單：可以選從第幾關開始、每關幾題（3／5／10）、開關聲音。</div><div class="prompt"><div class="lab">看不懂它做了什麼<button class="copy">複製</button></div>請用三句話告訴我這一版改了什麼，還有我應該檢查哪些地方。</div>
+  </div>
+</section>
+<section class="slide" data-title="自閉症友善的 App 設計清單">
+  <div class="eyebrow" style="--c:var(--mag)"><span class="sq"></span>第三段　路線 B　檢查設計</div>
+  <h2>做好之後，用孩子的眼睛檢查這六件事</h2>
+  <div class="cols" style="--n:2;gap:20px">
+    <ul class="check">
+      <li><label><input type="checkbox" id="d1"><span><b>畫面乾淨</b><br><small class="muted">一個畫面只做一件事，沒有會動的裝飾。</small></span></label></li>
+      <li><label><input type="checkbox" id="d2"><span><b>不計時、不扣分</b><br><small class="muted">答錯可以再選，沒有倒數的壓力。</small></span></label></li>
+      <li><label><input type="checkbox" id="d3"><span><b>聲音可以關，沒有突然的大聲</b><br><small class="muted">音效短、音量固定。</small></span></label></li>
+    </ul>
+    <ul class="check">
+      <li><label><input type="checkbox" id="d4"><span><b>看得到進度和結束</b><br><small class="muted">「第 2 題，共 5 題」；有清楚的「完成了」。</small></span></label></li>
+      <li><label><input type="checkbox" id="d5"><span><b>每一題的版面都一樣</b><br><small class="muted">按鈕位置固定，變難時只有題目變。</small></span></label></li>
+      <li><label><input type="checkbox" id="d6"><span><b>按鈕夠大，點錯不會跳走</b><br><small class="muted">沒有廣告、沒有連到別的網頁的連結。</small></span></label></li>
+    </ul>
+  </div>
+<div class="note" style="--c:var(--blue)"><b>最後一關檢查</b><span>請一位同學當孩子玩一次，你不說話只觀察：他在哪裡停下來？那裡就是要改的地方。</span></div>
+</section>
+<section class="slide" data-title="圖片和聲音從哪裡來">
+  <div class="eyebrow" style="--c:var(--green)"><span class="sq"></span>第三段　路線 B　素材</div>
+  <h2>圖片和聲音：四種來源，從最簡單的開始</h2>
+  <div class="can">
+    <div class="box" style="--c:var(--amber)"><h3>① 表情符號</h3><p>🍎🚌🐶 直接寫在指令裡，最快、不會出錯，放大也清楚。</p><p class="eg">今天先用這個。</p></div>
+    <div class="box" style="--c:var(--blue)"><h3>② 請 AI 畫簡單的圖</h3><p>指令寫「用簡單的線條圖示（SVG）」。適合形狀、表情、日常物品。</p><p class="eg">複雜的圖常常畫得不像，要檢查。</p></div>
+    <div class="box" style="--c:var(--green)"><h3>③ 自己拍的教具照片</h3><p>拍你做的教具、教室裡的實物。一題多玩可以每題上傳；Canvas 可以附上圖片請它放進去。</p><p class="eg">只拍物品，不拍孩子。</p></div>
+    <div class="box" style="--c:var(--mag)"><h3>④ 語音朗讀</h3><p>指令寫「用瀏覽器的語音朗讀題目，語言 zh-TW，速度慢一點」。</p><p class="eg">各台平板的聲音不太一樣，上課前先試。</p></div>
+  </div>
+<div class="note" style="--c:var(--amber)"><b>實測經驗</b><span>請 Gemini Canvas 在遊戲裡「自動生成圖片」常常失敗，會變成它自己畫的簡圖。<b>需要好看的圖，先另外做好再上傳。</b></span></div>
+</section>
+<section class="slide" data-title="發布：分享連結">
+  <div class="eyebrow" style="--c:var(--mag)"><span class="sq"></span>第三段　路線 B　發布：分享連結</div>
+  <h2>做好的 App 發布成連結：平板、手機打開就能用</h2>
+  <div class="stepper" data-stepper>
+    <ol class="steps"><li data-img="img/ws/gem_canvas.jpg" data-cap="Canvas 右上角：程式碼／預覽、匯出、分享"><span class="n">1</span><div><b>按 Canvas 右上角的「分享」</b><p>在預覽畫面上方，「匯出」旁邊的圖示。</p></div></li><li data-img="img/ws/gem_share.jpg" data-cap="按下去就產生公開連結，而且已經自動複製好了"><span class="n">2</span><div><b>連結已經自動複製</b><p>出現 share.gemini.google 開頭的連結，貼到自己的 LINE 記事本或教案檔裡。</p></div></li><li data-img="img/ws/gem_warn.jpg" data-cap="第一次打開：Gemini 會先提醒「這個應用程式是由他人打造」"><span class="n">3</span><div><b>打開連結，先按「繼續」</b><p>這是 Google 的安全提醒。家長第一次打開也會看到，先跟他們說一聲。</p></div></li><li data-img="img/ws/gem_shared.jpg" data-cap="按繼續後就能玩（截圖是另一堂課的成品）"><span class="n">4</span><div><b>加到平板主畫面</b><p>iPad 用 Safari 打開，按「分享 → 加入主畫面」，以後點圖示就開。</p></div></li></ol>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <figure class="shot" style="flex:1"><div class="stepbar"></div><div class="frame"><img alt=""></div><figcaption><span class="cap"></span><span class="hint">↓ 下一步</span></figcaption></figure>
+      <div class="note" style="--c:var(--mag)"><b>發布前想一想</b><span>拿到連結的人都能打開。<b>題目裡不要有孩子的姓名、照片、協會的內部資料。</b>不想分享了，到 Gemini「設定 → 你的公開連結」刪除。</span></div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="路線 C：教案知識庫，下載程式檔請 AI 改">
+  <div class="eyebrow" style="--c:var(--green)"><span class="sq"></span>第三段　路線 C　改別人做好的</div>
+  <h2>教案知識庫：找到喜歡的教案，下載程式檔請 AI 改成你的</h2>
+  <div class="embed">
+    <iframe src="https://mattsue1003.github.io/lesson-kb/" title="教案知識庫" loading="lazy"></iframe>
+    <aside>
+      <a class="qrbtn" href="https://mattsue1003.github.io/lesson-kb/" target="_blank" rel="noopener"><img src="img/qr/lesson-kb.svg" alt="開啟教案知識庫 QR code"><span>開啟教案知識庫 ↗<small>臉書教案整理，可搜尋、篩選</small></span></a>
+      <ol class="ol" style="font-size:17px;gap:9px">
+        <li>搜尋「配對」「貼紙」「剪刀」「感覺」，或篩選對象「兒童」</li>
+        <li>卡片上按<b>「下載程式檔，改成我的版本」</b></li>
+        <li>把檔案上傳給 Gemini 或 ChatGPT，說要改什麼</li>
+      </ol>
+      <div class="prompt"><div class="lab">指令・改成我的版本<button class="copy">複製</button></div>這是一個教案網頁的程式檔。請保留玩法和版面，把題目換成（交通工具 8 種），字再大一點，拿掉計時。改好後給我完整的檔案。</div>
+    </aside>
+  </div>
+</section>
+<section class="slide" data-title="實作③：把一個手作教案變成 App">
+  <div class="eyebrow" style="--c:var(--green)"><span class="sq"></span>第三段　實作③<span class="time">25 分鐘</span></div>
+  <h2>實作③：兩人一組，把你的手作教案變成 App</h2>
+  <div class="cols" style="--n:2;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:22px">
+    <ul class="check">
+      <li><label><input type="checkbox" id="w1"><span><b>選路線</b>　A 一題多玩，或 B Gemini Canvas<span class="time">2′</span><br><small class="muted">第一次用 AI 的同學，先走路線 A。</small></span></label></li>
+      <li><label><input type="checkbox" id="w2"><span><b>把實作①②的內容寫進指令</b><span class="time">5′</span><br><small class="muted">題目、三個級別、提示方式、過關的樣子。</small></span></label></li>
+      <li><label><input type="checkbox" id="w3"><span><b>做出第一版，自己玩一次</b><span class="time">6′</span><br><small class="muted">三關都要玩到結束畫面。</small></span></label></li>
+      <li><label><input type="checkbox" id="w4"><span><b>追問修改兩次</b><span class="time">6′</span><br><small class="muted">對照友善設計清單，一次改一件事。</small></span></label></li>
+      <li><label><input type="checkbox" id="w5"><span><b>交換試玩，分享連結</b><span class="time">6′</span><br><small class="muted">同學當孩子玩，你只觀察；最後把連結貼到班級群組。</small></span></label></li>
+    </ul>
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+<div class="note" style="--c:var(--green)"><b>做完要帶走的</b><span>一個可以打開的連結，加上一句話：「這個 App 是哪個教案變的、分成哪三級」。</span></div><div class="note" style="--c:var(--amber)"><b>卡住的時候</b><span>把畫面截圖貼給 AI，說「我要的是……，現在是……，請修改」。再不行，開新對話重貼指令。</span></div><div class="note" style="--c:var(--blue)"><b>做得快的組</b><span>把題目換成另一個主題，或再加一個「今天狀況不好」用的第 0 關。</span></div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="帶 App 的時候，大人還是主角">
+  <div class="eyebrow" style="--c:var(--green)"><span class="sq"></span>第三段　帶到孩子面前</div>
+  <h2>平板是教具，不是保母：帶的時候做這四件事</h2>
+  <div class="can">
+    <div class="box" style="--c:var(--blue)"><h3>① 平板放中間</h3><p>放在你和孩子之間的桌上，或由你拿著。孩子看螢幕，也看得到你。</p><p class="eg">不要讓他抱著自己滑。</p></div>
+    <div class="box" style="--c:var(--amber)"><h3>② 先說再點</h3><p>點之前先指、先說或先看老師一眼。App 給題目，溝通發生在你們之間。</p><p class="eg">「你要哪一個？」等他表達，再讓他點。</p></div>
+    <div class="box" style="--c:var(--green)"><h3>③ 輪流</h3><p>一題孩子、一題老師。老師那一題可以故意慢一點、說出想法。</p><p class="eg">「換我。嗯…毛毛蟲想吃梨子，在這裡！」</p></div>
+    <div class="box" style="--c:var(--mag)"><h3>④ 接回實物</h3><p>玩完一關，回到繪本或教具再做一次，把學到的帶回真實的東西上。</p><p class="eg">時間短：一次 5–10 分鐘就收。</p></div>
+  </div>
+<div class="note" style="--c:var(--mag)"><b>結束也要設計</b><span>預告「再玩 2 題就收」，按 App 的「結束」畫面，孩子自己把平板交給老師。固定的結束方式，比突然收走好很多。</span></div>
+</section>
+<section class="slide" data-title="帶到協會之前的檢查清單">
+  <div class="eyebrow" style="--c:var(--sky)"><span class="sq"></span>收尾　AI 會出錯</div>
+  <h2>帶到孩子面前之前，檢查這五件事</h2>
+  <div class="cols" style="--n:2">
+    <ul class="check" id="safe">
+      <li><label><input type="checkbox" id="k1"><span><b>沒有孩子的個資</b><br><small class="muted">姓名、照片、診斷、協會內部資料都不放進 AI 和 App。</small></span></label></li>
+      <li><label><input type="checkbox" id="k2"><span><b>自己從頭玩到尾一次</b><br><small class="muted">每一關、答對、答錯、結束畫面都點過。</small></span></label></li>
+      <li><label><input type="checkbox" id="k3"><span><b>題目和答案是對的</b><br><small class="muted">AI 出的題目可能有錯字、錯的配對。</small></span></label></li>
+      <li><label><input type="checkbox" id="k4"><span><b>在要用的那台平板試過</b><br><small class="muted">聲音、字的大小、網路，現場常常不一樣。</small></span></label></li>
+      <li><label><input type="checkbox" id="k5"><span><b>準備好沒有平板的版本</b><br><small class="muted">沒電、沒網路、孩子今天不想碰螢幕，就用手作。</small></span></label></li>
+    </ul>
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+<div class="note" style="--c:var(--mag)"><b>AI 很有自信</b><span>它講錯的時候語氣也很肯定。活動分析和分級的建議，請和督導老師討論後再用。</span></div><div class="note" style="--c:var(--blue)"><b>圖片的著作權</b><span>繪本的圖不要掃描放進 App。用表情符號、自己拍的實物、自己畫的圖。</span></div><div class="note" style="--c:var(--green)"><b>記錄下來</b><span>今天玩到第幾關、用了哪一層提示，寫進紀錄；下次的指令會更準。</span></div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="提示詞庫">
+  <div class="eyebrow" style="--c:var(--sky)"><span class="sq"></span>收尾　帶回去用</div>
+  <h2>提示詞庫：把（ ）換掉就能用</h2>
+  <div class="cols" style="--n:2">
+<div class="prompt"><div class="lab">活動分析<button class="copy">複製</button></div>我在帶（年齡、能力）的自閉症兒童，活動是（ ）。請拆成 6–8 個步驟，每步列出需要的感覺、動作、認知、語言溝通、社會情緒能力，並指出最可能卡住的 3 步。用表格。</div><div class="prompt"><div class="lab">活動分級<button class="copy">複製</button></div>孩子卡在（第幾步、原因）。請只調整（選項數量／提示／材料／語言要求）其中一個旋鈕，設計三個級別，每級寫做法、老師說的話、提示、過關的樣子。</div><div class="prompt"><div class="lab">題組文字（一題多玩）<button class="copy">複製</button></div>主題（ ），出 8 題，每題一行：題目｜答案｜錯誤選項（逗號分隔）｜分類。題目用一個表情符號。只輸出這 8 行。</div><div class="prompt"><div class="lab">做 App（Gemini Canvas）<button class="copy">複製</button></div>用 Canvas 做平板小遊戲：使用者（ ）、目標（ ）、題目（ ）、分三關（ ）、答對答錯的回饋（ ）。不計時、不扣分、可關聲音、畫面乾淨、有結束畫面。繁體中文。</div><div class="prompt"><div class="lab">依孩子調整<button class="copy">複製</button></div>這個孩子（做得到什麼、做不到什麼、喜歡什麼、怕什麼）。請把遊戲改成適合他的版本，並說明你改了哪個旋鈕。</div><div class="prompt"><div class="lab">給家長的說明<button class="copy">複製</button></div>請用 5 句話寫給家長：這個 App 在練什麼、在家怎麼陪玩、一次玩多久、什麼情況先不要玩。語氣溫和，不用專有名詞。</div>
+  </div>
+</section>
+<section class="slide" data-title="一張表帶走：從教案到 App">
+  <div class="eyebrow" style="--c:var(--sky)"><span class="sq"></span>收尾　設計單</div>
+  <h2>一張表帶走：下一個教案照這六格做</h2>
+  <div class="tbl grow" style="padding:14px"><table class="sheet" style="height:100%">
+    <tr><td>① 教案與目標</td><td>哪一本繪本、哪一個手作、要練的溝通目標<small>例：毛毛蟲繪本＋水果貼貼畫；聽指令指認水果</small></td></tr>
+    <tr><td>② 步驟（活動分析）</td><td>5–8 個步驟，一步一個動作<small>例：坐好聽 → 回答 → 拿貼紙 → 撕 → 貼 → 說一說</small></td></tr>
+    <tr><td>③ 卡關點與原因</td><td>孩子停在哪一步？是六個面向裡的哪一個？<small>例：第 3 步，選項太多（認知）</small></td></tr>
+    <tr><td>④ 三個級別（活動分級）</td><td>轉哪一個旋鈕？每一級長什麼樣子？<small>例：2 選 1 → 3 選 1 只聽指令 → 排順序再說</small></td></tr>
+    <tr><td>⑤ App 路線與指令</td><td>A 一題多玩的題組文字，或 B 六要素指令<small>三個級別＝三關；提示階層＝提示按鈕</small></td></tr>
+    <tr><td>⑥ 試玩後要改的</td><td>同學當孩子玩，在哪裡停下來？<small>對照友善設計清單，一次改一件事</small></td></tr>
+  </table></div>
+</section>
+<section class="slide" data-title="今天帶走三件事">
+  <div class="eyebrow" style="--c:var(--sky)"><span class="sq"></span>收尾　課後試試看</div>
+  <h2>下一次去協會之前，先試這三件事</h2>
+  <div class="cols" style="--n:2">
+    <ul class="check">
+      <li><label><input type="checkbox" id="h1"><span><b>拆一個教案</b>：寫出步驟，圈出一個孩子卡住的那一步</span></label></li>
+      <li><label><input type="checkbox" id="h2"><span><b>分三級</b>：只轉一個旋鈕，寫出每一級過關的樣子</span></label></li>
+      <li><label><input type="checkbox" id="h3"><span><b>做一個 App</b>：用一題多玩或 Gemini，帶去之前自己玩一次</span></label></li>
+    </ul>
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+<div class="note" style="--c:var(--blue)"><b>今天三重點</b><span>活動分析找出卡在哪裡｜活動分級調到剛剛好｜AI 把級別做成關卡。</span></div><div class="note" style="--c:var(--mag)"><b>記得</b><span>不放孩子的個資；App 不取代手作和面對面；AI 的建議先和督導討論。</span></div><div class="note" style="--c:var(--green)"><b>有成就感的一步</b><span>把今天做的連結傳給一位同學，請他回你一句：哪一關最適合他帶的孩子。</span></div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="更多兒童適用的現成教案">
+  <div class="eyebrow" style="--c:var(--sky)"><span class="sq"></span>收尾　帶回去用</div>
+  <h2>更多兒童適用的現成教案（都免費，也都能下載來改）</h2>
+<div class="exgrid" style="--m:4"><a class="ex" href="https://mattsue1003.github.io/lesson-kb/" target="_blank" rel="noopener"><div class="ph"><img src="img/ex/lesson-kb.jpg" alt="教案知識庫 畫面" loading="lazy"></div><div class="row"><span><b>教案知識庫</b><small>430 則臉書教案整理，可搜尋、下載程式檔</small></span><img class="q" src="img/qr/lesson-kb.svg" alt="教案知識庫 QR code"></div></a><a class="ex" href="https://mattsue1003.github.io/one-set-many-games/" target="_blank" rel="noopener"><div class="ph"><img src="img/ex/one-set-many-games.jpg" alt="一題多玩 畫面" loading="lazy"></div><div class="row"><span><b>一題多玩</b><small>同一份題目 27 種玩法，今天的路線 A</small></span><img class="q" src="img/qr/one-set-many-games.svg" alt="一題多玩 QR code"></div></a><a class="ex" href="https://mattsue1003.github.io/emotion-bear-class/" target="_blank" rel="noopener"><div class="ph"><img src="img/ex/emotion-bear-class.jpg" alt="熊熊心情教室 畫面" loading="lazy"></div><div class="row"><span><b>熊熊心情教室</b><small>熊臉情緒辨識互動課，有語音</small></span><img class="q" src="img/qr/emotion-bear-class.svg" alt="熊熊心情教室 QR code"></div></a><a class="ex" href="https://mattsue1003.github.io/sensory-play-lessons/" target="_blank" rel="noopener"><div class="ph"><img src="img/ex/sensory-play-lessons.jpg" alt="感覺遊戲教案庫 畫面" loading="lazy"></div><div class="row"><span><b>感覺遊戲教案庫</b><small>100 個感覺遊戲，步驟圖和帶領話術</small></span><img class="q" src="img/qr/sensory-play-lessons.svg" alt="感覺遊戲教案庫 QR code"></div></a><a class="ex" href="https://mattsue1003.github.io/sticker-creation/" target="_blank" rel="noopener"><div class="ph"><img src="img/ex/sticker-creation.jpg" alt="標籤貼紙畫生成器 畫面" loading="lazy"></div><div class="row"><span><b>標籤貼紙畫生成器</b><small>圓點貼紙貼出圖畫，三段難度</small></span><img class="q" src="img/qr/sticker-creation.svg" alt="標籤貼紙畫生成器 QR code"></div></a><a class="ex" href="https://mattsue1003.github.io/scissors-cut-generator/" target="_blank" rel="noopener"><div class="ph"><img src="img/ex/scissors-cut-generator.jpg" alt="小剪刀練習單生成器 畫面" loading="lazy"></div><div class="row"><span><b>小剪刀練習單生成器</b><small>五級分級練習單，附 30 分鐘教案</small></span><img class="q" src="img/qr/scissors-cut-generator.svg" alt="小剪刀練習單生成器 QR code"></div></a><a class="ex" href="https://mattsue1003.github.io/something-strange/" target="_blank" rel="noopener"><div class="ph"><img src="img/ex/something-strange.jpg" alt="哪裡怪怪的 畫面" loading="lazy"></div><div class="row"><span><b>哪裡怪怪的</b><small>找出圖裡不合理的地方，再說為什麼</small></span><img class="q" src="img/qr/something-strange.svg" alt="哪裡怪怪的 QR code"></div></a><a class="ex" href="https://mattsue1003.github.io/foot-aninmal/" target="_blank" rel="noopener"><div class="ph"><img src="img/ex/foot-aninmal.jpg" alt="這是誰的腳印 畫面" loading="lazy"></div><div class="row"><span><b>這是誰的腳印</b><small>動物腳印三選一，可列印配對卡</small></span><img class="q" src="img/qr/foot-aninmal.svg" alt="這是誰的腳印 QR code"></div></a></div>
+</section>
+<section class="slide cover" data-title="謝謝聆聽">
+  <div class="confetti" aria-hidden="true">
+    <i style="left:6%;top:10%;width:30px;height:30px;background:var(--mag)"></i>
+    <i style="left:93%;top:72%;width:22px;height:22px;background:var(--lime);animation-delay:-2s"></i>
+    <i style="left:48%;top:6%;width:18px;height:18px;background:var(--sky);animation-delay:-1s"></i>
+    <i style="left:56%;top:84%;width:40px;height:40px;background:var(--amber);animation-delay:-3s"></i>
+  </div>
+  <div class="eyebrow"><span class="sq"></span>謝謝大家</div>
+  <div class="cols" style="--n:2;grid-template-columns:minmax(0,1fr) auto;align-items:center;position:relative">
+    <div style="display:flex;flex-direction:column;gap:20px;min-width:0">
+      <h2 style="font-size:54px;line-height:1.3">先會拆、再會調，<br>AI 才幫得上忙。</h2>
+      <p class="lede" style="font-size:23px">你們做的每一份手作教具，都已經是一份活動設計。今天多了兩個工具把它說清楚，再多一個幫手把它做出來。</p>
+      <p style="font-size:19px"><b>講師</b>　蔡欣潔 護理師　｜　<b>教材設計</b>　愛迪樂治療所 鍾孟修 職能治療師</p>
+    </div>
+    <div class="endqrs">
+      <a class="fbcard" href="https://mattsue1003.github.io/slp-activity-app/" target="_blank" rel="noopener"><img src="img/qr-deck.svg" alt="本簡報 QR code"><b>帶走<br>這份簡報</b><span class="fbbtn" style="background:var(--ink)">開啟簡報 ↗</span></a>
+      <a class="fbcard" href="https://www.facebook.com/profile.php?id=100063748491881" target="_blank" rel="noopener"><img src="img/qr-fb.svg" alt="粉絲專頁 QR code"><b>粉絲專頁<br>看更多教案</b><span class="fbbtn">前往 ↗</span></a>
+    </div>
+  </div>
+  <p class="muted" style="font-size:14px;position:relative">範例教案皆可免費使用。課堂上的孩子照片與協會資料不放進簡報，也請不要放進 AI。</p>
+</section>
+
+
+<style>
+/* 審查修正 11/15：手機版 */
+@media (max-width:900px){
+  body.scroll .slide>.cols{max-height:none!important}
+  body.scroll .slide>.cols>figure.shot{height:auto!important}
+  .note{flex-direction:column;align-items:stretch!important;gap:4px}
+  .note>*{text-align:left}
+  .copy{min-height:36px;padding:6px 16px;font-size:13px}
+  .cover h2[style*="font-size:44px"]{font-size:30px!important}
+  .tbl:has(table.cards){overflow:visible}
+  table.cmp.cards tr.hd{display:none}
+  table.cmp.cards,table.cmp.cards tbody,table.cmp.cards tr,table.cmp.cards td{display:block;width:auto!important}
+  table.cmp.cards tr{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:10px;background:var(--paper)}
+  table.cmp.cards td{border:0;padding:4px 0;white-space:normal!important}
+  table.cmp.cards td:first-child{font-size:17px;padding-bottom:6px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+  table.cmp.cards td[data-label]::before{content:attr(data-label);display:block;font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--lc,var(--muted))}
+}
+</style>
+</div></main>
+
+<button class="navbtn prev" id="prev" aria-label="上一頁">←</button>
+<button class="navbtn next" id="next" aria-label="下一頁">→</button>
+<div class="ctas">
+  
+</div>
+<nav class="toc" id="toc" aria-label="目錄"><ol id="tocList"></ol></nav>
+<div class="lightbox" id="lb"><img alt=""></div>
+
+<script>
+(function(){
+  const slides=[...document.querySelectorAll('.slide')];
+  const stage=document.getElementById('stage'), vp=document.getElementById('vp');
+  let cur=0;
+  const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  slides.forEach((s,i)=>s.id='s'+(i+1));
+  // TOC
+  const tl=document.getElementById('tocList');
+  slides.forEach((s,i)=>{const li=document.createElement('li');li.innerHTML=`<a href="#s${i+1}"><i>${i+1}</i><span>${s.dataset.title||''}</span></a>`;tl.appendChild(li)});
+  const toc=document.getElementById('toc');
+  function toggleToc(v){toc.classList.toggle('on',v??!toc.classList.contains('on'));}
+  document.getElementById('btnToc').onclick=()=>toggleToc();
+  toc.addEventListener('click',e=>{if(e.target.closest('a'))toggleToc(false)});
+  // mode
+  const mq=matchMedia('(max-width:900px)');
+  let scroll=mq.matches||store.get('slpapp-mode')==='scroll';
+  function applyMode(){document.body.classList.toggle('scroll',scroll);document.getElementById('btnMode').textContent=scroll?'逐頁簡報':'捲動閱讀';fit();if(!scroll)show(cur,false)}
+  document.getElementById('btnMode').onclick=()=>{scroll=!scroll;store.set('slpapp-mode',scroll?'scroll':'deck');applyMode();if(scroll)slides[cur].scrollIntoView()};
+  function fit(){if(scroll){stage.style.transform='';stage.style.width='';stage.style.height='';return}
+    const r=vp.getBoundingClientRect();const s=Math.min(r.width/1280,r.height/720);
+    stage.style.width=(r.width/s)+'px';stage.style.height=(r.height/s)+'px';stage.style.transform=`scale(${s})`}
+  addEventListener('resize',fit);
+  function show(i,push=true){cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach((s,j)=>s.classList.toggle('on',j===cur||scroll));
+    document.getElementById('prog').textContent=`${cur+1} / ${slides.length}`;
+    document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+    [...tl.querySelectorAll('a')].forEach((a,j)=>a.classList.toggle('cur',j===cur));
+    if(push&&location.hash!=='#s'+(cur+1))history.replaceState(null,'','#s'+(cur+1));
+    if(scroll&&push)slides[cur].scrollIntoView({behavior:'smooth'});}
+  function fromHash(){const m=location.hash.match(/^#s(\d+)$/);if(m)show(+m[1]-1,false)}
+  addEventListener('hashchange',()=>{fromHash();if(scroll)slides[cur].scrollIntoView()});
+  document.getElementById('prev').onclick=()=>show(cur-1);
+  document.getElementById('next').onclick=()=>show(cur+1);
+  // steppers
+  const steppers=slides.map(s=>{const st=s.querySelector('[data-stepper]');if(!st)return null;
+    const lis=[...st.querySelectorAll('.steps li')], img=st.querySelector('.frame img'), cap=st.querySelector('.cap'), bar=st.querySelector('.stepbar');
+    bar.innerHTML=lis.map(()=>'<i></i>').join('');
+    const o={i:0,n:lis.length,go(k){o.i=Math.max(0,Math.min(lis.length-1,k));lis.forEach((li,j)=>{li.classList.toggle('cur',j===o.i);li.classList.toggle('done',j<o.i)});
+      [...bar.children].forEach((b,j)=>b.classList.toggle('on',j<=o.i));
+      const L=lis[o.i];img.src=L.dataset.img;img.alt=L.dataset.cap;cap.textContent=`步驟 ${o.i+1}／${lis.length}　${L.dataset.cap}`;}};
+    lis.forEach(li=>{const im=document.createElement('img');im.className='inl';im.loading='lazy';im.src=li.dataset.img;im.alt=li.dataset.cap;im.addEventListener('click',e=>{e.stopPropagation();lb.querySelector('img').src=im.src;lb.classList.add('on')});li.querySelector('div').appendChild(im)});
+    lis.forEach((li,j)=>{li.tabIndex=0;li.addEventListener('click',()=>o.go(j));li.addEventListener('keydown',e=>{if(e.key==='Enter')o.go(j)})});
+    o.go(0);return o});
+  // keys
+  addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;
+    const st=steppers[cur];
+    if(e.key==='Escape'){toggleToc(false);lb.classList.remove('on');return}
+    if(e.key==='t'||e.key==='T'){toggleToc();return}
+    if(e.key==='f'||e.key==='F'){fs();return}
+    if(scroll)return;
+    if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(cur+1)}
+    else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(cur-1)}
+    else if(e.key==='ArrowDown'&&st){e.preventDefault();if(st.i<st.n-1)st.go(st.i+1);else show(cur+1)}
+    else if(e.key==='ArrowUp'&&st){e.preventDefault();st.go(st.i-1)}
+    else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
+  });
+  function fs(){const d=document;try{if(!d.fullscreenElement)d.documentElement.requestFullscreen().catch(()=>{});else d.exitFullscreen()}catch(e){}}
+  document.getElementById('btnFs').onclick=fs;
+  // copy
+  document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
+    const box=b.closest('.prompt');const t=[...box.childNodes].filter(n=>!(n.nodeType===1&&n.classList.contains('lab'))).map(n=>n.textContent).join('').trim();
+    const ok=()=>{b.textContent='已複製';b.classList.add('ok');setTimeout(()=>{b.textContent='複製';b.classList.remove('ok')},1600)};
+    const fb=()=>{const r=document.createRange();r.selectNodeContents(box);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='已選取，按 Ctrl+C'};
+    try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}
+  }));
+  // lightbox
+  const lb=document.getElementById('lb');
+  document.querySelectorAll('.frame').forEach(f=>f.addEventListener('click',()=>{lb.querySelector('img').src=f.querySelector('img').src;lb.classList.add('on')}));
+  lb.onclick=()=>lb.classList.remove('on');
+  // checkboxes
+  document.querySelectorAll('.check input').forEach(c=>{c.checked=store.get('slpapp-'+c.id)==='1';c.addEventListener('change',()=>store.set('slpapp-'+c.id,c.checked?'1':'0'))});
+  // swipe
+  let x0=null;vp.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  vp.addEventListener('touchend',e=>{if(scroll||x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>60)show(cur+(dx<0?1:-1));x0=null});
+  applyMode();fromHash();show(cur,false);
+  if(scroll&&cur>0)requestAnimationFrame(()=>slides[cur].scrollIntoView());
+})();
+</script>
+<script>
+document.querySelectorAll('table.cmp').forEach(function(t){var hr=t.rows[0];if(!hr)return;var hs=[].slice.call(hr.cells);if(hs.length<3||hs[0].tagName!=='TH')return;t.classList.add('cards');hr.classList.add('hd');
+  [].slice.call(t.rows,1).forEach(function(r){[].slice.call(r.cells).forEach(function(c,j){if(j>0&&hs[j]){c.dataset.label=hs[j].textContent.trim();c.style.setProperty('--lc',getComputedStyle(hs[j]).color)}})})});
+</script>
+</html>

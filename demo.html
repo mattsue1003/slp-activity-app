@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>毛毛蟲吃水果｜示範 App（三關分級）</title>
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:#F6F2E8;color:#2B2A28;display:flex;flex-direction:column;user-select:none}
+header{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:2px solid #E4DCCB;background:#FFFDF8}
+header b{font-size:clamp(18px,3.2vmin,26px)}
+header .sp{flex:1}
+button{font:inherit;cursor:pointer;border:2px solid #2B2A28;background:#fff;border-radius:14px;padding:8px 16px;font-weight:700;font-size:clamp(15px,2.6vmin,20px);color:inherit}
+button:focus-visible{outline:4px solid #3B64A0;outline-offset:2px}
+.lv button.on{background:#2B2A28;color:#fff}
+main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:2vmin 3vmin;gap:2vmin;text-align:center}
+.steps{display:flex;gap:10px}
+.steps i{width:clamp(18px,3.4vmin,30px);height:clamp(18px,3.4vmin,30px);border-radius:50%;border:2px solid #B9B09C;background:#fff}
+.steps i.ok{background:#F2C14E;border-color:#C9962B}
+.steps i.now{border-color:#2B2A28;border-width:3px}
+.ask{font-size:clamp(24px,5.4vmin,52px);font-weight:900;line-height:1.35}
+.ask small{display:block;font-size:.55em;font-weight:700;color:#6B665C;margin-top:.3em}
+.model{font-size:clamp(70px,17vmin,170px);line-height:1;background:#fff;border:3px dashed #B9B09C;border-radius:24px;padding:1.2vmin 4vmin}
+.opts{display:flex;gap:3vmin;justify-content:center;flex-wrap:wrap;width:100%}
+.opt{font-size:clamp(64px,16vmin,160px);line-height:1;width:min(28vw,34vmin);aspect-ratio:1;display:grid;place-items:center;background:#fff;border:4px solid #2B2A28;border-radius:26px;padding:0;position:relative;transition:opacity .4s,transform .2s}
+.opt .cap{position:absolute;left:0;right:0;bottom:6%;font-size:clamp(15px,3vmin,26px);font-weight:900}
+.opt.small{font-size:clamp(34px,8vmin,80px)}
+.opt.no{opacity:.25;pointer-events:none}
+.opt.hint{border-color:#3B64A0;box-shadow:0 0 0 8px #CFDCF0}
+.opt.yes{border-color:#3F8A5B;background:#E5F3E9;transform:scale(1.06)}
+.opt.picked{background:#FFF3D0;border-color:#C9962B;pointer-events:none}
+.opt .ord{position:absolute;top:6%;left:8%;width:1.6em;height:1.6em;border-radius:50%;background:#2B2A28;color:#fff;font-size:clamp(16px,3.4vmin,30px);display:grid;place-items:center;font-weight:900}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.msg{min-height:1.5em;font-size:clamp(20px,4.2vmin,40px);font-weight:900;color:#3F8A5B}
+.end{font-size:clamp(28px,6vmin,60px);font-weight:900;line-height:1.5}
+.end .stars{font-size:1.4em;letter-spacing:.1em}
+footer{padding:8px 16px;font-size:13px;color:#6B665C;text-align:center;border-top:1px solid #E4DCCB}
+@media (prefers-reduced-motion:reduce){.opt{transition:none}}
+</style></head>
+<body>
+<header>
+  <b>🐛 毛毛蟲吃水果</b><span class="sp"></span>
+  <span class="lv" id="lv"></span>
+  <button id="snd" aria-pressed="true">🔊 聲音開</button>
+</header>
+<main id="app"></main>
+<footer>示範 App：同一本繪本、三個級別。沒有計時、答錯不扣分、聲音可以關。</footer>
+<script>
+const F=[['🍎','蘋果'],['🍐','梨子'],['🍓','草莓'],['🍊','橘子'],['🍌','香蕉'],['🍇','葡萄'],['🍉','西瓜']];
+const LV=['第 1 關　找一樣的','第 2 關　聽指令','第 3 關　排順序'];
+const N=5, app=document.getElementById('app');
+let lv=0,q=0,sound=true,done=[];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function say(t){ if(!sound||!('speechSynthesis' in window))return; try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-TW';u.rate=.85;speechSynthesis.speak(u)}catch(e){} }
+function head(){ return '<div class="steps">'+Array.from({length:N},(_,i)=>`<i class="${i<q?'ok':i===q?'now':''}"></i>`).join('')+'</div>' }
+function nav(){ document.getElementById('lv').innerHTML=LV.map((t,i)=>`<button class="${i===lv?'on':''}" data-l="${i}">${i+1}</button>`).join(' ');
+  document.querySelectorAll('#lv button').forEach(b=>b.onclick=()=>{lv=+b.dataset.l;q=0;next()}) }
+function next(){ nav(); if(q>=N) return finish(); [match,listen,order][lv]() }
+function right(el,text){ el.classList.add('yes'); document.getElementById('msg').textContent='答對了！'; say(text||'答對了'); q++; setTimeout(next,1500) }
+function wrong(el){ el.classList.add('no'); document.getElementById('msg').textContent=''; say('再找找看') }
+
+// 第 1 關：看著範例，從 2 個裡面找一樣的
+function match(){ const [a,b]=shuffle(F); const opts=shuffle([a,b]);
+  app.innerHTML=head()+`<div class="ask">找一樣的<small>${LV[0]}</small></div><div class="model">${a[0]}</div>
+  <div class="opts">${opts.map(o=>`<button class="opt" data-k="${o[1]}" aria-label="${o[1]}">${o[0]}</button>`).join('')}</div><div class="msg" id="msg"></div>`;
+  say('找一樣的');
+  app.querySelectorAll('.opt').forEach(el=>el.onclick=()=>el.dataset.k===a[1]?right(el,a[1]+'，答對了'):wrong(el)) }
+
+// 第 2 關：沒有範例，聽（或看字）指令，從 3 個裡面選；可按「給我提示」
+function listen(){ const three=shuffle(F).slice(0,3), t=three[0], opts=shuffle(three);
+  app.innerHTML=head()+`<div class="ask">毛毛蟲想吃「${t[1]}」<small>${LV[1]}</small></div>
+  <div class="opts">${opts.map(o=>`<button class="opt" data-k="${o[1]}" aria-label="${o[1]}">${o[0]}</button>`).join('')}</div>
+  <div class="row"><button id="again">🔊 再聽一次</button><button id="hint">💡 給我提示</button></div><div class="msg" id="msg"></div>`;
+  const line='毛毛蟲想吃'+t[1]; say(line);
+  document.getElementById('again').onclick=()=>say(line);
+  document.getElementById('hint').onclick=()=>app.querySelector(`.opt[data-k="${t[1]}"]`).classList.add('hint');
+  app.querySelectorAll('.opt').forEach(el=>el.onclick=()=>el.dataset.k===t[1]?right(el,'毛毛蟲吃到'+t[1]+'了'):wrong(el)) }
+
+// 第 3 關：依故事順序點（1 個 → 2 個 → 3 個），點完請孩子說一次
+function order(){ const fs=shuffle(F).slice(0,3); const seq=fs.map((f,i)=>({n:i+1,e:f[0].repeat(i+1),name:f[1]})); const opts=shuffle(seq); let step=0;
+  app.innerHTML=head()+`<div class="ask">毛毛蟲先吃哪一個？從少排到多<small>${LV[2]}</small></div>
+  <div class="opts">${opts.map(o=>`<button class="opt small" data-n="${o.n}" aria-label="${o.n} 個${o.name}">${o.e}<span class="cap">${o.n} 個${o.name}</span></button>`).join('')}</div><div class="msg" id="msg"></div>`;
+  say('毛毛蟲先吃哪一個？從少排到多');
+  app.querySelectorAll('.opt').forEach(el=>el.onclick=()=>{ if(+el.dataset.n===step+1){ step++; el.classList.add('picked'); el.insertAdjacentHTML('afterbegin',`<span class="ord">${step}</span>`);
+      if(step===3){ document.getElementById('msg').textContent='排好了！說說看：先吃…再吃…最後吃…'; say('排好了，說說看'); q++; setTimeout(next,3200) } else say(seq[step-1].n+'個'+seq[step-1].name) }
+    else { el.classList.add('no'); say('再想想看'); setTimeout(()=>el.classList.remove('no'),1200) } }) }
+
+function finish(){ done[lv]=true;
+  app.innerHTML=`<div class="end"><div class="stars">⭐⭐⭐⭐⭐</div>${LV[lv].split('　')[0]}完成了！<br>🐛 → 🦋</div>
+  <div class="row"><button id="re">再玩一次</button>${lv<2?'<button id="up">下一關 →</button>':''}<button id="stop">結束，收平板</button></div>`;
+  say('完成了，你好棒');
+  document.getElementById('re').onclick=()=>{q=0;next()};
+  if(lv<2) document.getElementById('up').onclick=()=>{lv++;q=0;next()};
+  document.getElementById('stop').onclick=()=>{app.innerHTML='<div class="end">今天玩完了 👋<br><span style="font-size:.6em;color:#6B665C">把平板交給老師，回到繪本</span></div><div class="row"><button onclick="q=0;lv=0;next()">重新開始</button></div>'} }
+document.getElementById('snd').onclick=e=>{sound=!sound;e.currentTarget.textContent=sound?'🔊 聲音開':'🔇 聲音關';e.currentTarget.setAttribute('aria-pressed',sound);if(!sound&&window.speechSynthesis)speechSynthesis.cancel()};
+next();
+</script>
+</body></html>
