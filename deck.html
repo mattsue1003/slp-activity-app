@@ -425,7 +425,9 @@ a.go{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-
 .cover h1 em{font-style:normal;color:var(--mag)}
 .embed{grid-template-columns:minmax(0,1fr) 300px;max-height:none}
 .embed iframe{min-height:0}
-.embed aside{justify-content:space-between}
+.embed{grid-template-rows:minmax(0,1fr);min-height:0}
+.embed aside{justify-content:space-between;min-height:0;overflow:hidden}
+.embed aside .prompt{flex:1 1 0;min-height:0;max-height:none;overflow:auto}
 .qrbtn{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center;background:var(--paper);border:1.5px solid var(--ink);border-radius:10px;padding:10px;text-decoration:none;color:var(--ink);font-weight:900;font-size:16px;line-height:1.4}
 .qrbtn:hover{background:var(--soft)}
 .qrbtn img{width:84px;height:84px;display:block;background:#fff;border-radius:4px}
@@ -444,6 +446,20 @@ a.go{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-
 .lv3 .box{display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:20px 22px;border-top:6px solid var(--c)}
 .lv3 h3{font-size:27px;color:var(--c)}.lv3 p{font-size:17.5px;line-height:1.55}.lv3 p b{color:var(--ink)}
 .lv3 .say{font-size:16px;font-weight:700;background:color-mix(in srgb,var(--c) 12%,var(--paper));border-radius:8px;padding:9px 12px}
+.gal{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:14px;flex:1;min-height:0;grid-auto-rows:minmax(0,1fr)}
+.gal figure{margin:0;display:flex;flex-direction:column;gap:6px;min-height:0;border:1.5px solid var(--line);border-radius:12px;padding:8px 8px 10px;background:var(--paper)}
+.gal figure img{width:100%;flex:1;min-height:0;object-fit:contain;border-radius:7px;background:#F7F5EF}
+.gal figcaption{font-size:16px;line-height:1.4}.gal figcaption b{display:block;font-size:18px}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;flex:1;min-height:0}
+.vs .box{display:flex;flex-direction:column;gap:10px;padding:16px 18px;border-top:6px solid var(--c);min-height:0}
+.vs .box img{width:100%;flex:1;min-height:0;object-fit:contain;border-radius:8px;border:1px solid var(--line);background:#F7F5EF}
+.vs h3{font-size:25px;color:var(--c)}.vs p{font-size:17.5px;line-height:1.55}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.five div{border-top:5px solid var(--c);background:var(--soft);border-radius:0 0 10px 10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.five b{font-size:22px;color:var(--c)}.five small{font-size:16.5px;line-height:1.5;color:var(--ink)}
+.five div{padding:14px 16px;gap:8px}
+.pfill>.prompt{font-size:19.5px;line-height:1.75;display:flex;flex-direction:column;justify-content:flex-start}.pfill>.prompt .lab{font-size:13px;margin-bottom:12px}
+.gal .gnote{display:flex;flex-direction:column;justify-content:space-evenly;gap:10px;border:0;padding:0;background:none}.gal .gnote .note{flex:1;align-items:center}
 .sheet{width:100%;border-collapse:collapse}
 .sheet td{border:1px solid var(--line);padding:10px 14px;font-size:17px;line-height:1.5;vertical-align:top;background:var(--paper)}
 .sheet td:first-child{width:23%;font-weight:900;background:var(--soft)}
@@ -504,7 +520,7 @@ a.go{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-
 <section class="slide" data-title="今天的地圖">
   <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>今天的地圖　120 分鐘</div>
   <h2>少講多做：先玩、再拆、再調，最後自己做出 App</h2>
-  <nav class="agenda" aria-label="課程地圖" style="flex:1;align-content:space-evenly"><a href="#s3"><span class="no" style="--c:var(--mag)">0</span><span><strong>開場</strong><small>三個常見的卡關、你們帶過的活動</small></span><em>8′</em></a><a href="#s5"><span class="no" style="--c:var(--blue)">1</span><span><strong>活動分析</strong><small>拆步驟、看需求｜體驗站①：玩三個網頁教案再拆它＋實作①</small></span><em>25′</em></a><a href="#s14"><span class="no" style="--c:var(--mag)">2</span><span><strong>活動分級</strong><small>能力階梯、四大機制、八個旋鈕、三個級別＋實作②</small></span><em>25′</em></a><a href="#s30"><span class="no" style="--c:var(--green)">3</span><span><strong>體驗站②＋路線 A</strong><small>玩五個示範 App；一題多玩：AI 出題組、換玩法</small></span><em>15′</em></a><a href="#s33"><span class="no" style="--c:var(--mag)">4</span><span><strong>路線 B、C　AI 做專屬 App</strong><small>六要素指令、Gemini Canvas、發布；教案知識庫下載來改</small></span><em>15′</em></a><a href="#s42"><span class="no" style="--c:var(--green)">5</span><span><strong>實作③　手作教案變 App</strong><small>兩人一組做出來、交換試玩、分享連結</small></span><em>25′</em></a><a href="#s44"><span class="no" style="--c:var(--sky)">6</span><span><strong>收尾</strong><small>檢查清單、提示詞庫、設計單、更多教案</small></span><em>7′</em></a></nav>
+  <nav class="agenda" aria-label="課程地圖" style="flex:1;align-content:space-evenly"><a href="#s3"><span class="no" style="--c:var(--mag)">0</span><span><strong>開場</strong><small>三個常見的卡關、你們帶過的活動</small></span><em>8′</em></a><a href="#s5"><span class="no" style="--c:var(--blue)">1</span><span><strong>活動分析</strong><small>拆步驟、看需求｜體驗站①：玩三個網頁教案再拆它＋實作①</small></span><em>25′</em></a><a href="#s14"><span class="no" style="--c:var(--mag)">2</span><span><strong>活動分級</strong><small>能力階梯、四大機制、八個旋鈕、三個級別＋實作②</small></span><em>25′</em></a><a href="#s30"><span class="no" style="--c:var(--green)">3</span><span><strong>體驗站②＋路線 A</strong><small>玩五個示範 App；一題多玩：AI 出題組、換玩法</small></span><em>15′</em></a><a href="#s33"><span class="no" style="--c:var(--mag)">4</span><span><strong>路線 B、C＋Gemini 生圖</strong><small>六要素指令、Canvas、發布；用 Gemini 生圖做五種圖卡教案</small></span><em>15′</em></a><a href="#s52"><span class="no" style="--c:var(--green)">5</span><span><strong>實作③　手作教案變 App</strong><small>兩人一組做出來、交換試玩、分享連結</small></span><em>25′</em></a><a href="#s54"><span class="no" style="--c:var(--sky)">6</span><span><strong>收尾</strong><small>檢查清單、提示詞庫、設計單、更多教案</small></span><em>7′</em></a></nav>
   <div class="learn"><span>上完課你會：拆解一個教案的步驟和需求</span><span>把同一個活動分成三個級別</span><span>用 AI 把手作教案做成可以分享的 App</span></div>
 </section>
 <section class="slide" data-title="你們已經在做的事，和三個常見的卡關">
@@ -965,7 +981,7 @@ a.go{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-
   <h2>圖片和聲音：四種來源，從最簡單的開始</h2>
   <div class="can">
     <div class="box" style="--c:var(--amber)"><h3>① 表情符號</h3><p>🍎🚌🐶 直接寫在指令裡，最快、不會出錯，放大也清楚。</p><p class="eg">今天先用這個。</p></div>
-    <div class="box" style="--c:var(--blue)"><h3>② 請 AI 畫簡單的圖</h3><p>指令寫「用簡單的線條圖示（SVG）」。適合形狀、表情、日常物品。</p><p class="eg">複雜的圖常常畫得不像，要檢查。</p></div>
+    <div class="box" style="--c:var(--blue)"><h3>② 用 Gemini 生圖</h3><p>一次生一張分格大圖，角色和畫風一致，再切成小卡。</p><p class="eg">做法在後面「升級：Gemini 生圖」那一段。</p></div>
     <div class="box" style="--c:var(--green)"><h3>③ 自己拍的教具照片</h3><p>拍你做的教具、教室裡的實物。一題多玩可以每題上傳；Canvas 可以附上圖片請它放進去。</p><p class="eg">只拍物品，不拍孩子。</p></div>
     <div class="box" style="--c:var(--mag)"><h3>④ 語音朗讀</h3><p>指令寫「用瀏覽器的語音朗讀題目，語言 zh-TW，速度慢一點」。</p><p class="eg">各台平板的聲音不太一樣，上課前先試。</p></div>
   </div>
@@ -998,12 +1014,127 @@ a.go{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-
     </aside>
   </div>
 </section>
+<section class="slide" data-title="升級：用 Gemini 生圖，做出有質感的教材">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>第三段　升級　Gemini 生圖</div>
+  <h2>表情符號夠用；自己生的圖，可以跟你的繪本和教具是同一個角色</h2>
+  <div class="vs">
+    <div class="box" style="--c:var(--muted)"><h3>表情符號版</h3><img src="img/ex/app-demo.jpg" alt="表情符號版的示範 App 畫面"><p>最快、不會出錯。但每台平板長得不一樣，也沒有「角色」。</p></div>
+    <div class="box" style="--c:var(--amber)"><h3>Gemini 生圖版</h3><img src="img/ex/card-emotion.jpg" alt="用 Gemini 生的小熊表情圖卡做成的 App 畫面"><p>同一隻小熊貫穿表情、動作、故事、情境圖。<b>印出來是手作圖卡，放進 App 是同一套圖。</b></p></div>
+  </div>
+<div class="note" style="--c:var(--amber)"><b>這一段的成品都是真的做出來的</b><span>接下來五張圖，都是 2026/12/18 在 Gemini 同一個對話裡生的，一張大約 40 秒，沒有修圖。</span></div>
+</section>
+<section class="slide" data-title="Gemini 生圖四個步驟">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>第三段　升級　Gemini 生圖　實機步驟</div>
+  <h2>Gemini 生圖：打指令、等 40 秒、下載、同一個對話接著生</h2>
+  <div class="stepper" data-stepper>
+    <ol class="steps"><li data-img="img/gem/shot-prompt.jpg" data-cap="在 Gemini 的輸入框貼上指令（這是第三張「六個日常動作」的指令）"><span class="n">1</span><div><b>貼上生圖指令</b><p>打開 gemini.google.com，直接把指令貼進輸入框送出，不用另外選工具。</p></div></li><li data-img="img/gem/shot-result.jpg" data-cap="大約 40 秒後，一張分好格的圖就出來了"><span class="n">2</span><div><b>等大約 40 秒</b><p>上一張還沒生完就送下一句，常常會沒送出去。等圖出來再打。</p></div></li><li data-img="img/gem/shot-menu.jpg" data-cap="滑鼠移到圖上，右上角「⋯」→ 下載"><span class="n">3</span><div><b>圖片右上角 ⋯ → 下載</b><p>下載的是大圖（這次是 2688×1512），印 A4 也清楚。</p></div></li><li data-img="img/gem/plant.jpg" data-cap="接著說「同一隻小熊、同樣的畫風」，就生出同一個角色的故事卡"><span class="n">4</span><div><b>同一個對話接著生</b><p>開頭寫「同一隻小熊、同樣的畫風，再生成一張圖片」。換新對話，角色就會變。</p></div></li></ol>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <figure class="shot" style="flex:1"><div class="stepbar"></div><div class="frame"><img alt=""></div><figcaption><span class="cap"></span><span class="hint">↓ 下一步</span></figcaption></figure>
+      <div class="note" style="--c:var(--amber)"><b>先生好一兩張備用</b><span>生圖有每日張數上限，帳號方案不同、上限也不同。<b>上課前先生好一兩張，現場網路慢也不怕。</b></span></div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="生圖指令五要素">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>第三段　升級　Gemini 生圖　下指令</div>
+  <h2>生圖指令五要素：照這五格填，圖卡就會整齊好切</h2>
+  <div class="five">
+    <div style="--c:var(--blue)"><b>① 格式</b><small>幾欄幾列、每格一樣大、格之間留白、純白背景</small></div>
+    <div style="--c:var(--amber)"><b>② 主角</b><small>同一隻…、穿什麼。自己設計，不要指定知名卡通角色</small></div>
+    <div style="--c:var(--green)"><b>③ 畫風</b><small>蠟筆加水彩繪本風、線條圓潤、顏色柔和</small></div>
+    <div style="--c:var(--mag)"><b>④ 每格內容</b><small>第 1 格…第 2 格…，每格只有一個動作、背景簡單</small></div>
+    <div style="--c:var(--ink)"><b>⑤ 不要的</b><small>不要文字、數字、箭頭、外框。橫式 16:9</small></div>
+  </div>
+  <div class="cols pfill" style="--n:2;gap:18px">
+<div class="prompt"><div class="lab">空白範本：把（ ）換掉<button class="copy">複製</button></div>請生成一張圖片：（3 欄 2 列共 6 格）的圖卡表，每一格一樣大，格與格之間留白色間隔，純白背景。主角是（同一隻…的角色，穿…），（蠟筆加水彩繪本風），線條圓潤、顏色柔和。每格只有一個（表情／動作／步驟）、畫面簡單：第 1 格（ ），第 2 格（ ），第 3 格（ ），第 4 格（ ），第 5 格（ ），第 6 格（ ）。圖上不要任何文字、數字或外框。橫式 16:9。</div><div class="prompt"><div class="lab">實際用的指令：小熊的六種表情<button class="copy">複製</button></div>請生成一張圖片：3 欄 2 列共 6 格的圖卡表，每一格一樣大，格與格之間留白色間隔，純白背景。主角是同一隻圓臉棕色小熊，穿黃色上衣，溫暖的蠟筆加水彩繪本風，線條圓潤、顏色柔和。六格依序是這隻小熊的六種表情，都是半身像、表情清楚：第 1 格開心大笑，第 2 格難過流眼淚，第 3 格生氣皺眉，第 4 格害怕發抖，第 5 格驚訝張大嘴，第 6 格想睡打哈欠。圖上不要任何文字、數字或外框。橫式 16:9。</div>
+  </div>
+</section>
+<section class="slide" data-title="一張大圖出好幾格：五張成品">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>第三段　升級　Gemini 生圖　成品</div>
+  <h2>一次生一張分格大圖，角色和畫風自然一致；五張圖做出五種教案</h2>
+  <div class="gal" style="--n:3">
+    <figure><img src="img/gem/emotion.jpg" alt="小熊六種表情的分格圖"><figcaption><b>表情卡</b>開心、難過、生氣、害怕、驚訝、想睡覺</figcaption></figure>
+    <figure><img src="img/gem/action.jpg" alt="小熊六個日常動作的分格圖"><figcaption><b>動作卡</b>吃蘋果、喝水、洗手、刷牙、睡覺、看書</figcaption></figure>
+    <figure><img src="img/gem/plant.jpg" alt="小熊種花四格故事"><figcaption><b>故事順序卡</b>放種子、澆水、發芽、開花</figcaption></figure>
+    <figure><img src="img/gem/wash.jpg" alt="洗手四步驟分格圖"><figcaption><b>生活流程卡</b>弄濕、搓泡泡、沖乾淨、擦乾</figcaption></figure>
+    <figure><img src="img/gem/park.jpg" alt="公園情境圖"><figcaption><b>情境圖</b>五個角色各做一件事，看圖說話</figcaption></figure>
+    <div class="gnote"><div class="note" style="--c:var(--amber)"><b>為什麼一次生一整張</b><span>一格一格分開生，角色每次都會長得不太一樣。<b>同一張圖裡的六格，天生就是同一隻。</b></span></div><div class="note" style="--c:var(--blue)"><b>切圖不用修圖軟體</b><span>後面的「圖卡工坊」會自動照格子切。手機相簿的裁切也可以。</span></div></div>
+  </div>
+</section>
+<section class="slide" data-title="五種圖卡，五種教案設計">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>第三段　升級　教案設計</div>
+  <h2>五種圖卡對上語言目標：每一種都有三關，也都能印出來變回手作</h2>
+<div class="tbl grow"><table class="adj sm"><tr><th>圖卡</th><th>語言目標</th><th>第 1 關</th><th>第 2 關</th><th>第 3 關</th><th>印出來的手作玩法</th></tr><tr><td style="--c:var(--amber)">表情卡</td><td>情緒詞彙、說出感受</td><td>找一樣的表情</td><td>聽「哪一張是生氣」</td><td>看圖說出情緒</td><td>配對繪本裡角色的心情；今天的心情板</td></tr><tr><td style="--c:var(--blue)">動作卡</td><td>動詞、「誰在做什麼」</td><td>找一樣的動作</td><td>聽指令找圖</td><td>看圖說出動作</td><td>比手畫腳；抽卡做動作</td></tr><tr><td style="--c:var(--green)">故事順序卡</td><td>先後順序、敘事</td><td>接下來是哪一張</td><td>四張排順序</td><td>用「一開始、然後、最後」說故事</td><td>剪開排在絨布板；搭配真的種豆子</td></tr><tr><td style="--c:var(--mag)">生活流程卡</td><td>步驟、生活自理</td><td>接下來是哪一步</td><td>四步驟排順序</td><td>邊做邊說</td><td>護貝貼在洗手台旁當視覺提示</td></tr><tr><td style="--c:var(--sky)">情境圖</td><td>名詞、誰＋動作、WH 問句</td><td>「小兔子在哪裡」</td><td>「誰在盪鞦韆」</td><td>開放問句，看圖說一說</td><td>印 A3 當大掛圖；貼磁鐵角色</td></tr></table></div><div class="note" style="--c:var(--amber)"><b>三關怎麼分</b><span>都是同一個邏輯：<b>先辨識（找一樣）→ 再理解（聽指令）→ 最後表達（說出來）</b>。第 3 關由大人按「說出來了」，App 不判斷孩子說得對不對。</span></div>
+</section>
+<section class="slide" data-title="圖卡教案：小熊的心情">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>第三段　升級　圖卡教案①　情緒詞彙</div>
+  <h2>小熊的心情：找一樣、聽指令、看圖說出來</h2>
+  <div class="embed">
+    <iframe src="cards/index.html?set=emotion" title="圖卡教案：小熊的心情" loading="lazy" allow="fullscreen"></iframe>
+    <aside>
+      <a class="qrbtn" href="https://mattsue1003.github.io/slp-activity-app/cards/index.html?set=emotion" target="_blank" rel="noopener"><img src="img/qr/card-emotion.svg" alt="開新分頁玩 QR code"><span>開新分頁玩 ↗<small>手機掃 QR，或點這裡</small></span></a>
+      <ol class="ol" style="font-size:16.5px;gap:8px"><li><b>第 1 關</b>　上面有範例，2 選 1</li><li><b>第 2 關</b>　聽「哪一張是害怕」，3 選 1</li><li><b>第 3 關</b>　孩子說，大人按「說出來了」</li></ol>
+      <div class="note" style="--c:var(--amber)"><b>帶的時候</b><span>答對後多問一句：「小熊為什麼害怕？」「你什麼時候也會這樣？」</span></div>
+    </aside>
+  </div>
+</section>
+<section class="slide" data-title="圖卡教案：小熊種花">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>第三段　升級　圖卡教案②　故事順序</div>
+  <h2>小熊種花：接下來是哪一張、排順序、看圖說故事</h2>
+  <div class="embed">
+    <iframe src="cards/index.html?set=plant" title="圖卡教案：小熊種花" loading="lazy" allow="fullscreen"></iframe>
+    <aside>
+      <a class="qrbtn" href="https://mattsue1003.github.io/slp-activity-app/cards/index.html?set=plant" target="_blank" rel="noopener"><img src="img/qr/card-plant.svg" alt="開新分頁玩 QR code"><span>開新分頁玩 ↗<small>手機掃 QR，或點這裡</small></span></a>
+      <ol class="ol" style="font-size:16.5px;gap:8px"><li><b>第 1 關</b>　前面排好，選下一張</li><li><b>第 2 關</b>　四張自己排，有提示鈕</li><li><b>第 3 關</b>　「一開始…然後…最後…」</li></ol>
+      <div class="prompt"><div class="lab">這張圖的指令<button class="copy">複製</button></div>同一隻小熊、同樣的畫風，再生成一張圖片：2 欄 2 列共 4 格，每格一樣大、格與格之間留白色間隔、純白背景。四格是一個有先後順序的小故事，全身、每格只有一個動作、背景簡單：第 1 格小熊把一顆種子放進花盆的土裡，第 2 格小熊拿藍色澆水壺幫花盆澆水，第 3 格花盆長出綠色小芽、小熊蹲著看，第 4 格花盆開出一朵大紅花、小熊開心舉高雙手。圖上不要任何文字、數字、箭頭或外框。橫式 16:9。</div>
+    </aside>
+  </div>
+</section>
+<section class="slide" data-title="圖卡教案：公園裡有誰">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>第三段　升級　圖卡教案③　看圖說話</div>
+  <h2>公園裡有誰：點圖上的角色回答，從名詞問到「誰在做什麼」</h2>
+  <div class="embed">
+    <iframe src="cards/index.html?set=park" title="圖卡教案：公園裡有誰" loading="lazy" allow="fullscreen"></iframe>
+    <aside>
+      <a class="qrbtn" href="https://mattsue1003.github.io/slp-activity-app/cards/index.html?set=park" target="_blank" rel="noopener"><img src="img/qr/card-park.svg" alt="開新分頁玩 QR code"><span>開新分頁玩 ↗<small>手機掃 QR，或點這裡</small></span></a>
+      <ol class="ol" style="font-size:16.5px;gap:8px"><li><b>第 1 關</b>　「小兔子在哪裡？」</li><li><b>第 2 關</b>　「誰在盪鞦韆？」</li><li><b>第 3 關</b>　開放問句，孩子說</li></ol>
+      <div class="prompt"><div class="lab">這張圖的指令<button class="copy">複製</button></div>同樣的畫風，再生成一張圖片：這次不要分格，是一整張公園的情境圖，給孩子看圖說話用。畫面裡有五個角色各做一件事，彼此分開、不重疊、都看得清楚：穿黃色上衣的棕色小熊在溜滑梯，白色小兔子在盪鞦韆，橘色小貓在沙坑用鏟子堆沙，灰色小象坐在長椅上吃三明治，黃色小鴨在池塘裡游泳。背景有一棵大樹、藍天和太陽，整體乾淨不雜亂。圖上不要任何文字或數字。橫式 16:9。</div>
+    </aside>
+  </div>
+</section>
+<section class="slide" data-title="圖卡工坊：做我的圖卡">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>第三段　升級　自己做<span class="time">動手</span></div>
+  <h2>圖卡工坊：上傳你生的圖，自動切格、取名字，馬上有三關</h2>
+  <div class="embed">
+    <iframe src="cards/index.html?make=1" title="圖卡工坊：做我的圖卡" loading="lazy" allow="fullscreen"></iframe>
+    <aside>
+      <a class="qrbtn" href="https://mattsue1003.github.io/slp-activity-app/cards/index.html?make=1" target="_blank" rel="noopener"><img src="img/qr/card-make.svg" alt="開圖卡工坊 QR code"><span>開圖卡工坊 ↗<small>手機、平板、電腦都能用</small></span></a>
+      <ol class="ol" style="font-size:16.5px;gap:8px"><li>上傳 Gemini 生的分格圖</li><li>選幾欄幾列、詞彙卡或順序卡</li><li>幫每張取名字，按「存起來，開始玩」</li><li>回首頁可以<b>列印圖卡</b>、<b>下載成 App 檔</b></li></ol>
+      <div class="note" style="--c:var(--green)"><b>圖不會離開你的裝置</b><span>切圖和儲存都在瀏覽器裡完成，不會上傳。下載的 App 檔可以傳到協會的平板打開。</span></div>
+    </aside>
+  </div>
+</section>
+<section class="slide" data-title="生圖之後，先檢查這五件事">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>第三段　升級　Gemini 生圖　檢查</div>
+  <h2>AI 生的圖很漂亮，但帶到孩子面前之前，先檢查這五件事</h2>
+  <div class="cols" style="--n:2;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:22px">
+    <ul class="check">
+      <li><label><input type="checkbox" id="g1"><span><b>數量和細節對不對</b><br><small class="muted">手指、腳的數量，指定的顏色和物品有沒有畫錯。</small></span></label></li>
+      <li><label><input type="checkbox" id="g2"><span><b>相鄰兩格分得出來嗎</b><br><small class="muted">這次洗手的第 1 格「弄濕」和第 3 格「沖乾淨」就很像，可以請它重畫。</small></span></label></li>
+      <li><label><input type="checkbox" id="g3"><span><b>有沒有亂碼文字或多餘的東西</b><br><small class="muted">圖上的中文字常常寫錯，指令一律寫「不要任何文字」。</small></span></label></li>
+      <li><label><input type="checkbox" id="g4"><span><b>是不是孩子生活裡看得到的樣子</b><br><small class="muted">洗手台、餐具、食物是不是孩子熟悉的。不對就在指令裡寫清楚。</small></span></label></li>
+      <li><label><input type="checkbox" id="g5"><span><b>沒有用到別人的角色或孩子的照片</b><br><small class="muted">不指定知名卡通角色；不上傳孩子的照片請 AI 照著畫。</small></span></label></li>
+    </ul>
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+<div class="prompt"><div class="lab">兩格太像時，請它重畫<button class="copy">複製</button></div>第 3 格和第 1 格太像了。請重新生成這張圖，其他三格的內容不變，第 3 格改成：小熊把滿是泡泡的雙手放在水流下，泡泡正被沖掉、往下流。</div><div class="prompt"><div class="lab">洗手四步驟的指令<button class="copy">複製</button></div>同一隻小熊、同樣的畫風，再生成一張圖片：2 欄 2 列共 4 格，每格一樣大、格與格之間留白色間隔、純白背景。四格是洗手的四個步驟，每格只有一個動作、手部動作畫清楚、背景只有洗手台：第 1 格打開水龍頭把手弄濕，第 2 格抹肥皂、雙手搓出很多白色泡泡，第 3 格在水龍頭下把泡泡沖乾淨，第 4 格用藍色毛巾把手擦乾。圖上不要任何文字、數字、箭頭或外框。橫式 16:9。</div>
+    </div>
+  </div>
+</section>
 <section class="slide" data-title="實作③：把一個手作教案變成 App">
   <div class="eyebrow" style="--c:var(--green)"><span class="sq"></span>第三段　實作③<span class="time">25 分鐘</span></div>
   <h2>實作③：兩人一組，把你的手作教案變成 App</h2>
   <div class="cols" style="--n:2;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:22px">
     <ul class="check">
-      <li><label><input type="checkbox" id="w1"><span><b>選路線</b>　A 一題多玩，或 B Gemini Canvas<span class="time">2′</span><br><small class="muted">第一次用 AI 的同學，先走路線 A。</small></span></label></li>
+      <li><label><input type="checkbox" id="w1"><span><b>選路線</b>　A 一題多玩、B Gemini Canvas，或 Gemini 生圖做圖卡<span class="time">2′</span><br><small class="muted">第一次用 AI 的同學，先走路線 A。</small></span></label></li>
       <li><label><input type="checkbox" id="w2"><span><b>把實作①②的內容寫進指令</b><span class="time">5′</span><br><small class="muted">題目、三個級別、提示方式、過關的樣子。</small></span></label></li>
       <li><label><input type="checkbox" id="w3"><span><b>做出第一版，自己玩一次</b><span class="time">6′</span><br><small class="muted">三關都要玩到結束畫面。</small></span></label></li>
       <li><label><input type="checkbox" id="w4"><span><b>追問修改兩次</b><span class="time">6′</span><br><small class="muted">對照友善設計清單，一次改一件事。</small></span></label></li>
@@ -1212,4 +1343,12 @@ a.go{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-
 <script>
 document.querySelectorAll('table.cmp').forEach(function(t){var hr=t.rows[0];if(!hr)return;var hs=[].slice.call(hr.cells);if(hs.length<3||hs[0].tagName!=='TH')return;t.classList.add('cards');hr.classList.add('hd');
   [].slice.call(t.rows,1).forEach(function(r){[].slice.call(r.cells).forEach(function(c,j){if(j>0&&hs[j]){c.dataset.label=hs[j].textContent.trim();c.style.setProperty('--lc',getComputedStyle(hs[j]).color)}})})});
+</script>
+<script>
+(function(){
+  function wake(){ var m=location.hash.match(/^#s(\d+)$/), all=document.querySelectorAll('section.slide'); var s=all[(m?+m[1]:1)-1]; if(!s) return;
+    s.querySelectorAll('iframe').forEach(function(f){ if(f.dataset.woke) return; f.dataset.woke=1; f.loading='eager'; var u=f.getAttribute('src'); f.setAttribute('src',u); }); }
+  addEventListener('hashchange',function(){setTimeout(wake,60)}); addEventListener('load',function(){setTimeout(wake,300)});
+  document.addEventListener('click',function(){setTimeout(wake,120)}); document.addEventListener('keyup',function(){setTimeout(wake,120)});
+})();
 </script>

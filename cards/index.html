@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>圖卡工坊｜用 AI 生的圖做三關分級教材</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF6EC;--paper:#FFFDF8;--ink:#4A3728;--soft:#8A7462;--line:#E8DCC6;--honey:#E9B44C;--honey2:#FCEFD0;--leaf:#6E9F74;--leaf2:#E4F0E3;--sky:#5B8DB8;--sky2:#E1EDF6}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;user-select:none;
+ background-image:radial-gradient(rgba(74,55,40,.045) 1px,transparent 1px);background-size:18px 18px}
+header{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--paper);border-bottom:2px solid var(--line)}
+header b{font-size:clamp(17px,3vmin,24px);font-weight:900}header .sp{flex:1}
+button,.btn{font:inherit;cursor:pointer;border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-weight:700;font-size:clamp(14px,2.4vmin,19px);color:var(--ink);box-shadow:0 2px 0 var(--line);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button:active{transform:translateY(2px);box-shadow:none}
+button:focus-visible,.btn:focus-visible{outline:4px solid var(--sky);outline-offset:2px}
+button.pri{background:var(--honey);border-color:#C9962B;box-shadow:0 2px 0 #C9962B}
+button.ok{background:var(--leaf);border-color:#4F7F56;color:#fff;box-shadow:0 2px 0 #4F7F56}
+.lv button{padding:6px 0;width:2.4em;justify-content:center}.lv button.on{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:none}
+main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:2vmin 3vmin;gap:1.6vmin;text-align:center;overflow:auto}
+.steps{display:flex;gap:10px}.steps i{width:clamp(16px,3vmin,26px);height:clamp(16px,3vmin,26px);border-radius:50%;border:2px solid #CDBFA6;background:#fff}
+.steps i.ok{background:var(--honey);border-color:#C9962B}.steps i.now{border-color:var(--ink);border-width:3px}
+.ask{font-size:clamp(22px,4.8vmin,46px);font-weight:900;line-height:1.3}.ask small{display:block;font-size:.48em;font-weight:700;color:var(--soft);margin-top:.25em}
+.opts{display:flex;gap:2.6vmin;justify-content:center;align-items:stretch;flex-wrap:wrap;width:100%}
+.card{background:#fff;border:3px solid var(--line);border-radius:22px;padding:8px;box-shadow:0 6px 0 var(--line),0 14px 24px rgba(74,55,40,.08);width:min(28vw,38vmin);position:relative;transition:opacity .4s,transform .2s,border-color .2s;display:flex;flex-direction:column;border-radius:22px;font-size:inherit;font-weight:inherit}
+button.card{border-radius:22px;padding:8px}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:15px;display:block;background:#F6F1E6;pointer-events:none}
+.card .cap{font-size:clamp(15px,2.8vmin,26px);font-weight:900;padding:6px 0 2px;width:100%;text-align:center}
+.card.sm{width:min(21vw,27vmin)}.card.big{width:min(46vw,50vmin)}
+.card.no{opacity:.28;pointer-events:none}.card.yes{border-color:var(--leaf);background:var(--leaf2);transform:scale(1.04)}
+.card.hint{border-color:var(--sky);box-shadow:0 0 0 8px var(--sky2)}
+.card .num{position:absolute;left:-10px;top:-10px;width:1.9em;height:1.9em;border-radius:50%;background:var(--ink);color:#fff;font-weight:900;display:grid;place-items:center;font-size:clamp(14px,2.4vmin,20px)}
+.slot{width:min(21vw,27vmin);aspect-ratio:1/.92;border:3px dashed #CDBFA6;border-radius:22px;display:grid;place-items:center;font-size:clamp(26px,5vmin,48px);font-weight:900;color:#CDBFA6;background:rgba(255,255,255,.5)}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;align-items:center}
+.msg{min-height:1.4em;font-size:clamp(19px,3.6vmin,34px);font-weight:900;color:var(--leaf)}
+.adult{font-size:13px;color:var(--soft);font-weight:700;border:1.5px dashed #CDBFA6;border-radius:999px;padding:2px 12px}
+.end{font-size:clamp(26px,5.6vmin,56px);font-weight:900;line-height:1.5}
+footer{padding:7px 16px;font-size:12.5px;color:var(--soft);text-align:center;border-top:1px solid var(--line);background:var(--paper)}
+/* 首頁 */
+.home{justify-content:flex-start;gap:18px;padding:22px 3vmin 30px}
+.home h1{font-size:clamp(26px,5vmin,44px);font-weight:900}.home p.lead{color:var(--soft);font-weight:700;font-size:clamp(14px,2.4vmin,18px);max-width:46em;line-height:1.7}
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;width:100%;max-width:1180px}
+.set{background:#fff;border:3px solid var(--line);border-radius:24px;padding:10px 10px 14px;box-shadow:0 6px 0 var(--line);display:flex;flex-direction:column;gap:8px;text-align:left;cursor:pointer;font-weight:700;align-items:stretch}
+.set .th{display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:16px;overflow:hidden}.set .th img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.set .th.one{grid-template-columns:1fr}.set .th.one img{aspect-ratio:16/9}
+.set b{font-size:20px;font-weight:900;padding:0 4px}.set small{color:var(--soft);padding:0 4px;font-size:14px;line-height:1.5}
+.tag{display:inline-block;font-size:12px;font-weight:900;border-radius:999px;padding:2px 10px;background:var(--honey2);color:#8A6412;margin:0 4px;align-self:flex-start}
+.tag.g{background:var(--leaf2);color:#3F6B46}.tag.b{background:var(--sky2);color:#2F5F86}
+.set.add{border-style:dashed;justify-content:center;align-items:center;text-align:center;min-height:200px;background:rgba(255,255,255,.6);box-shadow:none}
+.set.add .plus{font-size:54px;line-height:1;color:var(--honey)}
+/* 製作 */
+.maker{justify-content:flex-start;gap:14px;padding:18px 3vmin 30px}
+.panel{background:#fff;border:3px solid var(--line);border-radius:22px;padding:16px 18px;width:100%;max-width:980px;text-align:left;display:flex;flex-direction:column;gap:12px}
+.panel h2{font-size:20px;font-weight:900}.panel label{font-weight:700;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+select,input[type=text]{font:inherit;font-weight:700;border:2px solid var(--line);border-radius:12px;padding:7px 12px;color:var(--ink);background:#fff;min-width:0}
+.prev{position:relative;max-width:100%;border-radius:14px;overflow:hidden;border:2px solid var(--line);align-self:center}.prev img{display:block;max-width:100%;max-height:44vh}
+.prev .g{position:absolute;inset:0;display:grid;pointer-events:none}.prev .g i{border:2px dashed rgba(233,180,76,.95);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+.labels{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.labels div{display:flex;flex-direction:column;gap:6px}.labels img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:2px solid var(--line)}
+.labels input{width:100%}
+.scene{position:relative;width:min(96vw,calc(max(100vh - 310px,50vh)*16/9));max-width:1200px;border-radius:22px;overflow:hidden;border:3px solid var(--line);box-shadow:0 6px 0 var(--line)}
+.scene img{display:block;width:100%}
+.scene .hs{position:absolute;border-radius:50%;transform:translate(-50%,-50%);border:0;background:transparent;box-shadow:none;padding:0}
+.scene .hs.yes{box-shadow:0 0 0 6px var(--leaf),0 0 0 12px rgba(255,255,255,.8)}.scene .hs.hint{box-shadow:0 0 0 6px var(--sky),0 0 0 12px rgba(255,255,255,.8)}
+.print{display:none}
+@media (max-height:600px){.ask small{display:none}footer{display:none}main{gap:1vmin;padding:1vmin 2vmin}.card{width:min(24vw,34vmin)}.card.sm,.slot{width:min(19vw,24vmin)}.card.big{width:min(36vw,40vmin)}.card .cap{padding:2px 0 0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body{background:#fff}header,main,footer{display:none!important}.print{display:grid;grid-template-columns:1fr 1fr;gap:8mm;padding:6mm}
+ .print figure{border:1.2pt solid #999;border-radius:5mm;padding:4mm;break-inside:avoid;text-align:center}.print img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3mm}
+ .print figcaption{font-size:22pt;font-weight:900;padding-top:3mm}@page{size:A4;margin:10mm}}
+</style></head>
+<body>
+<header><b id="title">🧸 圖卡工坊</b><span class="sp"></span><span class="lv" id="lv"></span><button id="snd" aria-pressed="true">🔊 聲音開</button><button id="homeb" hidden>← 全部圖卡</button></header>
+<main id="app"></main>
+<div class="print" id="print"></div>
+<footer id="foot">圖片用 Gemini 生成，角色與畫風一致。沒有計時、答錯不扣分、聲音可以關。上傳的圖只留在這台裝置的瀏覽器裡。</footer>
+<!--PRESET-->
+<script>
+const IMG='img/';
+const BUILTIN={
+ emotion:{name:'小熊的心情',type:'vocab',tag:'情緒詞彙',cards:[['emotion1.webp','開心'],['emotion2.webp','難過'],['emotion3.webp','生氣'],['emotion4.webp','害怕'],['emotion5.webp','驚訝'],['emotion6.webp','想睡覺']]},
+ action:{name:'小熊在做什麼',type:'vocab',tag:'動作詞彙',cards:[['action1.webp','吃蘋果'],['action2.webp','喝水'],['action3.webp','洗手'],['action4.webp','刷牙'],['action5.webp','睡覺'],['action6.webp','看書']]},
+ plant:{name:'小熊種花',type:'seq',tag:'故事順序',cards:[['plant1.webp','放種子'],['plant2.webp','澆水'],['plant3.webp','發芽了'],['plant4.webp','開花了']]},
+ wash:{name:'洗手四步驟',type:'seq',tag:'生活流程',cards:[['wash1.webp','把手弄濕'],['wash2.webp','搓泡泡'],['wash3.webp','沖乾淨'],['wash4.webp','擦乾']]},
+ park:{name:'公園裡有誰',type:'scene',tag:'看圖說話',img:'park.webp',
+  spots:[['小熊','溜滑梯',.19,.50,.10],['小兔子','盪鞦韆',.46,.51,.09],['小貓','堆沙',.59,.78,.09],['小象','吃三明治',.82,.44,.10],['小鴨','游泳',.87,.81,.08]],
+  talk:['小象在吃什麼？','小貓用什麼堆沙？','小鴨為什麼在水裡？','你去公園最喜歡玩什麼？']}
+};
+const LVN={vocab:['找一樣的','聽指令找圖','看圖說出來'],seq:['接下來是哪一張','排順序','看圖說故事'],scene:['找一找','誰在做什麼','看圖說一說']};
+const app=document.getElementById('app'), $=s=>document.querySelector(s);
+let SETS=Object.assign({},BUILTIN), cur=null, lv=0, q=0, N=5, bag=[], sound=true;
+const KEY='slp-cards-custom';
+function loadCustom(){ try{ const c=JSON.parse(localStorage.getItem(KEY)||'{}'); for(const k in c) SETS[k]=c[k] }catch(e){} }
+function saveCustom(id,set){ let c={}; try{c=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){} if(set)c[id]=set; else delete c[id]; try{localStorage.setItem(KEY,JSON.stringify(c));return true}catch(e){return false} }
+if(window.PRESET){ SETS={preset:window.PRESET} } else loadCustom();
+const src=u=>/^(data:|blob:|https?:)/.test(u)?u:IMG+u;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function say(t){ if(!sound||!('speechSynthesis' in window))return; try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-TW';u.rate=.85;speechSynthesis.speak(u)}catch(e){} }
+$('#snd').onclick=e=>{sound=!sound;e.currentTarget.textContent=sound?'🔊 聲音開':'🔇 聲音關';e.currentTarget.setAttribute('aria-pressed',sound);if(!sound&&window.speechSynthesis)speechSynthesis.cancel()};
+$('#homeb').onclick=()=>home();
+const cardH=(c,cls,cap,extra)=>`<button class="card ${cls||''}" ${extra||''} aria-label="${esc(c[1])}"><img src="${src(c[0])}" alt="">${cap?`<span class="cap">${esc(c[1])}</span>`:''}</button>`;
+const head=()=>'<div class="steps">'+Array.from({length:N},(_,i)=>`<i class="${i<q?'ok':i===q?'now':''}"></i>`).join('')+'</div>';
+function nav(){ const s=SETS[cur]; $('#title').textContent='🧸 '+s.name; $('#homeb').hidden=!!window.PRESET;
+  $('#lv').innerHTML=LVN[s.type].map((t,i)=>`<button class="${i===lv?'on':''}" data-l="${i}" aria-label="第 ${i+1} 關 ${t}">${i+1}</button>`).join(' ');
+  document.querySelectorAll('#lv button').forEach(b=>b.onclick=()=>{lv=+b.dataset.l;q=0;next()}) }
+function start(id,l){ cur=id; lv=l||0; q=0; next() }
+function next(){ nav(); const s=SETS[cur]; const n=s.type==='scene'?s.spots.length:s.cards.length;
+  N = s.type==='vocab'?Math.min(5,n) : s.type==='seq'?[n-1,2,n][lv] : (lv===2?s.talk.length:n);
+  if(q===0) bag=shuffle(s.type==='scene'?s.spots:s.cards);
+  if(q>=N) return finish(); ({vocab:[match,listen,name],seq:[nextOne,order,story],scene:[find,who,talk]})[s.type][lv](s) }
+function done(text,wait){ const m=$('#msg'); if(m) m.textContent=text||'答對了！'; say(text||'答對了'); q++; setTimeout(next,wait||1500) }
+function finish(){ const s=SETS[cur], last=lv>=2;
+  app.className=''; app.innerHTML=`<div class="end">⭐⭐⭐<br>「${LVN[s.type][lv]}」完成了！</div>
+  <div class="row"><button id="re">再玩一次</button>${last?'':'<button class="pri" id="up">下一關 →</button>'}<button id="stop">結束，收平板</button></div>`;
+  say('完成了，你好棒'); $('#re').onclick=()=>{q=0;next()}; if(!last)$('#up').onclick=()=>{lv++;q=0;next()};
+  $('#stop').onclick=()=>{app.innerHTML='<div class="end">今天玩完了 👋<br><span style="font-size:.55em;color:var(--soft)">把平板交給老師，回到教具和繪本</span></div><div class="row"><button onclick="q=0;lv=0;next()">重新開始</button></div>'} }
+const sub=s=>`<small>第 ${lv+1} 關　${LVN[s.type][lv]}</small>`;
+/* ── 詞彙 ── */
+function match(s){ const t=bag[q%bag.length], o=shuffle([t,shuffle(s.cards.filter(x=>x!==t))[0]]);
+  app.innerHTML=head()+`<div class="ask">找一張一樣的${sub(s)}</div><div class="card sm" style="pointer-events:none">${`<img src="${src(t[0])}" alt="">`}</div>
+  <div class="opts">${o.map(c=>cardH(c,'',false,`data-k="${esc(c[1])}"`)).join('')}</div><div class="msg" id="msg"></div>`;
+  say('找一張一樣的'); pick(t,()=>`對了，都是${t[1]}`) }
+function listen(s){ const t=bag[q%bag.length], o=shuffle([t,...shuffle(s.cards.filter(x=>x!==t)).slice(0,2)]); const text=`哪一張是「${t[1]}」？`;
+  app.innerHTML=head()+`<div class="ask">${esc(text)}${sub(s)}</div><div class="opts">${o.map(c=>cardH(c,'',false,`data-k="${esc(c[1])}"`)).join('')}</div>
+  <div class="row"><button id="again">🔊 再聽一次</button><button id="hint">💡 給我提示</button></div><div class="msg" id="msg"></div>`;
+  say(text); $('#again').onclick=()=>say(text);
+  $('#hint').onclick=()=>{const w=[...app.querySelectorAll('.opts .card')].find(e=>e.dataset.k!==t[1]&&!e.classList.contains('no')); if(w)w.classList.add('no'); else app.querySelector(`.opts .card[data-k="${CSS.escape(t[1])}"]`).classList.add('hint')};
+  pick(t,()=>`對了，這是${t[1]}`) }
+function pick(t,okText){ app.querySelectorAll('.opts .card').forEach(el=>el.onclick=()=>{ if(el.dataset.k===t[1]){el.classList.add('yes');done(okText())} else {el.classList.add('no');say('再看看別張')} }) }
+function name(s){ const t=bag[q%bag.length];
+  app.innerHTML=head()+`<div class="ask">這是什麼？說說看${sub(s)}</div><div class="card big" style="pointer-events:none"><img src="${src(t[0])}" alt=""><span class="cap" id="cap" style="visibility:hidden">${esc(t[1])}</span></div>
+  <div class="row"><span class="adult">大人按</span><button class="ok" id="yes">✓ 說出來了</button><button id="hint">💡 給提示</button></div><div class="msg" id="msg"></div>`;
+  say('這是什麼'); $('#hint').onclick=()=>{$('#cap').style.visibility='visible';say(t[1])};
+  $('#yes').onclick=()=>{$('#cap').style.visibility='visible';done(`對，${t[1]}`)} }
+/* ── 順序 ── */
+function nextOne(s){ const k=q+1, t=s.cards[k], later=s.cards.filter((x,i)=>i>k), o=shuffle([t,shuffle(later.length?later:s.cards.filter((x,i)=>i<k))[0]]);
+  app.innerHTML=head()+`<div class="ask">接下來是哪一張？${sub(s)}</div><div class="opts">${s.cards.slice(0,k).map((c,i)=>`<div class="card sm" style="pointer-events:none"><span class="num">${i+1}</span><img src="${src(c[0])}" alt=""></div>`).join('')}<div class="slot">？</div></div>
+  <div class="opts">${o.map(c=>cardH(c,'sm',false,`data-k="${esc(c[1])}"`)).join('')}</div><div class="msg" id="msg"></div>`;
+  say('接下來是哪一張'); pick(t,()=>`對了，${t[1]}`) }
+function order(s){ let step=0; const n=s.cards.length;
+  app.innerHTML=head()+`<div class="ask">照順序點，先發生的先點${sub(s)}</div><div class="opts" id="slots">${s.cards.map((_,i)=>`<div class="slot">${i+1}</div>`).join('')}</div>
+  <div class="opts" id="pool">${shuffle(s.cards.map((c,i)=>[c,i])).map(([c,i])=>cardH(c,'sm',false,`data-i="${i}"`)).join('')}</div>
+  <div class="row"><button id="hint">💡 給我提示</button></div><div class="msg" id="msg"></div>`;
+  say('照順序點，先發生的先點');
+  $('#hint').onclick=()=>{const e=app.querySelector(`#pool .card[data-i="${step}"]`); if(e)e.classList.add('hint')};
+  app.querySelectorAll('#pool .card').forEach(el=>el.onclick=()=>{ if(+el.dataset.i===step){ const c=s.cards[step];
+      $('#slots').children[step].outerHTML=`<div class="card sm yes" style="pointer-events:none"><span class="num">${step+1}</span><img src="${src(c[0])}" alt=""><span class="cap">${esc(c[1])}</span></div>`;
+      el.style.visibility='hidden'; step++; if(step===n) done('順序排對了！',2200); else say(c[1]) }
+    else { el.classList.add('no'); say('這張晚一點'); setTimeout(()=>el.classList.remove('no'),900) } }) }
+function story(s){ const t=s.cards[q], n=s.cards.length, lead=q===0?'一開始':q===n-1?'最後':q===1?'然後':'接著';
+  app.innerHTML=head()+`<div class="ask">「${lead}……」小熊怎麼了？${sub(s)}</div><div class="card big" style="pointer-events:none"><span class="num">${q+1}</span><img src="${src(t[0])}" alt=""><span class="cap" id="cap" style="visibility:hidden">${esc(t[1])}</span></div>
+  <div class="row"><span class="adult">大人按</span><button class="ok" id="yes">✓ 說出來了</button><button id="hint">💡 給提示</button></div><div class="msg" id="msg"></div>`;
+  say(lead); $('#hint').onclick=()=>{$('#cap').style.visibility='visible';say(lead+'，'+t[1])};
+  $('#yes').onclick=()=>{$('#cap').style.visibility='visible';done(`${lead}，${t[1]}`,1700)} }
+/* ── 情境圖 ── */
+function sceneH(s){ return `<div class="scene"><img src="${src(s.img)}" alt="${esc(s.name)}">${s.spots.map((p,i)=>`<button class="hs" data-i="${i}" style="left:${p[2]*100}%;top:${p[3]*100}%;width:${p[4]*200}%;aspect-ratio:1" aria-label="${esc(p[0])}"></button>`).join('')}</div>` }
+function spotGame(s,t,text,okText){ app.innerHTML=head()+`<div class="ask">${esc(text)}${sub(s)}</div>${sceneH(s)}<div class="row"><button id="again">🔊 再聽一次</button><button id="hint">💡 給我提示</button><span class="msg" id="msg"></span></div>`;
+  say(text); $('#again').onclick=()=>say(text); const ti=s.spots.indexOf(t);
+  $('#hint').onclick=()=>app.querySelector(`.hs[data-i="${ti}"]`).classList.add('hint');
+  app.querySelectorAll('.hs').forEach(el=>el.onclick=()=>{ if(+el.dataset.i===ti){el.classList.add('yes');done(okText,1900)} else say(`這是${s.spots[+el.dataset.i][0]}，再找找看`) }) }
+function find(s){ const t=bag[q%bag.length]; spotGame(s,t,`${t[0]}在哪裡？`,`找到了，${t[0]}在${t[1]}`) }
+function who(s){ const t=bag[q%bag.length]; spotGame(s,t,`誰在${t[1]}？`,`對了，${t[0]}在${t[1]}`) }
+function talk(s){ const t=s.talk[q];
+  app.innerHTML=head()+`<div class="ask">${esc(t)}${sub(s)}</div>${sceneH(s)}<div class="row"><span class="adult">大人按</span><button class="ok" id="yes">✓ 說出來了</button><button id="again">🔊 再問一次</button><span class="msg" id="msg"></span></div>`;
+  say(t); $('#again').onclick=()=>say(t); $('#yes').onclick=()=>done('說得很清楚',1300) }
+/* ── 首頁 ── */
+function thumb(s){ return s.type==='scene'?`<div class="th one"><img src="${src(s.img)}" alt=""></div>`:`<div class="th">${s.cards.slice(0,4).map(c=>`<img src="${src(c[0])}" alt="">`).join('')}</div>` }
+function home(){ cur=null; app.className='home'; $('#title').textContent='🧸 圖卡工坊'; $('#lv').innerHTML=''; $('#homeb').hidden=true; if(window.speechSynthesis)speechSynthesis.cancel();
+  const ids=Object.keys(SETS);
+  app.innerHTML=`<h1>${window.PRESET?esc(SETS.preset.name):'用 AI 生的圖，做三關分級教材'}</h1>
+  <p class="lead">${window.PRESET?'選一關開始玩。':'每一組圖卡都是用 Gemini 一次生一張大圖、再切成小卡。點一組開始玩，三關由易到難；也可以上傳自己生的圖，做成自己的圖卡。'}</p>
+  <div class="sets">${ids.map(id=>{const s=SETS[id];return `<div class="set" data-id="${id}" tabindex="0" role="button">${thumb(s)}<b>${esc(s.name)}</b><span class="tag ${s.type==='seq'?'g':s.type==='scene'?'b':''}">${esc(s.tag||(s.type==='seq'?'順序卡':'詞彙卡'))}</span>
+   <small>① ${LVN[s.type][0]}　② ${LVN[s.type][1]}　③ ${LVN[s.type][2]}</small>
+   <span class="row" style="justify-content:flex-start;padding:2px 4px 0">${s.type==='scene'?'':`<button data-print="${id}">🖨 列印圖卡</button>`}${s.custom?`<button data-exp="${id}">⬇ 下載成 App 檔</button><button data-del="${id}">刪除</button>`:''}</span></div>`}).join('')}
+   ${window.PRESET?'':'<div class="set add" id="add" tabindex="0" role="button"><span class="plus">＋</span><b>做我的圖卡</b><small>上傳一張分格的圖，切成小卡</small></div>'}</div>`;
+  app.querySelectorAll('.set[data-id]').forEach(el=>{el.onclick=e=>{ const b=e.target.closest('button'); if(b){ e.stopPropagation(); if(b.dataset.print)printSet(b.dataset.print); if(b.dataset.exp)exportSet(b.dataset.exp); if(b.dataset.del&&confirm('刪除這組圖卡？')){saveCustom(b.dataset.del,null);delete SETS[b.dataset.del];home()} return } start(el.dataset.id,0) };
+    el.onkeydown=e=>{if(e.key==='Enter'&&e.target===el)start(el.dataset.id,0)}});
+  const add=$('#add'); if(add){add.onclick=maker; add.onkeydown=e=>{if(e.key==='Enter')maker()}} }
+function printSet(id){ const s=SETS[id]; $('#print').innerHTML=s.cards.map(c=>`<figure><img src="${src(c[0])}" alt=""><figcaption>${esc(c[1])}</figcaption></figure>`).join(''); setTimeout(()=>window.print(),300) }
+async function exportSet(id){ try{ const html=await (await fetch(location.pathname)).text(); const s=Object.assign({},SETS[id]); delete s.custom;
+    const out=html.replace('<!--PRESET-->','<script>window.PRESET='+JSON.stringify(s).replace(/</g,'\\u003c')+'<\/script>');
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([out],{type:'text/html'})); a.download=(s.name||'我的圖卡')+'.html'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000) }
+  catch(e){ alert('這個瀏覽器沒辦法下載，請改用電腦的 Chrome 開啟這一頁。') } }
+/* ── 做我的圖卡 ── */
+function maker(){ app.className='maker'; $('#title').textContent='🧸 做我的圖卡'; $('#homeb').hidden=false; let img=null, cells=[];
+  app.innerHTML=`<div class="panel"><h2>① 選一張用 AI 生好的分格圖</h2>
+   <label><input type="file" id="file" accept="image/*"> <button id="sample" type="button">還沒有圖？用範例圖試試</button> <span style="color:var(--soft)">圖只在這台裝置處理，不會上傳到任何地方</span></label>
+   <label>分格方式 <select id="grid"><option value="3x2">3 欄 × 2 列（6 張）</option><option value="2x2">2 欄 × 2 列（4 張）</option><option value="4x2">4 欄 × 2 列（8 張）</option><option value="3x3">3 欄 × 3 列（9 張）</option><option value="2x3">2 欄 × 3 列（6 張）</option><option value="4x1">4 欄 × 1 列（4 張）</option></select>
+   　玩法 <select id="type"><option value="vocab">詞彙卡（找一樣・聽指令・說出來）</option><option value="seq">順序卡（接下來・排順序・說故事）</option></select></label>
+   <div class="prev" id="prev" hidden><img id="pimg" alt="上傳的圖"><div class="g" id="pg"></div></div>
+   <p id="tip" style="color:var(--soft);font-weight:700;line-height:1.8">怎麼生這種圖：在 Gemini 輸入「請生成一張圖片：3 欄 2 列共 6 格的圖卡表，每一格一樣大，格與格之間留白色間隔，純白背景……」，下載後回到這裡上傳。虛線是切格的位置，對不準就換一種分格方式。</p></div>
+  <div class="panel" id="p2" hidden><h2>② 幫每一張取名字（孩子要學的詞；順序卡請照先後排）</h2><label>這組圖卡叫 <input type="text" id="sname" value="我的圖卡" maxlength="20"></label><div class="labels" id="labels"></div>
+   <div class="row" style="justify-content:flex-start"><button class="pri" id="save">存起來，開始玩</button><span id="warn" style="color:#B4472E;font-weight:700"></span></div></div>`;
+  const draw=()=>{ if(!img)return; const [c,r]=$('#grid').value.split('x').map(Number); $('#prev').hidden=false; $('#pimg').src=img.src;
+    $('#pg').style.gridTemplate=`repeat(${r},1fr)/repeat(${c},1fr)`; $('#pg').innerHTML='<i></i>'.repeat(c*r);
+    const cw=img.naturalWidth/c, ch=img.naturalHeight/r, pad=.035; cells=[];
+    for(let y=0;y<r;y++)for(let x=0;x<c;x++){ let w=cw*(1-2*pad), h=ch*(1-2*pad), sx=x*cw+cw*pad, sy=y*ch+ch*pad; const tw=Math.min(w,h*4/3), th=tw*3/4; sx+=(w-tw)/2; sy+=(h-th)/2;
+      const cv=document.createElement('canvas'); cv.width=480; cv.height=360; cv.getContext('2d').drawImage(img,sx,sy,tw,th,0,0,480,360); cells.push(cv.toDataURL('image/jpeg',.8)) }
+    $('#p2').hidden=false; const old=[...document.querySelectorAll('#labels input')].map(i=>i.value);
+    $('#labels').innerHTML=cells.map((d,i)=>`<div><img src="${d}" alt="第 ${i+1} 張"><input type="text" maxlength="12" placeholder="第 ${i+1} 張的名字" value="${esc(old[i]||'')}" aria-label="第 ${i+1} 張的名字"></div>`).join('') };
+  $('#file').onchange=e=>{ const f=e.target.files[0]; if(!f)return; const im=new Image(); im.onload=()=>{img=im;draw()}; im.src=URL.createObjectURL(f) };
+  $('#grid').onchange=draw;
+  $('#sample').onclick=()=>{ const im=new Image(); im.onload=()=>{img=im;$('#grid').value='3x2';draw()}; im.src=IMG+'sheet-action.jpg' };
+  $('#save').onclick=()=>{ const names=[...document.querySelectorAll('#labels input')].map(i=>i.value.trim()); if(names.some(n=>!n)){$('#warn').textContent='還有圖卡沒有名字';return}
+    if(new Set(names).size<names.length){$('#warn').textContent='有兩張名字一樣，請改成不同的';return}
+    const id='c'+Date.now(), set={name:$('#sname').value.trim()||'我的圖卡',type:$('#type').value,tag:'我的圖卡',custom:true,cards:cells.map((d,i)=>[d,names[i]])};
+    SETS[id]=set; if(!saveCustom(id,set)) alert('這台裝置的儲存空間不夠，這次可以玩，但關掉後不會留著。建議按「下載成 App 檔」保存。'); start(id,0) } }
+/* ── 啟動 ── */
+const P=new URLSearchParams(location.search), want=P.get('set');
+if(window.PRESET) start('preset',0); else if(P.get('make')) maker(); else if(want&&SETS[want]) start(want,Math.max(0,Math.min(2,(+P.get('lv')||1)-1))); else home();
+</script>
+</body></html>
