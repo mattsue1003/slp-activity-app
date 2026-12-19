@@ -1,0 +1,1 @@
+{"name": "配對牌卡生成器", "short_name": "配對牌卡生成器", "start_url": "pairs.html", "scope": "pairs.html", "display": "standalone", "background_color": "#F6F2E8", "theme_color": "#F6F2E8", "icons": [{"src": "icons/pairs.png", "sizes": "512x512", "type": "image/png"}]}

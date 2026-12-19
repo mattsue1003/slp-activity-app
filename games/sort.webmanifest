@@ -1,0 +1,1 @@
+{"name": "分類：放進哪一邊", "short_name": "分類", "start_url": "sort.html", "scope": "sort.html", "display": "standalone", "background_color": "#F6F2E8", "theme_color": "#F6F2E8", "icons": [{"src": "icons/sort.png", "sizes": "512x512", "type": "image/png"}]}

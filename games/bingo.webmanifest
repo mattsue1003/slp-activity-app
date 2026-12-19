@@ -1,0 +1,1 @@
+{"name": "圖卡賓果", "short_name": "圖卡賓果", "start_url": "bingo.html", "scope": "bingo.html", "display": "standalone", "background_color": "#F6F2E8", "theme_color": "#F6F2E8", "icons": [{"src": "icons/bingo.png", "sizes": "512x512", "type": "image/png"}]}

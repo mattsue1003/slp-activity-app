@@ -1,0 +1,1 @@
+{"name": "直線拼圖生成器", "short_name": "直線拼圖生成器", "start_url": "puzzle.html", "scope": "puzzle.html", "display": "standalone", "background_color": "#F6F2E8", "theme_color": "#F6F2E8", "icons": [{"src": "icons/puzzle.png", "sizes": "512x512", "type": "image/png"}]}

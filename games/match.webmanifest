@@ -1,0 +1,1 @@
+{"name": "配對：找一樣、找同類、找有關係", "short_name": "配對", "start_url": "match.html", "scope": "match.html", "display": "standalone", "background_color": "#F6F2E8", "theme_color": "#F6F2E8", "icons": [{"src": "icons/match.png", "sizes": "512x512", "type": "image/png"}]}
