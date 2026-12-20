@@ -45,6 +45,44 @@ tail = tail.rstrip() + """
   addEventListener('keydown',function(e){ if(cur){ close(); if(e.key==='Escape'){e.stopPropagation();} } },true);
   addEventListener('hashchange',close); addEventListener('resize',close);
 })();
+/* 文字自動放大：每頁量剩餘空間，把字放到剛好不超出版面為止（先整頁一起放，再讓還有空位的方塊多放一點） */
+(function(){
+  var BLK='.box,.note,.prompt,.kp,.ic>div,table,.lv3>*,.vs>*,.five>*,.dev>*,.stair>*,.can>*', MAXG=1.7, MAXX=1.3, base=new WeakMap(), done=new WeakMap(), t=0;
+  function texts(sl){ var out=[], seen=new Set(), h2=sl.querySelector('h2'), w=document.createTreeWalker(sl,NodeFilter.SHOW_TEXT), n;
+    while(n=w.nextNode()){ if(!n.nodeValue.trim()) continue; var e=n.parentElement; if(seen.has(e)) continue; seen.add(e);
+      if(!e.offsetParent||e.closest('h2,nav,button,svg,script,style,[data-nofit]')) continue;
+      if(h2&&(e.compareDocumentPosition(h2)&Node.DOCUMENT_POSITION_FOLLOWING)) continue;
+      if(!base.has(e)) base.set(e,parseFloat(getComputedStyle(e).fontSize)); out.push(e); }
+    return out; }
+  function reset(sl){ sl.querySelectorAll('[data-af]').forEach(function(e){ e.style.removeProperty('font-size'); e.removeAttribute('data-af'); }); }
+  function fitSlide(sl){
+    reset(sl); var T=texts(sl); if(!T.length) return 1;
+    var watch=[sl], seen=new Set([sl]);
+    T.forEach(function(e){ for(var a=e;a&&a!==sl;a=a.parentElement){ if(seen.has(a)) break; seen.add(a); watch.push(a); } });
+    watch=watch.filter(function(a){return a.clientHeight>0}).map(function(a){ return [a, Math.max(0,a.scrollHeight-a.clientHeight)+1, Math.max(0,a.scrollWidth-a.clientWidth)+1]; });
+    var media=[].map.call(sl.querySelectorAll('img,iframe,figure,video'),function(m){ return [m,m.offsetHeight,m.offsetWidth]; }).filter(function(m){return m[1]>0});
+    function bad(){ for(var i=0;i<watch.length;i++){ var w=watch[i]; if(w[0].scrollHeight-w[0].clientHeight>w[1]||w[0].scrollWidth-w[0].clientWidth>w[2]) return true; }
+      for(i=0;i<media.length;i++){ var m=media[i]; if(m[0].offsetHeight<m[1]*0.93||m[0].offsetWidth<m[2]*0.93) return true; } return false; }
+    var G=T.map(function(){return 1});
+    function apply(){ T.forEach(function(e,i){ e.style.setProperty('font-size',(base.get(e)*G[i]).toFixed(2)+'px','important'); e.setAttribute('data-af',''); }); }
+    function search(idx,from,cap){ var lo=1, hi=cap, keep=idx.map(function(i){return G[i]});
+      function set(k){ idx.forEach(function(i,j){ G[i]=keep[j]*k; }); apply(); }
+      set(hi); if(!bad()) return hi; for(var n=0;n<6;n++){ var mid=(lo+hi)/2; set(mid); if(bad()) hi=mid; else lo=mid; } set(lo); return lo; }
+    var all=T.map(function(_,i){return i}), g=search(all,1,MAXG);
+    var groups=new Map(); T.forEach(function(e,i){ var b=e.closest(BLK); if(!b||!sl.contains(b)) return; var key=b.parentElement; if(!groups.has(key)) groups.set(key,[]); groups.get(key).push(i); });
+    groups.forEach(function(idx){ search(idx,1,Math.min(MAXX,MAXG*1.12/g)); });
+    return g; }
+  function run(force){ if(document.body.classList.contains('scroll')){ document.querySelectorAll('section.slide').forEach(reset); return; }
+    var sl=document.querySelector('section.slide.on'); if(!sl) return; var st=sl.querySelector('[data-stepper] li.on, [data-stepper] .on'), key=innerWidth+'x'+innerHeight+'|'+(st?[].indexOf.call(st.parentElement.children,st):'');
+    if(!force&&done.get(sl)===key) return; done.set(sl,key); fitSlide(sl); }
+  function later(ms,force){ clearTimeout(t); t=setTimeout(function(){run(force)},ms||80); }
+  if(document.fonts&&document.fonts.addEventListener) document.fonts.addEventListener('loadingdone',function(){later(60,true)});
+  document.addEventListener('load',function(e){ if(e.target&&e.target.tagName==='IMG'&&e.target.closest('section.slide.on')) later(80,true); },true);
+  window.__autofit=fitSlide;
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){ later(200); });
+  addEventListener('hashchange',function(){later(40)}); addEventListener('resize',function(){later(200)});
+  document.addEventListener('click',function(){later(140)}); document.addEventListener('keyup',function(){later(140)});
+})();
 </script>
 """
 
@@ -529,12 +567,13 @@ S.append(slide("App 指令六要素", "mag", "第三段　路線 A　下指令",
 ''' + prompt("公版指令・六要素，把（　）填好再貼", "請用 Canvas 做一個平板上玩的教學小遊戲網頁「（遊戲名稱）」。①使用者：（年齡、能力）的兒童，由老師（一對一／小組）陪著玩。②目標：（要練的一件事）。③題目：（列出 5–8 個題目），圖片用我上傳的圖，不要用表情符號。④分三關，每關 5 題：第 1 關（最簡單的做法）；第 2 關（只改一個旋鈕）；第 3 關（再改一個旋鈕）。⑤答對：星星加一句「答對了」；答錯：不扣分，錯的選項變淡，可以再選；有「再聽一次」和「給我提示」按鈕。⑥外觀：米白底、大圖大按鈕、不閃爍、不計時、可以關聲音、每關有「完成了」畫面。⑦老師設定：右上角可以調每關幾題、選項數量、答錯幾次後亮出答案；幾乎全對時自動進下一關。繁體中文。") + '''
   </div>'''))
 
-S.append(stepper("amber", "第三段　路線 A　實作：Gemini Canvas", "路線 A 實作：Gemini Canvas 五個步驟", "Gemini Canvas：貼上指令，兩分鐘做出 App", [
-    ("img/c01_prompt.jpg", "操作畫面（截圖的題目是另一堂課的例子，操作位置相同）", "開新對話，選「Canvas」，貼上指令", "用 Google 帳號登入 gemini.google.com。輸入框下方的工具選 Canvas，貼上六要素指令。"),
-    ("img/c02_toolbar.jpg", "寫完會直接顯示預覽；上方有「程式碼／預覽／匯出／分享」", "等它寫完，看預覽", "大約 1–2 分鐘。右邊出現可以操作的畫面，上方有工具列。"),
-    ("img/c03_full.jpg", "全螢幕預覽。Gemini 常會自己多加功能，不要的直接請它拿掉", "按全螢幕，自己玩一次", "三關都玩一次。看到計時、計分、太花俏的動畫，下一步請它拿掉。"),
-    ("img/c04_question.jpg", "逐題檢查：題目、答案、字的大小", "逐題檢查內容", "題目和答案由你把關。用孩子的眼睛看：知道要點哪裡嗎？知道什麼時候結束嗎？"),
-    ("img/c05_correct.jpg", "答對的回饋：太刺激就請它改得安靜一點", "檢查答對、答錯的回饋", "彩帶和音效太強，就說「答對只要一顆星星和一句話」。"),
+S.append(stepper("amber", "第三段　路線 A　實作：Gemini Canvas", "路線 A 實作：Gemini Canvas 六個步驟", "Gemini Canvas：貼上指令，兩分鐘做出 App", [
+    ("img/gem2/menu.jpg", "輸入框左邊的＋ → 更多工具 → Canvas", "按 ＋ → 更多工具 → Canvas", "用 Google 帳號登入 gemini.google.com。輸入框下方出現「Canvas」就對了。"),
+    ("img/gem2/prompt.jpg", "先放上 Gemini 生的圖卡表，再貼六要素指令（毛毛蟲吃水果）", "放上圖卡表，貼上指令", "按 ＋ → 上傳檔案，放你生好的圖卡表，再貼公版指令。"),
+    ("img/gem2/preview.jpg", "寫完直接顯示預覽；上方有「程式碼／預覽／匯出／分享」", "等它寫完，看預覽", "大約 1–2 分鐘。圖沒出現？請它「改成從網址載入圖片」或按畫面上的選擇檔案。"),
+    ("img/gem2/question.jpg", "第 2 關：毛毛蟲想吃「橘子」，3 選 1", "自己玩一次，逐題檢查", "三關都玩。用孩子的眼睛看：知道要點哪裡嗎？有計時、太花俏的，請它拿掉。"),
+    ("img/gem2/correct.jpg", "答對：一顆星星加一句「答對了」", "檢查答對、答錯的回饋", "太刺激就說「答對只要一顆星星和一句話」。"),
+    ("img/gem2/teacher.jpg", "老師設定：題數、選項數量、答錯幾次後亮出答案、自動進下一關", "打開「老師設定」調難度", "指令有寫，它就會做出來。依孩子當天的狀況調。"),
 ], f'<div class="noterow" style="--k:2">{qrbtn("https://gemini.google.com/", "gemini", "Gemini", "gemini.google.com")}{qrbtn("https://chatgpt.com/", "chatgpt", "ChatGPT", "備案：一樣貼上指令")}</div>'))
 
 S.append(slide("追問修改：一次改一件事", "mag", "第三段　路線 A　追問修改", "第一版一定不完美：一次請它改一件事",
@@ -572,10 +611,10 @@ S.append(slide("圖片和聲音從哪裡來", "green", "第三段　路線 A　�
 ''' + note("amber", "實測經驗", "請 Gemini Canvas 在遊戲裡「自動生成圖片」常常失敗，會變成它自己畫的簡圖。<b>需要好看的圖，先另外做好再上傳。</b>")))
 
 S.append(stepper("mag", "第三段　路線 A　發布：分享連結", "發布：分享連結", "做好的 App 發布成連結：平板、手機打開就能用", [
-    ("img/ws/gem_canvas.jpg", "Canvas 右上角：程式碼／預覽、匯出、分享", "按 Canvas 右上角的「分享」", "在預覽畫面上方，「匯出」旁邊的圖示。"),
-    ("img/ws/gem_share.jpg", "按下去就產生公開連結，而且已經自動複製好了", "連結已經自動複製", "出現 share.gemini.google 開頭的連結，貼到自己的 LINE 記事本或教案檔裡。"),
-    ("img/ws/gem_warn.jpg", "第一次打開：Gemini 會先提醒「這個應用程式是由他人打造」", "打開連結，先按「繼續」", "這是 Google 的安全提醒。家長第一次打開也會看到，先跟他們說一聲。"),
-    ("img/ws/gem_shared.jpg", "按繼續後就能玩（截圖是另一堂課的成品）", "加到平板主畫面", "iPad 用 Safari 打開，按「分享 → 加入主畫面」，以後點圖示就開。"),
+    ("img/gem2/preview.jpg", "Canvas 右上角：程式碼／預覽、匯出、分享（方框加箭頭）", "按 Canvas 右上角的「分享」", "在預覽畫面上方，「匯出」右邊的圖示。"),
+    ("img/gem2/share.jpg", "按下去就產生公開連結，可以直接複製", "複製連結", "出現 share.gemini.google 開頭的連結，貼到自己的 LINE 記事本或教案檔裡。"),
+    ("img/gem2/warn.jpg", "第一次打開：Gemini 會先提醒「這個應用程式是由他人打造」", "打開連結，先按「繼續」", "這是 Google 的安全提醒。家長第一次打開也會看到，先跟他們說一聲。"),
+    ("img/gem2/shared.jpg", "按繼續後就能玩。實測：從外部網址載入的圖，在分享版出不來", "用平板打開，檢查圖片", "分享前一定要用另一台裝置打開看。圖出不來，改用「任務」做（下一段）。"),
 ], note("mag", "發布前想一想", "拿到連結的人都能打開。<b>題目裡不要有孩子的姓名、照片、協會的內部資料。</b>不想分享了，到 Gemini「設定 → 你的公開連結」刪除。")))
 
 S.append(slide("路線 B：教案知識庫，下載程式檔請 AI 改", "green", "第三段　路線 B　改別人做好的", "教案知識庫：找到喜歡的教案，下載程式檔請 AI 改成你的",
