@@ -1,12 +1,12 @@
 # 12/21（一）09:00–11:00 聽語系研究生「活動分析、活動分級，再用 AI 把手作教案變成 App」
 # 講師：蔡欣潔 護理師（協助授課）；教材設計：鍾孟修 職能治療師
-# 引擎沿用 ../ai-activity-homecare/deck.html，外觀改成「一題多玩」的紙白底、墨綠字、粉圓字
+# 引擎沿用 ../ai-activity-homecare/deck.html，外觀是紙白底、墨綠字、粉圓字
 # python3 make_deck.py → deck.html；zsh build.sh → index.html
 import re, html, pathlib
 ROOT = pathlib.Path(__file__).parent
 SRC = (ROOT.parent / "ai-activity-homecare" / "deck.html").read_text()
 GH = "https://mattsue1003.github.io/"
-OSMG = GH + "one-set-many-games/"
+VIDS = GH + "therapy-session-videos/"
 esc = html.escape
 
 first = SRC.index('<!-- 1 封面 -->')
@@ -22,6 +22,29 @@ tail = tail.rstrip() + """
   addEventListener('hashchange',function(){setTimeout(wake,60)}); addEventListener('load',function(){setTimeout(wake,300)});
   document.addEventListener('click',function(){setTimeout(wake,120)}); document.addEventListener('keyup',function(){setTimeout(wake,120)});
 })();
+/* 點一下放大：文字方塊、表格、圖片在原地放大到整頁，再點一下或按 Esc 縮回 */
+(function(){
+  var SEL='.box,.note,.prompt,table,.gal>*,.vs>*,.five>*,.dev>*,.stair>*,.kp,figure,img', cur=null, undo=[];
+  function ok(el){ return el && !el.closest('a,button,input,textarea,select,label,iframe,.embed aside .qrbtn,nav,header') && !el.matches('img.q'); }
+  function close(){ if(!cur) return; cur.classList.remove('zoomed'); cur.style.transform=''; undo.forEach(function(u){u[0].style.overflow=u[1]; u[0].style.zIndex=u[2];}); undo=[]; cur=null; }
+  function open(el){
+    var sl=el.closest('section.slide'); if(!sl) return;
+    var R=sl.getBoundingClientRect(), E=el.getBoundingClientRect();
+    var x0=Math.max(R.left,0), y0=Math.max(R.top,0), x1=Math.min(R.right,innerWidth), y1=Math.min(R.bottom,innerHeight);
+    var k=Math.min((x1-x0)*0.94/E.width,(y1-y0)*0.92/E.height,3.4); if(k<1.08) return;
+    var st=document.querySelector('.stage')||sl, S=st.offsetWidth? st.getBoundingClientRect().width/st.offsetWidth : 1;
+    var tx=((x0+x1)/2-(E.left+E.width/2))/S, ty=((y0+y1)/2-(E.top+E.height/2))/S;
+    for(var a=el.parentElement;a&&a!==sl.parentElement;a=a.parentElement){ undo.push([a,a.style.overflow,a.style.zIndex]); a.style.overflow='visible'; if(a!==sl) a.style.zIndex='50'; }
+    cur=el; el.classList.add('zoomed'); el.style.transform='translate('+tx+'px,'+ty+'px) scale('+k+')';
+  }
+  document.addEventListener('click',function(e){
+    if(cur){ e.preventDefault(); e.stopPropagation(); close(); return; }
+    if(!ok(e.target)) return; var el=e.target.closest('.ic>div')||e.target.closest(SEL); if(!el||!ok(el)) return;
+    if(String(getSelection())) return; open(el);
+  },true);
+  addEventListener('keydown',function(e){ if(cur){ close(); if(e.key==='Escape'){e.stopPropagation();} } },true);
+  addEventListener('hashchange',close); addEventListener('resize',close);
+})();
 </script>
 """
 
@@ -31,6 +54,25 @@ assert "手作教案 × AI" in head
 
 THEME = r"""
 <style>
+/* 圖卡式說明：Gemini 生成的插圖＋一句重點 */
+.ic{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:14px;flex:1;min-height:0}
+.ic.r2{grid-template-rows:repeat(2,minmax(0,1fr));gap:12px}
+.ic>div{display:flex;flex-direction:column;min-height:0;background:var(--paper);border:1.5px solid var(--line);border-top:6px solid var(--c);border-radius:14px;overflow:hidden;cursor:zoom-in;transition:transform .22s ease,box-shadow .22s ease}
+.ic img{flex:1 1 0;min-height:0;width:100%;object-fit:cover;display:block}
+.ic .tx{padding:10px 14px 12px;display:flex;flex-direction:column;gap:3px}
+.ic h3{font-size:23px;color:var(--c);line-height:1.25;display:flex;align-items:center}
+.ic p{font-size:17px;line-height:1.45}.ic p b{color:var(--ink)}
+.ic .n{display:inline-grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;font-size:17px;font-style:normal;margin-right:8px}
+.ic.r2 .tx{flex-direction:row;align-items:center;gap:12px;padding:8px 14px}.ic.r2 h3{font-size:21px;white-space:nowrap}.ic.r2 p{font-size:16.5px;color:var(--muted)}
+.ic.tall img{object-position:50% 70%}
+.kp{flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;border-left:6px solid var(--c)}.kp h3{font-size:26px;color:var(--c)}.kp p{font-size:19px;line-height:1.5}
+.lv3.big p{font-size:21px}.lv3.big h3{font-size:30px}.lv3.big .say{font-size:18px}
+/* 點一下放大 */
+.slide :is(.box,.note,.prompt,table,.gal>*,.vs>*,.five>*,.dev>*,.stair>*,.kp,figure,img:not(.q)){cursor:zoom-in;transition:transform .22s ease,box-shadow .22s ease}
+.slide a :is(.box,.note,img),.slide a img,.slide label *{cursor:pointer}
+.slide .zoomed{position:relative;z-index:900!important;cursor:zoom-out!important;box-shadow:0 0 0 300vmax rgba(27,26,24,.62),0 18px 50px rgba(0,0,0,.35)!important;border-radius:14px}
+.slide img.zoomed{background:#fff}
+@media (prefers-reduced-motion:reduce){.slide :is(.box,.note,.prompt,table,img){transition:none}}
 /* ── 本堂課新增的版型（外觀沿用玩轉世代簡報：白底、粗黑字、彩色小方塊） ── */
 .cover h1 em{font-style:normal;color:var(--mag)}
 .embed{grid-template-columns:minmax(0,1fr) 300px;max-height:none}
@@ -211,19 +253,11 @@ table(["你們帶過的活動", "主要在練什麼", "分級可以轉的旋鈕"
     ["故事順序拼圖", "先後順序、因果、說故事", "3 張 → 4 張 → 5 張", "排順序，再說一次"],
     ["聖誕點點貼", "一對一對應、顏色、數量", "點的數量、貼紙大小", "數一數、點一樣多的"],
 ], cls="adj sm", colors=["mag", "blue", "amber", "green", "sky", "ink", "mag"]) +
-note("mag", "說明", "整理自課前看到的同學活動紀錄。<b>孩子的照片不放進簡報，也不放進 AI。</b>今天的實作，就從這些教案裡選一個。")))
+note("mag", "說明", "<b>孩子的照片不放進簡報，也不放進 AI。</b>今天的實作，就從這些教案裡選一個。")))
 
 # ───────── 第一段 活動分析
-S.append(slide("活動分析是什麼", "blue", "第一段　活動分析", "活動分析：把活動拆開，看它「需要孩子具備什麼」",
-'''  <div class="route">
-    <div class="box" style="--c:var(--blue)"><h3>① 拆步驟</h3><span class="sub">步驟分析（task analysis）</span>
-      <ul><li>從孩子坐下來，到作品完成、收拾好</li><li>一個步驟只有<b>一個動作</b>，寫成看得見的行為</li><li>拆到「換一個人照著做，也做得出來」</li></ul>
-      <p class="fit"><b>例</b>　不寫「完成手作」，寫「撕下一張水果貼紙」「貼在毛毛蟲肚子上」。</p></div>
-    <div class="box" style="--c:var(--mag)"><h3>② 看需求</h3><span class="sub">每一步需要什麼能力（activity demands）</span>
-      <ul><li>這一步要用到哪些<b>感覺、動作、認知、語言、社會情緒</b>？</li><li>材料、座位、聲音、時間，對孩子有什麼要求？</li><li>哪一步的要求，超過這個孩子現在的能力？</li></ul>
-      <p class="fit"><b>例</b>　「撕貼紙」要指尖捏、雙手配合；有的孩子不喜歡黏黏的觸感。</p></div>
-  </div>
-''' + note("blue", "對聽語人的用處", "孩子沒反應，不一定是語言問題。可能是剪刀不會用、坐不住、教室太吵。<b>拆開來看，才知道要教什麼、要改什麼。</b>　<small class=\"muted\">參考：AOTA 職能治療實務架構第四版（2020）</small>")))
+S.append(slide("活動分析是什麼", "blue", "第一段　活動分析", "活動分析：把活動拆開，看每一步需要什麼",
+'<div style="display:grid;grid-template-columns:minmax(0,9fr) minmax(0,4fr);gap:18px;flex:1;min-height:0"><div class="ic tall" style="--n:4"><div style="--c:var(--blue)"><img src="img/ill/steps-1.webp" alt="小熊看著桌上的蘋果貼紙" loading="lazy"><div class="tx"><h3><i class="n">1</i>看</h3><p>找到蘋果貼紙</p></div></div><div style="--c:var(--blue)"><img src="img/ill/steps-2.webp" alt="小熊用兩隻手撕下貼紙" loading="lazy"><div class="tx"><h3><i class="n">2</i>撕</h3><p>兩手撕下來</p></div></div><div style="--c:var(--blue)"><img src="img/ill/steps-3.webp" alt="小熊把貼紙貼到毛毛蟲圖畫上" loading="lazy"><div class="tx"><h3><i class="n">3</i>貼</h3><p>對準、貼上</p></div></div><div style="--c:var(--blue)"><img src="img/ill/steps-4.webp" alt="小熊舉起作品開心笑" loading="lazy"><div class="tx"><h3><i class="n">4</i>給人看</h3><p>舉起來分享</p></div></div></div><div style="display:flex;flex-direction:column;gap:12px;min-width:0"><div class="box kp" style="--c:var(--blue)"><h3>① 拆步驟</h3><p>一步只有<b>一個動作</b>，寫成看得見的行為。</p></div><div class="box kp" style="--c:var(--mag)"><h3>② 看需求</h3><p>這一步要用到什麼能力？<b>哪一步超過孩子現在的能力？</b></p></div>' + note("blue", "對聽語人的用處", "孩子沒反應，不一定是語言問題。<b>拆開看，才知道要教什麼、改什麼。</b>　<small class=\"muted\">參考：AOTA 實務架構第四版（2020）。插圖用 Gemini 生成。</small>") + "</div></div>"))
 
 S.append(slide("活動需求的六個面向", "blue", "第一段　活動分析　看需求", "每一個步驟，從六個面向問一次",
 '''  <div class="six">
@@ -246,13 +280,8 @@ table(["步驟", "需要的能力", "常見的卡關點"], [
     ["6　說一說作品、收拾", "用短句敘述、聽到「結束了」能停下來", "不想結束；不知道什麼時候算做完"],
 ]) + note("blue", "看這張表", "六個步驟裡，只有第 2、3、6 步主要在練語言。<b>第 1、4、5 步卡住，孩子就走不到你要教的地方。</b>")))
 
-S.append(slide("同樣做不到，原因不同，做法就不同", "blue", "第一段　活動分析　找卡關點", "孩子「拿不到正確的貼紙」，原因可能有四種",
-table(["你觀察到的", "可能的原因", "可以怎麼做"], [
-    ["老師說完，他沒有動作", "指令太長，沒聽懂", "指令縮成兩三個字：「拿蘋果」；搭配圖卡"],
-    ["看了一下，隨便拿一個", "選項太多，找不到", "從 8 個減到 2 個；貼紙排成一排、不重疊"],
-    ["每次都拿同一個", "太喜歡那一個，或不想換", "先讓他拿喜歡的，再輪到老師指定的"],
-    ["伸手又縮回來", "不喜歡黏黏的觸感", "換成磁鐵、魔鬼氈，或先把貼紙撕一半"],
-], colors=["blue", "amber", "mag", "green"]) + note("mag", "重點", "<b>先觀察、再調整。</b>這張表的右邊那一欄，就是下一段要講的「活動分級」。")))
+S.append(slide("同樣做不到，原因不同，做法就不同", "blue", "第一段　活動分析　找卡關點", "同樣「拿不到正確的貼紙」，原因可能有四種",
+'<div class="ic " style="--n:4"><div style="--c:var(--blue)"><img src="img/ill/why-1.webp" alt="小熊歪頭困惑沒有動作" loading="lazy"><div class="tx"><h3>沒有動作</h3><p><b>原因</b>\u3000指令太長</p><p><b>做法</b>\u3000只說「拿蘋果」＋圖卡</p></div></div><div style="--c:var(--amber)"><img src="img/ill/why-2.webp" alt="桌上排滿貼紙，小熊眼花" loading="lazy"><div class="tx"><h3>隨便拿一個</h3><p><b>原因</b>\u3000選項太多</p><p><b>做法</b>\u30008 個減到 2 個</p></div></div><div style="--c:var(--mag)"><img src="img/ill/why-3.webp" alt="小熊抱著蘋果貼紙不放" loading="lazy"><div class="tx"><h3>只拿同一個</h3><p><b>原因</b>\u3000太喜歡、不想換</p><p><b>做法</b>\u3000先拿喜歡的，再換指定的</p></div></div><div style="--c:var(--green)"><img src="img/ill/why-4.webp" alt="小熊手指黏到貼紙皺眉" loading="lazy"><div class="tx"><h3>伸手又縮回</h3><p><b>原因</b>\u3000不喜歡黏黏的</p><p><b>做法</b>\u3000換磁鐵、魔鬼氈</p></div></div></div>' + note("mag", "重點", "<b>先觀察、再調整。</b>「做法」那一行，就是下一段的活動分級。")))
 
 S.append(slide("體驗站①：先玩三個網頁教案，再拆它", "blue", '第一段　體驗站①<span class="time">8 分鐘</span>', "體驗站①：拿出手機，先當孩子玩一個，再拆它",
 '<div class="exgrid" style="--m:3;flex:1">' + "".join(ex(*i) for i in [
@@ -267,6 +296,10 @@ S.append(embed("體驗：熊熊心情教室", "blue", "第一段　體驗站①�
     ["共 9 站，挑一兩站玩就好", "看臉 → 說名稱 → 連到情境", "注意它怎麼給提示、怎麼結束"], note("blue", "拆拆看", "這一站的語言要求是指認、命名，還是敘述？")))
 S.append(embed("體驗：標籤貼紙畫生成器", "blue", "第一段　體驗站①　投影一起玩", "一起玩：標籤貼紙畫，跟你們的點點貼是同一種活動", GH + "sticker-creation/", "sticker-creation",
     ["選圖案，切換三種玩法、三段難度", "印出來就是手作教具", "看它怎麼把「難度」做成選項"], note("blue", "拆拆看", "它轉了哪幾個旋鈕？點的大小、數量，還是有沒有顏色提示？")))
+
+S.append(embed("影片練習①：看治療師怎麼帶，拆步驟", "blue", '第一段　影片練習①<span class="time">8 分鐘</span>', "影片練習①：選一支影片，看 1 分鐘，拆步驟",
+    VIDS + "?embed=1", "therapy-session-videos", ["按<b>隨機抽一支</b>，或用篩選挑", "先看 <b>1 分鐘</b>，不用看完", "回答<b>活動分析</b>那一題", "和旁邊的同學對答案"],
+    note("blue", "62 支影片", "治療師帶學齡前孩子做活動，個別、團體都有。"), qtitle="開新分頁看", qsub="手機掃 QR，自己挑一支"))
 
 S.append(slide("實作①：分析自己的一個教案", "blue", '第一段　實作①<span class="time">10 分鐘</span>', "實作①：拿一個你正在用的手作教案，拆開來看",
 '''  <div class="cols" style="--n:2;gap:22px">
@@ -293,23 +326,7 @@ S.append(slide("教案知識庫範例：練習拆步驟", "blue", "第一段　�
 note("blue", "課後練習", "挑一個，用實作①的方法拆成 5–8 步，再圈出<b>要求最高的那一步</b>：是動作、認知，還是感覺？")))
 
 S.append(slide("活動分級是什麼", "mag", "第二段　活動分級", "活動分級：把難度調到「剛剛好的挑戰」",
-'''  <div class="dev">
-    <div class="ladder">
-      <p class="muted" style="font-weight:700">同一個活動，三種感覺</p>
-      <div style="--c:var(--mag)"><i>難</i><span><b>太難：挫折、逃避</b><small>推開教具、離開座位、哭鬧，或完全靠老師幫忙</small></span></div>
-      <div class="mid" style="--c:var(--green)"><i>好</i><span><b>剛剛好：需要一點努力，大部分做得到</b><small>願意再試一次、做完會看老師、會笑</small></span></div>
-      <div style="--c:var(--blue)"><i>易</i><span><b>太簡單：無聊、亂玩</b><small>很快做完、開始玩材料、不看老師</small></span></div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
-      <div class="box" style="flex:1;display:flex;flex-direction:column;justify-content:space-evenly"><h3 style="color:var(--mag);font-size:26px">分級和調整，差在哪裡</h3>
-        <ul class="bio" style="font-size:18.5px;gap:12px">
-          <li><b>分級（grading）</b>：活動不變，把要求一階一階調高或調低，目標是能力進步。</li>
-          <li><b>調整（adapting）</b>：改工具、材料或環境，讓孩子現在就能參與。例：貼紙換成磁鐵。</li>
-          <li>兩個常常一起用：<b>先調整讓他做得到，再分級讓他進步。</b></li>
-        </ul></div>
-''' + note("mag", "一句話", "活動分析告訴你「卡在哪裡」，活動分級告訴你「那一格要調多少」。") + '''
-    </div>
-  </div>'''))
+'<div class="ic " style="--n:3"><div style="--c:var(--mag)"><img src="img/ill/grade-1.webp" alt="桌上堆滿貼紙和積木，小熊抱頭" loading="lazy"><div class="tx"><h3>太難</h3><p>挫折、推開、離座、哭鬧</p></div></div><div style="--c:var(--green)"><img src="img/ill/grade-2.webp" alt="桌上三張貼紙，小熊專心伸手" loading="lazy"><div class="tx"><h3>剛剛好</h3><p>要一點努力，<b>大部分做得到</b></p></div></div><div style="--c:var(--blue)"><img src="img/ill/grade-3.webp" alt="桌上一張貼紙，小熊打哈欠" loading="lazy"><div class="tx"><h3>太簡單</h3><p>很快做完、開始亂玩</p></div></div></div>' + note("mag", "分級和調整", "<b>分級</b>：活動不變，把要求調高或調低。<b>調整</b>：改工具或材料（貼紙換磁鐵）。先調整讓他做得到，再分級讓他進步。")))
 
 S.append(slide("孩子的遊戲能力階梯", "mag", "第二段　活動分級　先看孩子在哪一層", "先看孩子在哪一層：從他做得到的那一層開始",
 '''  <div class="dev">
@@ -334,12 +351,12 @@ S.append(slide("孩子的遊戲能力階梯", "mag", "第二段　活動分級�
 
 S.append(slide("四大遊戲機制：配對、組合、排序、線索", "mag", "第二段　活動分級　一份圖卡四種玩法", "一份水果圖卡，四種玩法：配對、組合、排序、線索",
 '''  <div class="mech">
-    <div class="box" style="--c:var(--mag)"><h3>配對</h3><p><b>做法</b>　桌上放 2 張，老師拿 1 張，請他找一樣的。</p><p><b>變簡單</b>　實物配實物。</p><p><b>變難</b>　實物配圖卡、圖卡配文字。</p><p class="ig"><b>變成 App</b>　看範例，點一樣的圖。</p><p class="say">「蘋果的好朋友在哪裡？」</p></div>
-    <div class="box" style="--c:var(--amber)"><h3>組合</h3><p><b>做法</b>　把屬於同一組的放在一起：水果放盤子、車子放停車場。</p><p><b>變簡單</b>　只分 2 類。</p><p><b>變難</b>　3 類，或「紅色的水果」。</p><p class="ig"><b>變成 App</b>　把圖拖進正確的籃子。</p><p class="say">「這個要放哪裡？」</p></div>
-    <div class="box" style="--c:var(--blue)"><h3>排序</h3><p><b>做法</b>　依大小、數量或故事的先後排好。</p><p><b>變簡單</b>　只排 3 張。</p><p><b>變難</b>　5 張，或抽掉一張問少了誰。</p><p class="ig"><b>變成 App</b>　照順序點選，再說一次。</p><p class="say">「毛毛蟲先吃什麼？」</p></div>
-    <div class="box" style="--c:var(--green)"><h3>線索</h3><p><b>做法</b>　蓋住一張，老師給提示：「紅紅的、圓圓的」，他來猜。</p><p><b>變簡單</b>　桌上留 2 張讓他選。</p><p><b>變難</b>　換他給提示、老師猜。</p><p class="ig"><b>變成 App</b>　提示一個一個出現。</p><p class="say">「猜猜我藏了哪一個？」</p></div>
+    <div class="box" style="--c:var(--mag)"><h3>配對</h3><p>找一樣的。</p><p><b>簡單</b>　實物配實物。</p><p><b>難</b>　實物配圖卡、圖卡配文字。</p><p class="say">「蘋果的好朋友在哪裡？」</p></div>
+    <div class="box" style="--c:var(--amber)"><h3>組合</h3><p>同一組的放一起。</p><p><b>簡單</b>　只分 2 類。</p><p><b>難</b>　3 類，或「紅色的水果」。</p><p class="say">「這個要放哪裡？」</p></div>
+    <div class="box" style="--c:var(--blue)"><h3>排序</h3><p>照大小或先後排好。</p><p><b>簡單</b>　只排 3 張。</p><p><b>難</b>　5 張，或抽掉一張問少了誰。</p><p class="say">「毛毛蟲先吃什麼？」</p></div>
+    <div class="box" style="--c:var(--green)"><h3>線索</h3><p>聽提示，猜是哪一張。</p><p><b>簡單</b>　桌上留 2 張讓他選。</p><p><b>難</b>　換他給提示、老師猜。</p><p class="say">「猜猜我藏了哪一個？」</p></div>
   </div>
-''' + note("green", "為什麼先學這四個", "你們的手作教具幾乎都落在這四種裡。<b>知道是哪一種機制，就知道怎麼分級，也知道要請 AI 做哪一種 App。</b>")))
+''' + note("green", "為什麼先學這四個", "<b>知道是哪一種，就知道怎麼分級、請 AI 做哪一種 App。</b>")))
 
 S.append(slide("可以調的八個旋鈕", "mag", "第二段　活動分級　怎麼調", "八個旋鈕：一次只轉一個",
 table(["旋鈕", "變簡單 ←", "→ 變難"], [
@@ -355,26 +372,7 @@ table(["旋鈕", "變簡單 ←", "→ 變難"], [
 note("amber", "為什麼一次只轉一個", "同時把選項變多、提示拿掉，孩子失敗時你不知道是哪一個造成的。")))
 
 S.append(slide("提示階層就是一種分級", "mag", "第二段　活動分級　你們已經會的", "你們熟悉的提示階層，就是在做分級",
-'''  <div class="dev">
-    <div class="ladder l6">
-      <p class="muted" style="font-weight:700">提示由少到多（孩子越獨立，越往上）</p>
-      <div class="mid" style="--c:var(--green)"><i>0</i><span><b>獨立完成</b><small>老師只說一次指令</small></span></div>
-      <div style="--c:var(--blue)"><i>1</i><span><b>視覺提示</b><small>圖卡、流程圖、正確答案的框框亮起來</small></span></div>
-      <div style="--c:var(--sky)"><i>2</i><span><b>手勢提示</b><small>老師指一下、看一下正確的位置</small></span></div>
-      <div style="--c:var(--amber)"><i>3</i><span><b>口語提示</b><small>「紅紅的、圓圓的那個」、說出第一個音</small></span></div>
-      <div style="--c:var(--mag)"><i>4</i><span><b>示範</b><small>老師做一次給他看，再換他</small></span></div>
-      <div style="--c:var(--ink)"><i>5</i><span><b>肢體協助</b><small>輕扶手肘或手背，帶著他完成</small></span></div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
-      <div class="box" style="flex:1;display:flex;flex-direction:column;justify-content:space-evenly"><h3 style="color:var(--mag);font-size:26px">用在教案裡</h3>
-        <ul class="bio" style="font-size:18.5px;gap:12px">
-          <li><b>記下今天用到第幾層</b>：這就是孩子在這個活動的級別。</li>
-          <li><b>有計畫地撤除</b>：連續幾次成功，就往上一層。</li>
-          <li><b>等一下再提示</b>：先等 3–5 秒，給他自己想的時間。</li>
-        </ul></div>
-''' + note("green", "接到 App", "App 裡的「給我提示」按鈕、答錯後錯的選項變淡，就是把提示階層做進畫面裡。") + '''
-    </div>
-  </div>'''))
+'<div class="ic r2" style="--n:3"><div style="--c:var(--green)"><img src="img/ill/prompt-1.webp" alt="小熊自己貼，老師在旁邊看" loading="lazy"><div class="tx"><h3><i class="n">0</i>獨立完成</h3><p>只說一次指令</p></div></div><div style="--c:var(--blue)"><img src="img/ill/prompt-2.webp" alt="老師舉起蘋果圖卡" loading="lazy"><div class="tx"><h3><i class="n">1</i>視覺提示</h3><p>給他看圖卡</p></div></div><div style="--c:var(--sky)"><img src="img/ill/prompt-3.webp" alt="老師用手指指著貼紙" loading="lazy"><div class="tx"><h3><i class="n">2</i>手勢提示</h3><p>指一下、看一下</p></div></div><div style="--c:var(--amber)"><img src="img/ill/prompt-4.webp" alt="老師對小熊說話" loading="lazy"><div class="tx"><h3><i class="n">3</i>口語提示</h3><p>「紅紅圓圓的那個」</p></div></div><div style="--c:var(--mag)"><img src="img/ill/prompt-5.webp" alt="老師示範貼貼紙" loading="lazy"><div class="tx"><h3><i class="n">4</i>示範</h3><p>做一次給他看</p></div></div><div style="--c:var(--ink)"><img src="img/ill/prompt-6.webp" alt="老師扶著小熊的手一起貼" loading="lazy"><div class="tx"><h3><i class="n">5</i>肢體協助</h3><p>扶著手一起做</p></div></div></div>' + note("green", "怎麼用", "<b>先等 3–5 秒</b>再提示；記下今天用到第幾層；連續成功就少給一層。App 的「給我提示」按鈕就是這個。")))
 
 S.append(slide("自閉症孩子的分級，多想四件事", "mag", "第二段　活動分級　自閉症兒童", "帶自閉症的孩子，分級時多想這四件事",
 '''  <div class="can">
@@ -393,13 +391,12 @@ S.append(slide("範例：同一本繪本，三個級別", "mag", "第二段　�
   </div>
 ''' + note("green", "等一下會看到", "這三個級別，就是示範 App 裡的第 1、2、3 關。<b>手作怎麼分級，App 就怎麼分關。</b>")))
 
-S.append(slide("什麼時候升級、降級", "mag", "第二段　活動分級　怎麼決定", "看孩子的表現決定：升一級、停在這一級，還是降一級",
-'''  <div class="lv3">
-    <div class="box" style="--c:var(--green)"><h3>升一級</h3><p>不用提示，大部分題目都做對（例如 5 題對 4 題），而且<b>連續兩次上課</b>都這樣。</p><p>做完還想再玩、開始自己加變化。</p><p class="say">一次只轉一個旋鈕。</p></div>
-    <div class="box" style="--c:var(--amber)"><h3>留在這一級</h3><p>有時對、有時需要提示。這就是剛剛好的位置。</p><p>換題目、換主題、換玩法，<b>難度不變</b>，讓他多成功幾次。</p><p class="say">同一份題目，換玩法。</p></div>
-    <div class="box" style="--c:var(--mag)"><h3>降一級</h3><p>連續答錯、每一題都要示範，或出現推開、離座、哭鬧。</p><p>馬上退回上一個做得到的級別，<b>用成功結束</b>今天的活動。</p><p class="say">降級不是退步，是找回起點。</p></div>
-  </div>
-''' + note("blue", "這是常用的經驗做法", "「5 題對 4 題、連續兩次」是方便記錄的起點，不是固定標準。請依孩子和督導老師的建議調整。")))
+S.append(slide("什麼時候升級、降級", "mag", "第二段　活動分級　怎麼決定", "看孩子的表現決定：升一級、留在這一級，還是降一級",
+'  <div class="lv3 big">\n    <div class="box" style="--c:var(--green)"><h3>升一級</h3><p>不用提示，<b>5 題對 4 題</b></p><p><b>連續兩次</b>上課都這樣</p><p class="say">一次只轉一個旋鈕</p></div>\n    <div class="box" style="--c:var(--amber)"><h3>留在這一級</h3><p>有時對、有時要提示</p><p>換題目、換主題，<b>難度不變</b></p><p class="say">這就是剛剛好的位置</p></div>\n    <div class="box" style="--c:var(--mag)"><h3>降一級</h3><p>連續答錯、推開、離座</p><p>退回做得到的那一級，<b>用成功結束</b></p><p class="say">降級是找回起點</p></div>\n  </div>\n' + note("blue", "經驗做法", "「5 題對 4 題、連續兩次」是方便記錄的起點，不是固定標準，請依孩子和督導的建議調整。")))
+
+S.append(embed("影片練習②：同一支影片，寫出三階", "mag", '第二段　影片練習②<span class="time">8 分鐘</span>', "影片練習②：回到剛剛那支影片，寫出三階",
+    VIDS + "?embed=1", "therapy-session-videos", ["打開<b>剛剛那一支</b>（有「看過」標記）", "回答<b>活動分級</b>那一題", "寫簡單版、現在的版本、進階版", "<b>一次只改一個旋鈕</b>"],
+    note("mag", "想問 AI", "按「複製給 AI 的指令」，貼到 Gemini，再和自己的答案比。"), qtitle="開新分頁看", qsub="手機掃 QR，自己挑一支"))
 
 S.append(slide("實作②：把教案分成三級", "mag", '第二段　實作②<span class="time">8 分鐘</span>', "實作②：把剛剛拆好的教案，分成三個級別",
 '''  <div class="cols" style="--n:2;gap:22px">
@@ -444,13 +441,13 @@ S.append(slide("為什麼把手作教案變成 App", "green", "第三段　手�
 S.append(slide("什麼是 App：不用上架，網頁就是 App", "green", "第三段　手作教案變 App", "什麼是 App？不用上架，一個網址就是 App",
 '''  <div class="route">
     <div class="box" style="--c:var(--muted)"><h3>上架的 App</h3><span class="sub">App Store、Google Play</span>
-      <ul><li><b>要開發者帳號</b>：iOS 一年要繳費，Android 也要註冊</li><li><b>要審查</b>：送審、被退件、改完再送，一次常要好幾天</li><li><b>兩個版本</b>：iPhone 和 Android 各做一次，改一個字也要重新上架</li></ul>
+      <ul><li>要<b>開發者帳號</b>、要繳費</li><li>要<b>送審</b>，常要好幾天</li><li>iPhone、Android <b>各做一次</b></li></ul>
       <p class="fit"><b>適合</b>　公司要長期經營、要收費的產品。</p></div>
     <div class="box" style="--c:var(--green)"><h3>網頁 App（今天做的都是）</h3><span class="sub">一個網址，掃 QR 就能玩</span>
-      <ul><li><b>不用上架</b>：做好就有網址，改完重新整理就是新版</li><li><b>電腦、手機、平板都能玩</b>：同一個網址，不分 iPhone、Android</li><li><b>放到桌面變成小圖示</b>：點了直接開，按「全螢幕」就沒有網址列和其他畫面干擾</li></ul>
+      <ul><li><b>不用上架</b>，做好就有網址</li><li>電腦、手機、平板<b>都能玩</b></li><li>可以<b>放到桌面</b>變成小圖示</li></ul>
       <p class="fit"><b>放到桌面</b>　iPhone：Safari 分享 → 加入主畫面。Android：Chrome 右上角 ⋮ → 加到主畫面。</p></div>
   </div>
-''' + note("green", "試試看", "等一下「圖卡遊戲」那幾頁，掃任一個 QR，加到手機桌面，再點開按「⛶ 全螢幕」：<b>跟上架的 App 用起來一樣。</b>")))
+''' + note("green", "試試看", "掃一個 QR、加到手機桌面、按全螢幕：<b>跟上架的 App 用起來一樣。</b>")))
 
 S.append(slide("體驗站②：五個示範 App，每個都是三關", "green", '第三段　體驗站②<span class="time">10 分鐘</span>', "體驗站②：五個示範 App，都從你們的手作教案變來的",
 '<div class="exgrid" style="--m:5;flex:1">' + "".join(exa(*i) for i in [
@@ -475,77 +472,18 @@ S.append(embed("示範 App：聖誕點點貼", "green", "第三段　體驗站�
     ["<b>手作原型</b>　聖誕點點貼紙畫", "<b>旋鈕</b>　要求：貼滿 → 指定顏色 → 指定數量", "<b>語言</b>　顏色、數數、「貼好了」"],
     prompt("做出這個 App 的指令", "用 Canvas 做平板小遊戲「聖誕點點貼」：一棵聖誕樹上有虛線圓圈，點圓圈就貼上一個貼紙並唸出數到幾。第 1 關每個圈圈貼一個（3–5 個）；第 2 關要先選顏色，只能貼指定的顏色；第 3 關有 8 個圈圈，只貼指定的數量，貼好按「貼好了」，可以點一下拿掉。不計時、不扣分、可關聲音。繁體中文。")))
 
-S.append(slide("三條路線：現成模板、AI 做專屬 App、改別人做好的", "green", "第三段　手作教案變 App　三條路線", "三條路線：從最簡單的開始",
-'''  <div class="route r3">
-    <div class="box" style="--c:var(--blue)"><h3>路線 A　一題多玩</h3><span class="sub">現成遊戲模板　約 5 分鐘</span>
-      <ul><li>請 AI 把教案整理成<b>題組文字</b>，整批貼上</li><li>同一份題目切換 27 種玩法</li><li>今天一定做得出來</li></ul>
-      <p class="fit"><b>適合</b>　圖卡配對、分類、順序、指認、命名。</p></div>
-    <div class="box" style="--c:var(--mag)"><h3>路線 B　AI 做專屬 App</h3><span class="sub">Gemini Canvas 或 ChatGPT　約 15 分鐘</span>
-      <ul><li>用說的、打字的，描述玩法和三個關卡</li><li>提示和回饋照你的教案設計</li><li>追問修改，發布成連結</li></ul>
-      <p class="fit"><b>適合</b>　模板沒有的玩法、特定孩子的提示方式。</p></div>
-    <div class="box" style="--c:var(--green)"><h3>路線 C　改別人做好的</h3><span class="sub">教案知識庫　回家慢慢試</span>
-      <ul><li>430 則教案可搜尋，兒童適用的有 146 則</li><li><b>下載程式檔</b>，交給 AI 改成自己的題目</li><li>今天的五個示範 App 也能下載來改</li></ul>
-      <p class="fit"><b>適合</b>　看到喜歡的教案，想換成自己的主題。</p></div>
+S.append(slide("兩條路線：AI 做專屬 App、改別人做好的", "green", "第三段　手作教案變 App　兩條路線", "兩條路線：先自己做一個，再學會改別人的",
+'''  <div class="route">
+    <div class="box" style="--c:var(--mag)"><h3>路線 A　AI 做專屬 App</h3><span class="sub">Gemini Canvas 或 ChatGPT　約 15 分鐘</span>
+      <ul><li>用打字描述玩法和三個關卡</li><li>提示和回饋照你的教案設計</li><li>追問修改，發布成連結</li></ul>
+      <p class="fit"><b>適合</b>　你自己的教案、特定孩子的提示方式。</p></div>
+    <div class="box" style="--c:var(--green)"><h3>路線 B　改別人做好的</h3><span class="sub">教案知識庫　回家慢慢試</span>
+      <ul><li>430 則教案可搜尋，兒童適用 146 則</li><li><b>下載程式檔</b>，請 AI 換成你的題目</li><li>今天的示範 App 也能下載來改</li></ul>
+      <p class="fit"><b>適合</b>　看到喜歡的教案，想換主題。</p></div>
   </div>
-''' + note("amber", "三條都會用到今天前半段", "不管哪一條，<b>題目是什麼、分成幾關、每關多難</b>，都來自你的活動分析和分級。")))
+''' + note("amber", "兩條都會用到前半堂", "<b>題目是什麼、分幾關、每關多難</b>，都來自你的活動分析和分級。")))
 
-S.append(slide("路線 A 先玩一下：一題多玩", "blue", "第三段　路線 A　先玩一下", "先當孩子玩一次：同一份題目，換三種玩法",
-f'''  <div class="embed">
-    <iframe src="{OSMG}" title="一題多玩" loading="lazy" allow="fullscreen"></iframe>
-    <aside>
-      {qrbtn(OSMG, "one-set-many-games", "開新分頁玩", "手機掃 QR，或點這裡")}
-      <ol class="ol" style="font-size:18px;gap:10px">
-        <li>左邊選題組「台灣水果猜猜看」</li>
-        <li>玩 <b>配對連連看</b></li>
-        <li>按 🔀 換成 <b>分類大挑戰</b></li>
-        <li>再換成 <b>排順序</b>（題組改選「刷牙五步驟」）</li>
-      </ol>
-      {note("blue", "玩完想一想", "這三種玩法，各在活動分級的哪一級？")}
-    </aside>
-  </div>'''))
-
-S.append(slide("路線 A：請 AI 把教案變成題組", "blue", "第三段　路線 A　做自己的題組", "請 AI 把教案整理成題組文字，整批貼進一題多玩",
-'''  <div class="cols" style="--n:2;gap:22px">
-    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
-''' + prompt("指令・產生題組文字（Gemini 或 ChatGPT）", "我在帶 4–6 歲自閉症兒童，教案是毛毛蟲繪本的「水果詞彙」。請幫我出 8 題，每題一行，格式固定為：\n題目｜答案｜錯誤選項（用逗號分隔）｜分類\n規則：題目用一個表情符號（例如 🍎），答案是它的名稱，錯誤選項給 2 個同類的名稱，分類寫「水果」或「不是水果」。只輸出這 8 行，不要其他說明。繁體中文。") +
-'''      <div class="prompt" style="font-family:var(--f-mono);font-size:16px"><div class="lab">AI 會給你像這樣的文字</div>🍎｜蘋果｜梨子,草莓｜水果
-🍐｜梨子｜蘋果,橘子｜水果
-🧀｜起司｜蛋糕,香腸｜不是水果</div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
-      <div class="box" style="flex:1;display:flex;flex-direction:column;justify-content:space-evenly"><h3 style="font-size:24px;color:var(--blue)">貼進去的四個步驟</h3>
-        <ol class="ol" style="font-size:18.5px;gap:10px">
-          <li>一題多玩右上角按 <b>＋ 新增題組</b>，取一個名字</li>
-          <li>把 AI 給的文字<b>整批貼上</b>（一行一題）</li>
-          <li>想用自己的教具照片：每一題可以<b>上傳圖片</b></li>
-          <li>回首頁挑玩法；題組存在這台裝置的瀏覽器裡</li>
-        </ol></div>
-''' + note("mag", "照片注意", "可以拍教具、拍繪本以外的實物；<b>不要上傳孩子的臉</b>。繪本內頁有著作權，請用實物或表情符號代替。") + '''
-    </div>
-  </div>'''))
-
-S.append(slide("路線 A：玩法模板對上活動分級", "blue", "第三段　路線 A　玩法就是級別", "同一份題目，換玩法就是在換級別",
-'''  <div class="cols" style="--n:2;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:20px">
-''' + table(["級別", "一題多玩的玩法", "孩子要做的事"], [
-    ["第 1 級", "🎴 閃卡、🔗 配對連連看", "看題目和答案、點一下配成一對"],
-    ["第 2 級", "🗂️ 分類大挑戰、⭕ 是非搶答", "判斷屬於哪一類、對還是錯"],
-    ["第 2 級", "👀 少了誰、🃏 翻牌記憶", "記住幾張卡，再找出來"],
-    ["第 3 級", "🪜 排順序", "依故事或生活步驟的順序點選"],
-    ["第 3 級", "🕵️ 線索猜謎、💬 說說看", "聽線索推測；用自己的話說"],
-], colors=["blue", "amber", "amber", "mag", "mag"]) + '''
-    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
-      <div class="box" style="flex:1;display:flex;flex-direction:column;justify-content:space-evenly"><h3 style="font-size:23px;color:var(--mag)">帶自閉症孩子的設定</h3>
-        <ul class="bio" style="font-size:17.5px;gap:9px">
-          <li>倒數秒數選<b>「不計時」</b></li>
-          <li>隊伍數選 <b>1 隊</b>，不比輸贏</li>
-          <li>怕聲音的孩子，先把<b>音效關掉</b></li>
-          <li>字的大小選<b>特大</b></li>
-        </ul></div>
-''' + note("mag", "先不要用", "打地鼠、射氣球、傳炸彈、團隊搶答：要搶快、會突然出聲音，等孩子很熟了再試。") + '''
-    </div>
-  </div>'''))
-
-S.append(slide("路線 B 先玩一下：示範 App「毛毛蟲吃水果」", "mag", "第三段　路線 B　先看成品", "路線 B 的成品長這樣：三關就是剛剛的三個級別",
+S.append(slide("路線 A 先玩一下：示範 App「毛毛蟲吃水果」", "mag", "第三段　路線 A　先看成品", "路線 A 的成品長這樣：三關就是剛剛的三個級別",
 f'''  <div class="embed">
     <iframe src="demo.html" title="示範 App：毛毛蟲吃水果" loading="lazy"></iframe>
     <aside>
@@ -559,7 +497,7 @@ f'''  <div class="embed">
     </aside>
   </div>'''))
 
-S.append(slide("哪些手作教案適合變成 App", "mag", "第三段　路線 B　選教案", "手作教案怎麼對應到 App 的玩法",
+S.append(slide("哪些手作教案適合變成 App", "mag", "第三段　路線 A　選教案", "手作教案怎麼對應到 App 的玩法",
 table(["你的手作教案", "變成 App 的玩法", "分級可以轉的旋鈕"], [
     ["圖卡配對、找一樣的", "看範例，點一樣的圖", "選項 2 → 3 → 6 個；相似度"],
     ["聽指令拿東西", "聽語音，點正確的圖", "指令長度；有沒有「再聽一次」"],
@@ -570,7 +508,7 @@ table(["你的手作教案", "變成 App 的玩法", "分級可以轉的旋鈕"]
 ], colors=["blue", "amber", "mag", "green", "sky", "ink"]) +
 note("amber", "不適合變成 App 的", "口腔動作、需要真正摸到的感覺經驗、和同學面對面的互動。這些留在手作和真人活動裡。")))
 
-S.append(slide("App 指令六要素", "mag", "第三段　路線 B　下指令", "App 指令六要素：前半堂的分析和分級，直接寫進去",
+S.append(slide("App 指令六要素", "mag", "第三段　路線 A　下指令", "App 指令六要素：前半堂的分析和分級，直接寫進去",
 '''  <div class="formula" style="grid-template-columns:repeat(6,minmax(0,1fr))">
     <div style="--c:var(--blue)"><b>① 給誰用</b><small>年齡、能力、誰陪著玩（不寫姓名）</small></div>
     <div style="--c:var(--amber)"><b>② 教學目標</b><small>聽指令指認水果名稱</small></div>
@@ -587,7 +525,7 @@ S.append(slide("App 指令六要素", "mag", "第三段　路線 B　下指令",
 ''' + prompt("完整指令（六要素都有）", "請用 Canvas 做一個平板上玩的教學小遊戲網頁「毛毛蟲吃水果」。①使用者：4–6 歲自閉症兒童，由老師一對一陪著玩。②目標：聽指令指認水果名稱。③題目：蘋果、梨子、草莓、橘子、香蕉、葡萄、西瓜，用表情符號當圖。④分三關，每關 5 題：第 1 關畫面上方有範例，2 選 1 找一樣的；第 2 關沒有範例，朗讀並顯示「毛毛蟲想吃○○」，3 選 1；第 3 關把 1 個、2 個、3 個水果從少排到多。⑤答對：星星加一句「答對了」；答錯：不扣分，錯的選項變淡，可以再選；第 2 關有「再聽一次」和「給我提示」按鈕。⑥外觀：米白底、大圖大按鈕、畫面乾淨不閃爍、不計時、右上角可以關聲音、每關結束有「完成了」畫面和「結束」按鈕。繁體中文。") + '''
   </div>'''))
 
-S.append(stepper("amber", "第三段　路線 B　實作：Gemini Canvas", "路線 B 實作：Gemini Canvas 五個步驟", "Gemini Canvas：貼上指令，兩分鐘做出 App", [
+S.append(stepper("amber", "第三段　路線 A　實作：Gemini Canvas", "路線 A 實作：Gemini Canvas 五個步驟", "Gemini Canvas：貼上指令，兩分鐘做出 App", [
     ("img/c01_prompt.jpg", "操作畫面（截圖的題目是另一堂課的例子，操作位置相同）", "開新對話，選「Canvas」，貼上指令", "用 Google 帳號登入 gemini.google.com。輸入框下方的工具選 Canvas，貼上六要素指令。"),
     ("img/c02_toolbar.jpg", "寫完會直接顯示預覽；上方有「程式碼／預覽／匯出／分享」", "等它寫完，看預覽", "大約 1–2 分鐘。右邊出現可以操作的畫面，上方有工具列。"),
     ("img/c03_full.jpg", "全螢幕預覽。Gemini 常會自己多加功能，不要的直接請它拿掉", "按全螢幕，自己玩一次", "三關都玩一次。看到計時、計分、太花俏的動畫，下一步請它拿掉。"),
@@ -595,7 +533,7 @@ S.append(stepper("amber", "第三段　路線 B　實作：Gemini Canvas", "路�
     ("img/c05_correct.jpg", "答對的回饋：太刺激就請它改得安靜一點", "檢查答對、答錯的回饋", "彩帶和音效太強，就說「答對只要一顆星星和一句話」。"),
 ], f'<div class="noterow" style="--k:2">{qrbtn("https://gemini.google.com/", "gemini", "Gemini", "gemini.google.com")}{qrbtn("https://chatgpt.com/", "chatgpt", "ChatGPT", "備案：一樣貼上指令")}</div>'))
 
-S.append(slide("追問修改：一次改一件事", "mag", "第三段　路線 B　追問修改", "第一版一定不完美：一次請它改一件事",
+S.append(slide("追問修改：一次改一件事", "mag", "第三段　路線 A　追問修改", "第一版一定不完美：一次請它改一件事",
 '''  <div class="cols labbig" style="--n:2;gap:20px">
 ''' + prompt("太刺激", "請修改：拿掉計時和分數，答對只顯示一顆星星和「答對了」，不要彩帶和閃爍。其他地方不要改。") +
 prompt("太難或太簡單", "第 2 關改成先 2 選 1，連續答對 3 題才變成 3 選 1。其他地方不要改。") +
@@ -605,7 +543,7 @@ prompt("讓老師好操作", "加一個老師用的小選單：可以選從第�
 prompt("看不懂它做了什麼", "請用三句話告訴我這一版改了什麼，還有我應該檢查哪些地方。") + '''
   </div>'''))
 
-S.append(slide("自閉症友善的 App 設計清單", "mag", "第三段　路線 B　檢查設計", "做好之後，用孩子的眼睛檢查這六件事",
+S.append(slide("自閉症友善的 App 設計清單", "mag", "第三段　路線 A　檢查設計", "做好之後，用孩子的眼睛檢查這六件事",
 '''  <div class="cols" style="--n:2;gap:20px">
     <ul class="check">
       <li><label><input type="checkbox" id="d1"><span><b>畫面乾淨</b><br><small class="muted">一個畫面只做一件事，沒有會動的裝飾。</small></span></label></li>
@@ -620,23 +558,23 @@ S.append(slide("自閉症友善的 App 設計清單", "mag", "第三段　路線
   </div>
 ''' + note("blue", "最後一關檢查", "請一位同學當孩子玩一次，你不說話只觀察：他在哪裡停下來？那裡就是要改的地方。")))
 
-S.append(slide("圖片和聲音從哪裡來", "green", "第三段　路線 B　素材", "圖片和聲音：四種來源，從最簡單的開始",
+S.append(slide("圖片和聲音從哪裡來", "green", "第三段　路線 A　素材", "圖片和聲音：四種來源，從最簡單的開始",
 '''  <div class="can">
     <div class="box" style="--c:var(--amber)"><h3>① 表情符號</h3><p>🍎🚌🐶 直接寫在指令裡，最快、不會出錯，放大也清楚。</p><p class="eg">今天先用這個。</p></div>
     <div class="box" style="--c:var(--blue)"><h3>② 用 Gemini 生圖</h3><p>一次生一張分格大圖，角色和畫風一致，再切成小卡。</p><p class="eg">做法在後面「升級：Gemini 生圖」那一段。</p></div>
-    <div class="box" style="--c:var(--green)"><h3>③ 自己拍的教具照片</h3><p>拍你做的教具、教室裡的實物。一題多玩可以每題上傳；Canvas 可以附上圖片請它放進去。</p><p class="eg">只拍物品，不拍孩子。</p></div>
+    <div class="box" style="--c:var(--green)"><h3>③ 自己拍的教具照片</h3><p>拍你做的教具、教室裡的實物。Canvas 可以附上圖片請它放進去。</p><p class="eg">只拍物品，不拍孩子。</p></div>
     <div class="box" style="--c:var(--mag)"><h3>④ 語音朗讀</h3><p>指令寫「用瀏覽器的語音朗讀題目，語言 zh-TW，速度慢一點」。</p><p class="eg">各台平板的聲音不太一樣，上課前先試。</p></div>
   </div>
 ''' + note("amber", "實測經驗", "請 Gemini Canvas 在遊戲裡「自動生成圖片」常常失敗，會變成它自己畫的簡圖。<b>需要好看的圖，先另外做好再上傳。</b>")))
 
-S.append(stepper("mag", "第三段　路線 B　發布：分享連結", "發布：分享連結", "做好的 App 發布成連結：平板、手機打開就能用", [
+S.append(stepper("mag", "第三段　路線 A　發布：分享連結", "發布：分享連結", "做好的 App 發布成連結：平板、手機打開就能用", [
     ("img/ws/gem_canvas.jpg", "Canvas 右上角：程式碼／預覽、匯出、分享", "按 Canvas 右上角的「分享」", "在預覽畫面上方，「匯出」旁邊的圖示。"),
     ("img/ws/gem_share.jpg", "按下去就產生公開連結，而且已經自動複製好了", "連結已經自動複製", "出現 share.gemini.google 開頭的連結，貼到自己的 LINE 記事本或教案檔裡。"),
     ("img/ws/gem_warn.jpg", "第一次打開：Gemini 會先提醒「這個應用程式是由他人打造」", "打開連結，先按「繼續」", "這是 Google 的安全提醒。家長第一次打開也會看到，先跟他們說一聲。"),
     ("img/ws/gem_shared.jpg", "按繼續後就能玩（截圖是另一堂課的成品）", "加到平板主畫面", "iPad 用 Safari 打開，按「分享 → 加入主畫面」，以後點圖示就開。"),
 ], note("mag", "發布前想一想", "拿到連結的人都能打開。<b>題目裡不要有孩子的姓名、照片、協會的內部資料。</b>不想分享了，到 Gemini「設定 → 你的公開連結」刪除。")))
 
-S.append(slide("路線 C：教案知識庫，下載程式檔請 AI 改", "green", "第三段　路線 C　改別人做好的", "教案知識庫：找到喜歡的教案，下載程式檔請 AI 改成你的",
+S.append(slide("路線 B：教案知識庫，下載程式檔請 AI 改", "green", "第三段　路線 B　改別人做好的", "教案知識庫：找到喜歡的教案，下載程式檔請 AI 改成你的",
 f'''  <div class="embed">
     <iframe src="{GH}lesson-kb/" title="教案知識庫" loading="lazy"></iframe>
     <aside>
@@ -669,19 +607,19 @@ S.append(slide("先做角色設定表：換對話也是同一隻", "amber", "第
 '''  <div class="cols pfill ptop" style="--n:2;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:22px">
 ''' + prompt("角色設定表的指令（只要做一次）", "請生成一張圖片：兒童繪本角色設定表（character reference sheet），純白背景，橫式 16:9。主角是一隻圓臉棕色小熊，淺米色口鼻、圓耳朵、粉紅腮紅，穿素面黃色短袖上衣，沒有褲子和鞋子，身高約 3 個頭身。畫面由左到右排成一列：正面全身站姿、側面全身站姿、背面全身站姿、正面半身微笑特寫。四個姿勢大小一致、彼此分開、不重疊。畫風：溫暖的蠟筆加水彩繪本風，線條圓潤、輪廓用深棕色細線、顏色柔和低彩度，不要陰影過重。畫面右下方放一排 5 個圓形色票：棕色、米色、黃色、粉紅、深棕。圖上不要任何文字、數字、箭頭或外框。") + '''
     <div style="display:flex;flex-direction:column;gap:14px;min-width:0;justify-content:space-between">
-''' + note("amber", "為什麼要先做這張", "同一個對話接著生，角色會一致；但對話一斷、換一天，角色就會變。<b>角色設定表就是這隻小熊的「身分證」。</b>") +
-note("blue", "以後每次怎麼用", "① 開新對話，先上傳這張設定表 ② 指令開頭寫「照這張角色設定表的同一隻小熊、同樣的畫風」 ③ 再貼上指令裡的角色描述（圓臉棕色小熊、黃色上衣…），圖和文字一起鎖定。") +
-note("green", "實測", "2026/12/19 在 Gemini 生成，約 40 秒、一次成功。下載後存在教案資料夾，跟圖卡放在一起。") + '''
+''' + note("amber", "為什麼要先做這張", "換一個對話，角色就會變。<b>設定表就是這隻小熊的「身分證」。</b>") +
+note("blue", "以後每次怎麼用", "① 開新對話，上傳設定表 ② 開頭寫「照這張設定表的同一隻小熊」 ③ 再貼上角色描述。") +
+note("green", "實測", "在 Gemini 約 40 秒生成，一次成功。") + '''
     </div>
   </div>'''))
 
 S.append(slide("生圖指令五要素", "amber", "第三段　升級　Gemini 生圖　下指令", "生圖指令五要素：照這五格填，圖卡就會整齊好切",
 '''  <div class="five">
-    <div style="--c:var(--blue)"><b>① 格式</b><small>幾欄幾列、每格一樣大、格之間留白、純白背景；<b>每格鏡頭和角色大小都一樣</b></small></div>
-    <div style="--c:var(--amber)"><b>② 主角</b><small>照角色設定表的同一隻、穿什麼。自己設計，不要指定知名卡通角色</small></div>
+    <div style="--c:var(--blue)"><b>① 格式</b><small>幾欄幾列、每格一樣大、留白間隔</small></div>
+    <div style="--c:var(--amber)"><b>② 主角</b><small>同一隻、穿什麼；不用知名卡通角色</small></div>
     <div style="--c:var(--green)"><b>③ 畫風</b><small>蠟筆加水彩繪本風、線條圓潤、顏色柔和</small></div>
-    <div style="--c:var(--mag)"><b>④ 每格內容</b><small>每格只有一個動作、背景簡單；<b>相鄰兩格的差別要一眼看得出來</b></small></div>
-    <div style="--c:var(--ink)"><b>⑤ 不要的＋比例</b><small>不要文字、數字、箭頭、外框。6 格用橫式 16:9，4 格用正方形 1:1</small></div>
+    <div style="--c:var(--mag)"><b>④ 每格內容</b><small>一格一個動作，<b>兩格的差別一眼看得出來</b></small></div>
+    <div style="--c:var(--ink)"><b>⑤ 不要的＋比例</b><small>不要文字、數字、外框；橫式 16:9</small></div>
   </div>
   <div class="cols pfill" style="--n:2;gap:18px">
 ''' + prompt("空白範本：把（ ）換掉", "請生成一張圖片：（3 欄 2 列共 6 格）的圖卡表，每一格一樣大，格與格之間留白色間隔，純白背景。主角是（同一隻…的角色，穿…），（蠟筆加水彩繪本風），線條圓潤、顏色柔和。每一格的鏡頭距離、角色大小、背景位置都一樣，只有（表情／動作／步驟）不同，相鄰兩格的差別要一眼看得出來：第 1 格（ ），第 2 格（ ），第 3 格（ ），第 4 格（ ），第 5 格（ ），第 6 格（ ）。圖上不要任何文字、數字或外框。（6 格：橫式 16:9／4 格：正方形 1:1）。") + prompt("實際用的指令：小熊的六種表情", "請生成一張圖片：3 欄 2 列共 6 格的圖卡表，每一格一樣大，格與格之間留白色間隔，純白背景。主角是同一隻圓臉棕色小熊，穿黃色上衣，溫暖的蠟筆加水彩繪本風，線條圓潤、顏色柔和。六格依序是這隻小熊的六種表情，都是半身像、表情清楚：第 1 格開心大笑，第 2 格難過流眼淚，第 3 格生氣皺眉，第 4 格害怕發抖，第 5 格驚訝張大嘴，第 6 格想睡打哈欠。圖上不要任何文字、數字或外框。橫式 16:9。") + '''
@@ -731,12 +669,12 @@ S.append(embed("圖卡工坊：做我的圖卡", "amber", '第三段　升級　
 S.append(slide("生圖之後，先檢查這六件事", "amber", "第三段　升級　Gemini 生圖　檢查", "AI 生的圖很漂亮，但帶到孩子面前之前，先檢查這六件事",
 '''  <div class="cols ptop check6" style="--n:2;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:22px">
     <ul class="check">
-      <li><label><input type="checkbox" id="g1"><span><b>數量和細節對不對</b><br><small class="muted">手指、腳的數量，指定的顏色和物品有沒有畫錯。</small></span></label></li>
-      <li><label><input type="checkbox" id="g2"><span><b>相鄰兩格分得出來嗎</b><br><small class="muted">遮住其他格，只看這一格，說得出是哪一張嗎？洗手的「弄濕」和「沖乾淨」最容易太像。</small></span></label></li>
-      <li><label><input type="checkbox" id="g6"><span><b>鏡頭和背景一致嗎</b><br><small class="muted">角色大小、站的位置、道具（像踏凳）有沒有忽有忽無。順序卡只能有「步驟」在變。</small></span></label></li>
-      <li><label><input type="checkbox" id="g3"><span><b>有沒有亂碼文字或多餘的東西</b><br><small class="muted">圖上的中文字常常寫錯，指令一律寫「不要任何文字」。</small></span></label></li>
-      <li><label><input type="checkbox" id="g4"><span><b>是不是孩子生活裡看得到的樣子</b><br><small class="muted">洗手台、餐具、食物是不是孩子熟悉的。不對就在指令裡寫清楚。</small></span></label></li>
-      <li><label><input type="checkbox" id="g5"><span><b>沒有用到別人的角色或孩子的照片</b><br><small class="muted">不指定知名卡通角色；不上傳孩子的照片請 AI 照著畫。</small></span></label></li>
+      <li><label><input type="checkbox" id="g1"><span><b>數量和細節對不對</b><br><small class="muted">手指、顏色、物品有沒有畫錯。</small></span></label></li>
+      <li><label><input type="checkbox" id="g2"><span><b>相鄰兩格分得出來嗎</b><br><small class="muted">只看這一格，說得出是哪一張嗎？</small></span></label></li>
+      <li><label><input type="checkbox" id="g6"><span><b>鏡頭和背景一致嗎</b><br><small class="muted">順序卡只能有「步驟」在變。</small></span></label></li>
+      <li><label><input type="checkbox" id="g3"><span><b>有沒有亂碼文字或多餘的東西</b><br><small class="muted">指令一律寫「不要任何文字」。</small></span></label></li>
+      <li><label><input type="checkbox" id="g4"><span><b>是不是孩子生活裡看得到的樣子</b><br><small class="muted">洗手台、餐具、食物是孩子熟悉的嗎？</small></span></label></li>
+      <li><label><input type="checkbox" id="g5"><span><b>沒有用到別人的角色或孩子的照片</b><br><small class="muted">不用知名卡通角色、不上傳孩子的照片。</small></span></label></li>
     </ul>
     <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
 ''' + prompt("兩格太像時，只重畫那一格", "其他三格不要動，只重畫第 3 格：小熊滿是白色泡泡的雙手放在水流下，一大團泡泡正被沖掉、沿著水流掉進水槽。第 1 格的手上完全不要有白色泡泡。") +
@@ -819,7 +757,7 @@ prompt("⑤ 做成圖卡或 App", "請依上面的圖卡清單，生成一張 2�
 S.append(slide("實作③：把一個手作教案變成 App", "green", '第三段　實作③<span class="time">25 分鐘</span>', "實作③：兩人一組，把你的手作教案變成 App",
 '''  <div class="cols check6" style="--n:2;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:22px">
     <ul class="check">
-      <li><label><input type="checkbox" id="w1"><span><b>選路線</b>　A 一題多玩、B Gemini Canvas，或 Gemini 生圖做圖卡<span class="time">2′</span><br><small class="muted">第一次用 AI 的同學，先走路線 A。</small></span></label></li>
+      <li><label><input type="checkbox" id="w1"><span><b>選做法</b>　Gemini Canvas 做 App，或 Gemini 生圖做圖卡<span class="time">2′</span><br><small class="muted">第一次用 AI 的同學，先做 App。</small></span></label></li>
       <li><label><input type="checkbox" id="w2"><span><b>把實作①②的內容寫進指令</b><span class="time">5′</span><br><small class="muted">題目、三個級別、提示方式、過關的樣子。</small></span></label></li>
       <li><label><input type="checkbox" id="w3"><span><b>做出第一版，自己玩一次</b><span class="time">6′</span><br><small class="muted">三關都要玩到結束畫面。</small></span></label></li>
       <li><label><input type="checkbox" id="w4"><span><b>追問修改兩次</b><span class="time">6′</span><br><small class="muted">對照友善設計清單，一次改一件事。</small></span></label></li>
@@ -833,13 +771,7 @@ note("blue", "做得快的組", "把題目換成另一個主題，或再加一�
   </div>'''))
 
 S.append(slide("帶 App 的時候，大人還是主角", "green", "第三段　帶到孩子面前", "平板是教具，不是保母：帶的時候做這四件事",
-'''  <div class="can">
-    <div class="box" style="--c:var(--blue)"><h3>① 平板放中間</h3><p>放在你和孩子之間的桌上，或由你拿著。孩子看螢幕，也看得到你。</p><p class="eg">不要讓他抱著自己滑。</p></div>
-    <div class="box" style="--c:var(--amber)"><h3>② 先說再點</h3><p>點之前先指、先說或先看老師一眼。App 給題目，溝通發生在你們之間。</p><p class="eg">「你要哪一個？」等他表達，再讓他點。</p></div>
-    <div class="box" style="--c:var(--green)"><h3>③ 輪流</h3><p>一題孩子、一題老師。老師那一題可以故意慢一點、說出想法。</p><p class="eg">「換我。嗯…毛毛蟲想吃梨子，在這裡！」</p></div>
-    <div class="box" style="--c:var(--mag)"><h3>④ 接回實物</h3><p>玩完一關，回到繪本或教具再做一次，把學到的帶回真實的東西上。</p><p class="eg">時間短：一次 5–10 分鐘就收。</p></div>
-  </div>
-''' + note("mag", "結束也要設計", "預告「再玩 2 題就收」，按 App 的「結束」畫面，孩子自己把平板交給老師。固定的結束方式，比突然收走好很多。")))
+'<div class="ic " style="--n:4"><div style="--c:var(--blue)"><img src="img/ill/tablet-1.webp" alt="平板放在小熊和老師中間" loading="lazy"><div class="tx"><h3><i class="n">1</i>平板放中間</h3><p>孩子看螢幕，也看得到你</p></div></div><div style="--c:var(--amber)"><img src="img/ill/tablet-2.webp" alt="小熊指著平板看老師" loading="lazy"><div class="tx"><h3><i class="n">2</i>先說再點</h3><p>等他表達，再讓他點</p></div></div><div style="--c:var(--green)"><img src="img/ill/tablet-3.webp" alt="老師點平板，小熊等待" loading="lazy"><div class="tx"><h3><i class="n">3</i>輪流</h3><p>一題孩子、一題老師</p></div></div><div style="--c:var(--mag)"><img src="img/ill/tablet-4.webp" alt="平板收起來，小熊拿真的蘋果" loading="lazy"><div class="tx"><h3><i class="n">4</i>接回實物</h3><p>玩完回到繪本和教具</p></div></div></div>' + note("mag", "結束也要設計", "先預告「再玩 2 題就收」，一次 5–10 分鐘。<b>固定的結束方式，比突然收走好。</b>")))
 
 # ───────── 收尾
 S.append(slide("帶到協會之前的檢查清單", "sky", "收尾　AI 會出錯", "帶到孩子面前之前，檢查這五件事",
@@ -862,7 +794,7 @@ S.append(slide("提示詞庫", "sky", "收尾　帶回去用", "提示詞庫：�
 '''  <div class="cols" style="--n:2">
 ''' + prompt("活動分析", "我在帶（年齡、能力）的自閉症兒童，活動是（ ）。請拆成 6–8 個步驟，每步列出需要的感覺、動作、認知、語言溝通、社會情緒能力，並指出最可能卡住的 3 步。用表格。") +
 prompt("活動分級", "孩子卡在（第幾步、原因）。請只調整（選項數量／提示／材料／語言要求）其中一個旋鈕，設計三個級別，每級寫做法、老師說的話、提示、過關的樣子。") +
-prompt("題組文字（一題多玩）", "主題（ ），出 8 題，每題一行：題目｜答案｜錯誤選項（逗號分隔）｜分類。題目用一個表情符號。只輸出這 8 行。") +
+prompt("看影片練分析", "請看這支影片（貼上 YouTube 網址）。把最主要的一個活動拆成 4–6 步，每步寫需要的能力和可能卡住的地方，再設計簡單版、現在的版本、進階版。看不到影片請直接說，不要用猜的。") +
 prompt("做 App（Gemini Canvas）", "用 Canvas 做平板小遊戲：使用者（ ）、目標（ ）、題目（ ）、分三關（ ）、答對答錯的回饋（ ）。不計時、不扣分、可關聲音、畫面乾淨、有結束畫面。繁體中文。") +
 prompt("依孩子調整", "這個孩子（做得到什麼、做不到什麼、喜歡什麼、怕什麼）。請把遊戲改成適合他的版本，並說明你改了哪個旋鈕。") +
 prompt("給家長的說明", "請用 5 句話寫給家長：這個 App 在練什麼、在家怎麼陪玩、一次玩多久、什麼情況先不要玩。語氣溫和，不用專有名詞。") + '''
@@ -874,7 +806,7 @@ S.append(slide("一張表帶走：從教案到 App", "sky", "收尾　設計單"
     <tr><td>② 步驟（活動分析）</td><td>5–8 個步驟，一步一個動作<small>例：坐好聽 → 回答 → 拿貼紙 → 撕 → 貼 → 說一說</small></td></tr>
     <tr><td>③ 卡關點與原因</td><td>孩子停在哪一步？是六個面向裡的哪一個？<small>例：第 3 步，選項太多（認知）</small></td></tr>
     <tr><td>④ 三個級別（活動分級）</td><td>轉哪一個旋鈕？每一級長什麼樣子？<small>例：2 選 1 → 3 選 1 只聽指令 → 排順序再說</small></td></tr>
-    <tr><td>⑤ App 路線與指令</td><td>A 一題多玩的題組文字，或 B 六要素指令<small>三個級別＝三關；提示階層＝提示按鈕</small></td></tr>
+    <tr><td>⑤ App 路線與指令</td><td>六要素指令<small>三個級別＝三關；提示階層＝提示按鈕</small></td></tr>
     <tr><td>⑥ 試玩後要改的</td><td>同學當孩子玩，在哪裡停下來？<small>對照友善設計清單，一次改一件事</small></td></tr>
   </table></div>'''))
 
@@ -883,7 +815,7 @@ S.append(slide("今天帶走三件事", "sky", "收尾　課後試試看", "下�
     <ul class="check">
       <li><label><input type="checkbox" id="h1"><span><b>拆一個教案</b>：寫出步驟，圈出一個孩子卡住的那一步</span></label></li>
       <li><label><input type="checkbox" id="h2"><span><b>分三級</b>：只轉一個旋鈕，寫出每一級過關的樣子</span></label></li>
-      <li><label><input type="checkbox" id="h3"><span><b>做一個 App</b>：用一題多玩或 Gemini，帶去之前自己玩一次</span></label></li>
+      <li><label><input type="checkbox" id="h3"><span><b>做一個 App</b>：用 Gemini，帶去之前自己玩一次</span></label></li>
     </ul>
     <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
 ''' + note("blue", "今天三重點", "活動分析找出卡在哪裡｜活動分級調到剛剛好｜AI 把級別做成關卡。") +
@@ -895,7 +827,7 @@ note("green", "有成就感的一步", "把今天做的連結傳給一位同學�
 S.append(slide("更多兒童適用的現成教案", "sky", "收尾　帶回去用", "更多兒童適用的現成教案（都免費，也都能下載來改）",
 '<div class="exgrid" style="--m:4">' + "".join(ex(*i) for i in [
     ("lesson-kb", "教案知識庫", "430 則臉書教案整理，可搜尋、下載程式檔"),
-    ("one-set-many-games", "一題多玩", "同一份題目 27 種玩法，今天的路線 A"),
+    ("therapy-session-videos", "治療師帶活動影片庫", "62 支影片，每支附分析和分級提問"),
     ("emotion-bear-class", "熊熊心情教室", "熊臉情緒辨識互動課，有語音"),
     ("sensory-play-lessons", "感覺遊戲教案庫", "100 個感覺遊戲，步驟圖和帶領話術"),
     ("sticker-creation", "標籤貼紙畫生成器", "圓點貼紙貼出圖畫，三段難度"),
@@ -933,10 +865,10 @@ def idx(title):
         if f'data-title="{esc(title)}"' in s: return i + 1
     raise KeyError(title)
 ag = [("mag", "開場", "三個常見的卡關、你們帶過的活動", "8′", "你們已經在做的事，和三個常見的卡關"),
-      ("blue", "活動分析", "拆步驟、看需求｜體驗站①：玩三個網頁教案再拆它＋實作①", "25′", "活動分析是什麼"),
-      ("mag", "活動分級", "能力階梯、四大機制、八個旋鈕、三個級別＋實作②", "25′", "活動分級是什麼"),
-      ("green", "體驗站②＋路線 A", "玩五個示範 App；一題多玩：AI 出題組、換玩法", "15′", "路線 A 先玩一下：一題多玩"),
-      ("mag", "路線 B、C＋Gemini 生圖", "六要素指令、Canvas、發布；用 Gemini 生圖做五種圖卡教案", "15′", "路線 B 先玩一下：示範 App「毛毛蟲吃水果」"),
+      ("blue", "活動分析", "拆步驟、看需求｜體驗站①＋影片練習①＋實作①", "25′", "活動分析是什麼"),
+      ("mag", "活動分級", "能力階梯、八個旋鈕、三個級別＋影片練習②＋實作②", "25′", "活動分級是什麼"),
+      ("green", "體驗站②", "玩五個示範 App，看三關怎麼對上三個級別", "10′", "體驗站②：五個示範 App，每個都是三關"),
+      ("mag", "路線 A、B＋Gemini 生圖", "六要素指令、Canvas、發布；用 Gemini 生圖做圖卡教案", "20′", "路線 A 先玩一下：示範 App「毛毛蟲吃水果」"),
       ("green", "實作③　手作教案變 App", "兩人一組做出來、交換試玩、分享連結", "25′", "實作③：把一個手作教案變成 App"),
       ("sky", "收尾", "檢查清單、提示詞庫、設計單、更多教案", "7′", "帶到協會之前的檢查清單")]
 links = "".join(f'<a href="#s{idx(t)}"><span class="no" style="--c:var(--{c})">{i}</span><span><strong>{a}</strong><small>{b}</small></span><em>{m}</em></a>'
