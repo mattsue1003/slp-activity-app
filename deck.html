@@ -434,6 +434,9 @@ a.go{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-
 .ic.tall img{object-position:50% 70%}
 .kp{flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;border-left:6px solid var(--c)}.kp h3{font-size:26px;color:var(--c)}.kp p{font-size:19px;line-height:1.5}
 .lv3.big p{font-size:21px}.lv3.big h3{font-size:30px}.lv3.big .say{font-size:18px}
+.labr{display:flex;flex-direction:column;gap:14px;min-width:0;min-height:0;justify-content:space-between}.labr>*{flex:1 1 auto}.labr .prompt{font-size:19px;line-height:1.7}.labr .note{font-size:18.5px;align-items:center}.labr .ol{font-size:22px!important;justify-content:space-evenly}.labr .kp p{font-size:20px}
+.shot{margin:0;min-height:0;border-radius:14px;overflow:hidden;background:#0b0b0d;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--line)}
+.shot img{max-width:100%;max-height:100%;object-fit:contain;display:block}
 /* 點一下放大 */
 .slide :is(.box,.note,.prompt,table,.gal>*,.vs>*,.five>*,.dev>*,.stair>*,.kp,figure,img:not(.q)){cursor:zoom-in;transition:transform .22s ease,box-shadow .22s ease}
 .slide a :is(.box,.note,img),.slide a img,.slide label *{cursor:pointer}
@@ -557,7 +560,7 @@ body.scroll .coverqr small{display:none}
 <section class="slide" data-title="今天的地圖">
   <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>今天的地圖　120 分鐘</div>
   <h2>少講多做：先玩、再拆、再調，最後自己做出 App</h2>
-  <nav class="agenda" aria-label="課程地圖" style="flex:1;align-content:space-evenly"><a href="#s3"><span class="no" style="--c:var(--mag)">0</span><span><strong>開場</strong><small>三個常見的卡關、你們帶過的活動</small></span><em>8′</em></a><a href="#s5"><span class="no" style="--c:var(--blue)">1</span><span><strong>活動分析</strong><small>拆步驟、看需求｜體驗站①＋影片練習①＋實作①</small></span><em>25′</em></a><a href="#s16"><span class="no" style="--c:var(--mag)">2</span><span><strong>活動分級</strong><small>能力階梯、八個旋鈕、三個級別＋影片練習②＋實作②</small></span><em>25′</em></a><a href="#s29"><span class="no" style="--c:var(--green)">3</span><span><strong>體驗站②</strong><small>玩五個示範 App，看三關怎麼對上三個級別</small></span><em>10′</em></a><a href="#s35"><span class="no" style="--c:var(--mag)">4</span><span><strong>路線 A、B＋Gemini 生圖</strong><small>六要素指令、Canvas、發布；用 Gemini 生圖做圖卡教案</small></span><em>20′</em></a><a href="#s68"><span class="no" style="--c:var(--green)">5</span><span><strong>實作③　手作教案變 App</strong><small>兩人一組做出來、交換試玩、分享連結</small></span><em>25′</em></a><a href="#s70"><span class="no" style="--c:var(--sky)">6</span><span><strong>收尾</strong><small>檢查清單、提示詞庫、設計單、更多教案</small></span><em>7′</em></a></nav>
+  <nav class="agenda" aria-label="課程地圖" style="flex:1;align-content:space-evenly"><a href="#s3"><span class="no" style="--c:var(--mag)">0</span><span><strong>開場</strong><small>三個常見的卡關、你們帶過的活動</small></span><em>8′</em></a><a href="#s5"><span class="no" style="--c:var(--blue)">1</span><span><strong>活動分析</strong><small>拆步驟、看需求｜體驗站①＋影片練習①＋實作①</small></span><em>25′</em></a><a href="#s16"><span class="no" style="--c:var(--mag)">2</span><span><strong>活動分級</strong><small>能力階梯、八個旋鈕、三個級別＋影片練習②＋實作②</small></span><em>25′</em></a><a href="#s29"><span class="no" style="--c:var(--green)">3</span><span><strong>體驗站②</strong><small>玩五個示範 App，看三關怎麼對上三個級別</small></span><em>10′</em></a><a href="#s35"><span class="no" style="--c:var(--mag)">4</span><span><strong>路線 A、B＋Gemini 生圖</strong><small>六要素指令、Canvas；Gemini 生圖做圖卡；老師實測：繪本、PDF、PPT</small></span><em>20′</em></a><a href="#s75"><span class="no" style="--c:var(--green)">5</span><span><strong>實作③　手作教案變 App</strong><small>兩人一組做出來、交換試玩、分享連結</small></span><em>25′</em></a><a href="#s77"><span class="no" style="--c:var(--sky)">6</span><span><strong>收尾</strong><small>檢查清單、提示詞庫、設計單、更多教案</small></span><em>7′</em></a></nav>
   <div class="learn"><span>上完課你會：拆解一個教案的步驟和需求</span><span>把同一個活動分成三個級別</span><span>用 AI 把手作教案做成可以分享的 App</span></div>
 </section>
 <section class="slide" data-title="你們已經在做的事，和三個常見的卡關">
@@ -764,7 +767,7 @@ body.scroll .coverqr small{display:none}
     <aside>
       <a class="qrbtn" href="https://mattsue1003.github.io/therapy-session-videos/?embed=1" target="_blank" rel="noopener"><img src="img/qr/therapy-session-videos.svg" alt="開新分頁看 QR code"><span>開新分頁看 ↗<small>手機掃 QR，自己挑一支</small></span></a>
       <ol class="ol" style="font-size:16.5px;gap:8px"><li>打開<b>剛剛那一支</b>（有「看過」標記）</li><li>回答<b>活動分級</b>那一題</li><li>寫簡單版、現在的版本、進階版</li><li><b>一次只改一個旋鈕</b></li></ol>
-      <div class="note" style="--c:var(--mag)"><b>想問 AI</b><span>按「複製給 AI 的指令」，貼到 Gemini，再和自己的答案比。</span></div>
+      <div class="note" style="--c:var(--mag)"><b>想問 AI</b><span>按「複製給 AI 的指令」貼到 Gemini。<b>實測它看得到影片，回答會附時間點。</b></span></div>
     </aside>
   </div>
 </section>
@@ -1249,6 +1252,41 @@ body.scroll .coverqr small{display:none}
   <div class="cols ptop" style="--n:2;gap:16px">
 <div class="prompt"><div class="lab">②③④ 一次問完（看影片或網頁時）<button class="copy">複製</button></div>請看這一頁的活動：①用活動分析拆成步驟，列出每一步需要的能力（精細動作、認知、語言、社會互動）。②設計三個級別，每一級只改一個條件。③這是給 5 歲、口語少、怕吵的自閉症孩子：請調整材料、提示方式和結束的訊號，拿掉比快和計分。④列出要準備的圖卡，每張一句畫面描述。</div><div class="prompt"><div class="lab">⑤ 做成圖卡或 App<button class="copy">複製</button></div>請依上面的圖卡清單，生成一張 2×3 的圖卡：同一隻角色、每格大小和背景一樣、純白底、不要文字。（要做 App：把上面的三個級別貼到 Gemini Canvas，加上「答錯不扣分、不計時、可以關聲音」。）</div>
   </div><div class="note" style="--c:var(--mag)"><b>接著做</b><span>圖卡放進第三段的<a class="go" href="https://mattsue1003.github.io/slp-activity-app/games/pairs.html" target="_blank" rel="noopener">配對牌卡 ↗</a>或<a class="go" href="https://mattsue1003.github.io/slp-activity-app/games/puzzle.html" target="_blank" rel="noopener">直線拼圖 ↗</a>生成器，上傳就能印 A4。<b>上課前先確認：</b>「問問 Gemini」按鈕還在分批開放，學校帳號可能看不到；看不到時把網址或影片連結貼到 gemini.google.com 也可以。</span></div>
+</section>
+<section class="slide" data-title="老師實測：網頁、圖片、PDF、PPT 怎麼選">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>第三段　老師實測　先選成品</div>
+  <h2>先想清楚要哪一種成品：網頁、圖片、PDF，還是 PPT</h2>
+<div class="tbl grow"><table class="adj"><tr><th>成品</th><th>什麼時候用</th><th>老師做過的例子</th><th>指令裡要寫</th></tr><tr><td style="--c:var(--blue)">網頁（App）</td><td>孩子要<b>點、拖</b>，要有對錯回饋和關卡</td><td>大家來找碴三關、水果配對、尋寶闖關</td><td>「用<b>網頁</b>呈現」</td></tr><tr><td style="--c:var(--amber)">圖片</td><td>只要一張圖，自己再印或放進別的教材</td><td>圖卡表、情境圖、角色設定表</td><td>「用<b>生圖</b>的方式」</td></tr><tr><td style="--c:var(--mag)">PDF</td><td>要<b>印出來</b>：繪本、學習單、圖卡、拼圖</td><td>8 頁社會性故事繪本、配對拼圖圖卡包</td><td>「A4 橫式（或直式）<b>PDF</b>」</td></tr><tr><td style="--c:var(--green)">PPT</td><td>要<b>投影</b>給一群孩子看，老師要看提示</td><td>9 頁互動繪本投影版，備忘稿有引導語</td><td>「做成 <b>PPT</b>，16:9」</td></tr></table></div><div class="note" style="--c:var(--amber)"><b>一句話</b><span>孩子<b>動手點</b>用網頁、<b>印出來</b>用 PDF、<b>大家一起看</b>用 PPT、<b>只要素材</b>用圖片。同一個故事可以先做 PDF，再請它改成 PPT。</span></div>
+</section>
+<section class="slide" data-title="老師實測：Gemini 選「任務」，不要用「對話」">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>第三段　老師實測　Gemini</div>
+  <h2>Gemini 要做繪本、網頁、PDF：選「任務」，不要用「對話」</h2>
+<div style="display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;flex:1;min-height:0"><figure class="shot"><img src="img/lab/task-toggle.jpg" alt="Gemini 首頁輸入框上方的「對話／任務」切換，已選任務" loading="lazy"></figure><div class="labr"><div class="box kp" style="--c:var(--mag)"><h3>對話</h3><p>做一步就停。常只給文字或程式碼，要一直追問。</p></div><div class="box kp" style="--c:var(--green)"><h3>任務</h3><p>自己生圖、排版、輸出檔案，<b>一次做完</b>。</p></div><div class="note" style="--c:var(--amber)"><b>怎麼確認</b><span>輸入框上方切到<b>任務</b>；做的時候右上角會出現「電腦・完成」。<small class="muted">12/20 用 Pro 帳號實測，免費帳號不一定有這個選項。</small></span></div></div></div>
+</section>
+<section class="slide" data-title="老師實測：一段話做出 8 頁繪本 PDF">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>第三段　老師實測　繪本 PDF</div>
+  <h2>一段話，做出 8 頁繪本 PDF：說清楚對象、目標、格式</h2>
+<div style="display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:20px;flex:1;min-height:0"><figure class="shot"><img src="img/lab/book-pdf.jpg" alt="Gemini 做出的繪本 PDF 封面《小熊阿橘學等待》" loading="lazy"></figure><div class="labr"><div class="prompt"><div class="lab">老師實際說的話（Gemini 任務）<button class="copy">複製</button></div>我是聽語系的碩士生，服務對象是六歲自閉症的小朋友。我希望他可以多表達，學習等待，不要太急著要玩具或糖果。請幫我製作一本繪本，用生圖的方式，A4 橫式，PDF 檔。</div><div class="note" style="--c:var(--green)"><b>它做了什麼</b><span>8 頁水彩繪本，附溝通句型、三個等待動作、共讀指引和提示卡。</span></div><div class="note" style="--c:var(--blue)"><b>再追問一句</b><span>「文字太小了，可以大一點嗎？」→ 內文放大到 22.5pt，重新輸出。</span></div></div></div>
+</section>
+<section class="slide" data-title="老師實測：繪本再加一包配對拼圖圖卡">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>第三段　老師實測　圖卡 PDF</div>
+  <h2>繪本做完，再請它做一包能動手操作的圖卡</h2>
+<div style="display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:20px;flex:1;min-height:0"><figure class="shot"><img src="img/lab/puzzle-pdf.jpg" alt="Gemini 做出的需求配對拼圖圖卡 PDF" loading="lazy"></figure><div class="labr"><div class="prompt"><div class="lab">第一句：要圖卡<button class="copy">複製</button></div>我希望這本繪本可以搭配一些圖卡道具，用拼圖或配對的方式，一邊讀繪本、一邊操作、一邊說出來。</div><div class="prompt"><div class="lab">第二句：改形狀<button class="copy">複製</button></div>我希望需求配對拼圖是真的拼圖形狀，孩子先靠形狀了解先後順序。</div><div class="note" style="--c:var(--green)"><b>它做了什麼</b><span>卡榫一高一低，拿錯拼不進去。<b>這就是把分級做進教具。</b></span></div></div></div>
+</section>
+<section class="slide" data-title="老師實測：給一張圖，照它的風格做">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>第三段　老師實測　風格參考</div>
+  <h2>先給一張圖，再說「以此人物和畫風」</h2>
+<div style="display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;flex:1;min-height:0"><figure class="shot"><img src="img/lab/style-ref.jpg" alt="在 Gemini 上傳一張參考圖，並寫以此人物和畫風設計三個找碴遊戲，用網頁呈現" loading="lazy"></figure><div class="labr"><ol class="ol" style="font-size:20px;gap:12px"><li>按 <b>＋</b> → 上傳檔案，放一張參考圖</li><li>寫「<b>以此人物和畫風</b>」</li><li>說孩子的能力、要做什麼</li><li>最後寫用什麼呈現（網頁、PDF…）</li></ol><div class="note" style="--c:var(--amber)"><b>參考圖用誰的</b><span>最安全是<b>自己的角色設定表</b>（前面教過）。<small class="muted">簡報裡的參考圖已遮住。</small></span></div></div></div>
+</section>
+<section class="slide" data-title="老師實測：知名角色，兩個工具反應不同">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>第三段　老師實測　角色與版權</div>
+  <h2>想用孩子喜歡的知名角色？兩個工具的反應不一樣</h2>
+<figure class="shot" style="flex:none;height:150px"><img src="img/lab/gpt-block.jpg" alt="ChatGPT 回覆：圖像可能違反與第三方內容相似的防範機制" loading="lazy"></figure><div class="lv3" style="margin-top:12px"><div class="box" style="--c:var(--mag)"><h3>ChatGPT</h3><p>知名角色會<b>直接擋下</b>（上圖）。</p><p class="say">換成自己的角色就能做</p></div><div class="box" style="--c:var(--blue)"><h3>Gemini</h3><p>對話常做不出來；<b>任務</b>比較做得出來。</p><p class="say">做得出來，不等於可以用</p></div><div class="box" style="--c:var(--green)"><h3>建議做法</h3><p>把孩子喜歡的<b>特徵</b>做成自己的角色：黃色、圓耳朵、愛吃蘋果。</p><p class="say">先做角色設定表</p></div></div><div class="note" style="--c:var(--mag)"><b>提醒</b><span>角色的著作權屬於原公司。<b>公開分享、放上網、收費</b>的教材，請用自己設計的角色。</span></div>
+</section>
+<section class="slide" data-title="老師實測：先請 AI 問你問題">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>第三段　老師實測　ChatGPT</div>
+  <h2>不知道怎麼寫指令？先請 AI 問你問題</h2>
+<div style="display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:20px;flex:1;min-height:0"><figure class="shot"><img src="img/lab/gpt-ask.jpg" alt="ChatGPT 列出可勾選的問題：最希望訓練什麼能力、孩子目前的語言能力" loading="lazy"></figure><div class="labr"><div class="prompt"><div class="lab">加在指令最後<button class="copy">複製</button></div>在製作之前，你有什麼問題需要問我，可以讓這本繪本做得更好？</div><div class="note" style="--c:var(--green)"><b>它會問</b><span>想練的能力、孩子現在的語言、喜歡什麼、故事怎麼進行、要幾頁。<b>用點的就能回答。</b></span></div><div class="note" style="--c:var(--blue)"><b>做完再說</b><span>「幫我做成 PPT，讓我可以投影帶孩子。」→ 9 頁投影版，備忘稿有引導語。</span></div></div></div>
 </section>
 <section class="slide" data-title="實作③：把一個手作教案變成 App">
   <div class="eyebrow" style="--c:var(--green)"><span class="sq"></span>第三段　實作③<span class="time">25 分鐘</span></div>

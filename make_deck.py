@@ -67,6 +67,9 @@ THEME = r"""
 .ic.tall img{object-position:50% 70%}
 .kp{flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;border-left:6px solid var(--c)}.kp h3{font-size:26px;color:var(--c)}.kp p{font-size:19px;line-height:1.5}
 .lv3.big p{font-size:21px}.lv3.big h3{font-size:30px}.lv3.big .say{font-size:18px}
+.labr{display:flex;flex-direction:column;gap:14px;min-width:0;min-height:0;justify-content:space-between}.labr>*{flex:1 1 auto}.labr .prompt{font-size:19px;line-height:1.7}.labr .note{font-size:18.5px;align-items:center}.labr .ol{font-size:22px!important;justify-content:space-evenly}.labr .kp p{font-size:20px}
+.shot{margin:0;min-height:0;border-radius:14px;overflow:hidden;background:#0b0b0d;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--line)}
+.shot img{max-width:100%;max-height:100%;object-fit:contain;display:block}
 /* 點一下放大 */
 .slide :is(.box,.note,.prompt,table,.gal>*,.vs>*,.five>*,.dev>*,.stair>*,.kp,figure,img:not(.q)){cursor:zoom-in;transition:transform .22s ease,box-shadow .22s ease}
 .slide a :is(.box,.note,img),.slide a img,.slide label *{cursor:pointer}
@@ -396,7 +399,7 @@ S.append(slide("什麼時候升級、降級", "mag", "第二段　活動分級�
 
 S.append(embed("影片練習②：同一支影片，寫出三階", "mag", '第二段　影片練習②<span class="time">8 分鐘</span>', "影片練習②：回到剛剛那支影片，寫出三階",
     VIDS + "?embed=1", "therapy-session-videos", ["打開<b>剛剛那一支</b>（有「看過」標記）", "回答<b>活動分級</b>那一題", "寫簡單版、現在的版本、進階版", "<b>一次只改一個旋鈕</b>"],
-    note("mag", "想問 AI", "按「複製給 AI 的指令」，貼到 Gemini，再和自己的答案比。"), qtitle="開新分頁看", qsub="手機掃 QR，自己挑一支"))
+    note("mag", "想問 AI", "按「複製給 AI 的指令」貼到 Gemini。<b>實測它看得到影片，回答會附時間點。</b>"), qtitle="開新分頁看", qsub="手機掃 QR，自己挑一支"))
 
 S.append(slide("實作②：把教案分成三級", "mag", '第二段　實作②<span class="time">8 分鐘</span>', "實作②：把剛剛拆好的教案，分成三個級別",
 '''  <div class="cols" style="--n:2;gap:22px">
@@ -754,6 +757,33 @@ S.append(slide("用 Chrome 找靈感：看、問、分級、改、做", "mag", "
 prompt("⑤ 做成圖卡或 App", "請依上面的圖卡清單，生成一張 2×3 的圖卡：同一隻角色、每格大小和背景一樣、純白底、不要文字。（要做 App：把上面的三個級別貼到 Gemini Canvas，加上「答錯不扣分、不計時、可以關聲音」。）") + '''
   </div>''' + note("mag", "接著做", "圖卡放進第三段的" + A(DECK + "games/pairs.html", "配對牌卡") + "或" + A(DECK + "games/puzzle.html", "直線拼圖") + "生成器，上傳就能印 A4。<b>上課前先確認：</b>「問問 Gemini」按鈕還在分批開放，學校帳號可能看不到；看不到時把網址或影片連結貼到 gemini.google.com 也可以。")))
 
+# ───────── 老師實測（12/20 用 Chrome 的 Gemini 與 ChatGPT 實做）
+S.append(slide("老師實測：網頁、圖片、PDF、PPT 怎麼選", "amber", "第三段　老師實測　先選成品", "先想清楚要哪一種成品：網頁、圖片、PDF，還是 PPT",
+table(["成品", "什麼時候用", "老師做過的例子", "指令裡要寫"], [
+    ["網頁（App）", "孩子要<b>點、拖</b>，要有對錯回饋和關卡", "大家來找碴三關、水果配對、尋寶闖關", "「用<b>網頁</b>呈現」"],
+    ["圖片", "只要一張圖，自己再印或放進別的教材", "圖卡表、情境圖、角色設定表", "「用<b>生圖</b>的方式」"],
+    ["PDF", "要<b>印出來</b>：繪本、學習單、圖卡、拼圖", "8 頁社會性故事繪本、配對拼圖圖卡包", "「A4 橫式（或直式）<b>PDF</b>」"],
+    ["PPT", "要<b>投影</b>給一群孩子看，老師要看提示", "9 頁互動繪本投影版，備忘稿有引導語", "「做成 <b>PPT</b>，16:9」"],
+], colors=["blue", "amber", "mag", "green"]) + note("amber", "一句話", "孩子<b>動手點</b>用網頁、<b>印出來</b>用 PDF、<b>大家一起看</b>用 PPT、<b>只要素材</b>用圖片。同一個故事可以先做 PDF，再請它改成 PPT。")))
+
+S.append(slide("老師實測：Gemini 選「任務」，不要用「對話」", "amber", "第三段　老師實測　Gemini", "Gemini 要做繪本、網頁、PDF：選「任務」，不要用「對話」",
+'<div style="display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;flex:1;min-height:0"><figure class="shot"><img src="img/lab/task-toggle.jpg" alt="Gemini 首頁輸入框上方的「對話／任務」切換，已選任務" loading="lazy"></figure><div class="labr"><div class="box kp" style="--c:var(--mag)"><h3>對話</h3><p>做一步就停。常只給文字或程式碼，要一直追問。</p></div><div class="box kp" style="--c:var(--green)"><h3>任務</h3><p>自己生圖、排版、輸出檔案，<b>一次做完</b>。</p></div>@@N1@@</div></div>'.replace("@@N1@@", note("amber", "怎麼確認", "輸入框上方切到<b>任務</b>；做的時候右上角會出現「電腦・完成」。<small class=\"muted\">12/20 用 Pro 帳號實測，免費帳號不一定有這個選項。</small>"))))
+
+S.append(slide("老師實測：一段話做出 8 頁繪本 PDF", "amber", "第三段　老師實測　繪本 PDF", "一段話，做出 8 頁繪本 PDF：說清楚對象、目標、格式",
+'<div style="display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:20px;flex:1;min-height:0"><figure class="shot"><img src="img/lab/book-pdf.jpg" alt="Gemini 做出的繪本 PDF 封面《小熊阿橘學等待》" loading="lazy"></figure><div class="labr">@@P@@</div></div>'.replace("@@P@@", prompt("老師實際說的話（Gemini 任務）", "我是聽語系的碩士生，服務對象是六歲自閉症的小朋友。我希望他可以多表達，學習等待，不要太急著要玩具或糖果。請幫我製作一本繪本，用生圖的方式，A4 橫式，PDF 檔。") + note("green", "它做了什麼", "8 頁水彩繪本，附溝通句型、三個等待動作、共讀指引和提示卡。") + note("blue", "再追問一句", "「文字太小了，可以大一點嗎？」→ 內文放大到 22.5pt，重新輸出。"))))
+
+S.append(slide("老師實測：繪本再加一包配對拼圖圖卡", "amber", "第三段　老師實測　圖卡 PDF", "繪本做完，再請它做一包能動手操作的圖卡",
+'<div style="display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:20px;flex:1;min-height:0"><figure class="shot"><img src="img/lab/puzzle-pdf.jpg" alt="Gemini 做出的需求配對拼圖圖卡 PDF" loading="lazy"></figure><div class="labr">@@P@@</div></div>'.replace("@@P@@", prompt("第一句：要圖卡", "我希望這本繪本可以搭配一些圖卡道具，用拼圖或配對的方式，一邊讀繪本、一邊操作、一邊說出來。") + prompt("第二句：改形狀", "我希望需求配對拼圖是真的拼圖形狀，孩子先靠形狀了解先後順序。") + note("green", "它做了什麼", "卡榫一高一低，拿錯拼不進去。<b>這就是把分級做進教具。</b>"))))
+
+S.append(slide("老師實測：給一張圖，照它的風格做", "amber", "第三段　老師實測　風格參考", "先給一張圖，再說「以此人物和畫風」",
+'<div style="display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;flex:1;min-height:0"><figure class="shot"><img src="img/lab/style-ref.jpg" alt="在 Gemini 上傳一張參考圖，並寫以此人物和畫風設計三個找碴遊戲，用網頁呈現" loading="lazy"></figure><div class="labr"><ol class="ol" style="font-size:20px;gap:12px"><li>按 <b>＋</b> → 上傳檔案，放一張參考圖</li><li>寫「<b>以此人物和畫風</b>」</li><li>說孩子的能力、要做什麼</li><li>最後寫用什麼呈現（網頁、PDF…）</li></ol>@@N@@</div></div>'.replace("@@N@@", note("amber", "參考圖用誰的", "最安全是<b>自己的角色設定表</b>（前面教過）。<small class=\"muted\">簡報裡的參考圖已遮住。</small>"))))
+
+S.append(slide("老師實測：知名角色，兩個工具反應不同", "amber", "第三段　老師實測　角色與版權", "想用孩子喜歡的知名角色？兩個工具的反應不一樣",
+'<figure class="shot" style="flex:none;height:150px"><img src="img/lab/gpt-block.jpg" alt="ChatGPT 回覆：圖像可能違反與第三方內容相似的防範機制" loading="lazy"></figure><div class="lv3" style="margin-top:12px"><div class="box" style="--c:var(--mag)"><h3>ChatGPT</h3><p>知名角色會<b>直接擋下</b>（上圖）。</p><p class="say">換成自己的角色就能做</p></div><div class="box" style="--c:var(--blue)"><h3>Gemini</h3><p>對話常做不出來；<b>任務</b>比較做得出來。</p><p class="say">做得出來，不等於可以用</p></div><div class="box" style="--c:var(--green)"><h3>建議做法</h3><p>把孩子喜歡的<b>特徵</b>做成自己的角色：黃色、圓耳朵、愛吃蘋果。</p><p class="say">先做角色設定表</p></div></div>' + note("mag", "提醒", "角色的著作權屬於原公司。<b>公開分享、放上網、收費</b>的教材，請用自己設計的角色。")))
+
+S.append(slide("老師實測：先請 AI 問你問題", "amber", "第三段　老師實測　ChatGPT", "不知道怎麼寫指令？先請 AI 問你問題",
+'<div style="display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:20px;flex:1;min-height:0"><figure class="shot"><img src="img/lab/gpt-ask.jpg" alt="ChatGPT 列出可勾選的問題：最希望訓練什麼能力、孩子目前的語言能力" loading="lazy"></figure><div class="labr">@@P@@</div></div>'.replace("@@P@@", prompt("加在指令最後", "在製作之前，你有什麼問題需要問我，可以讓這本繪本做得更好？") + note("green", "它會問", "想練的能力、孩子現在的語言、喜歡什麼、故事怎麼進行、要幾頁。<b>用點的就能回答。</b>") + note("blue", "做完再說", "「幫我做成 PPT，讓我可以投影帶孩子。」→ 9 頁投影版，備忘稿有引導語。"))))
+
 S.append(slide("實作③：把一個手作教案變成 App", "green", '第三段　實作③<span class="time">25 分鐘</span>', "實作③：兩人一組，把你的手作教案變成 App",
 '''  <div class="cols check6" style="--n:2;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:22px">
     <ul class="check">
@@ -868,7 +898,7 @@ ag = [("mag", "開場", "三個常見的卡關、你們帶過的活動", "8′",
       ("blue", "活動分析", "拆步驟、看需求｜體驗站①＋影片練習①＋實作①", "25′", "活動分析是什麼"),
       ("mag", "活動分級", "能力階梯、八個旋鈕、三個級別＋影片練習②＋實作②", "25′", "活動分級是什麼"),
       ("green", "體驗站②", "玩五個示範 App，看三關怎麼對上三個級別", "10′", "體驗站②：五個示範 App，每個都是三關"),
-      ("mag", "路線 A、B＋Gemini 生圖", "六要素指令、Canvas、發布；用 Gemini 生圖做圖卡教案", "20′", "路線 A 先玩一下：示範 App「毛毛蟲吃水果」"),
+      ("mag", "路線 A、B＋Gemini 生圖", "六要素指令、Canvas；Gemini 生圖做圖卡；老師實測：繪本、PDF、PPT", "20′", "路線 A 先玩一下：示範 App「毛毛蟲吃水果」"),
       ("green", "實作③　手作教案變 App", "兩人一組做出來、交換試玩、分享連結", "25′", "實作③：把一個手作教案變成 App"),
       ("sky", "收尾", "檢查清單、提示詞庫、設計單、更多教案", "7′", "帶到協會之前的檢查清單")]
 links = "".join(f'<a href="#s{idx(t)}"><span class="no" style="--c:var(--{c})">{i}</span><span><strong>{a}</strong><small>{b}</small></span><em>{m}</em></a>'
