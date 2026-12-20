@@ -617,6 +617,28 @@ S.append(stepper("mag", "第三段　路線 A　發布：分享連結", "發布�
     ("img/gem2/shared.jpg", "按繼續後就能玩。實測：從外部網址載入的圖，在分享版出不來", "用平板打開，檢查圖片", "分享前一定要用另一台裝置打開看。圖出不來，改用「任務」做（下一段）。"),
 ], note("mag", "發布前想一想", "拿到連結的人都能打開。<b>題目裡不要有孩子的姓名、照片、協會的內部資料。</b>不想分享了，到 Gemini「設定 → 你的公開連結」刪除。")))
 
+S.append(slide("上架兩種方式：Gemini 分享連結、GitHub", "mag", "第三段　上架　怎麼選", "App 要給別人用，有兩種上架方式",
+table(["", "Gemini 分享連結", "GitHub Pages"], [
+    ["怎麼做", "Canvas 右上角按「分享」，10 秒", "開一個倉庫，上傳檔案，打開 Pages，約 5 分鐘"],
+    ["網址", "share.gemini.google/一串亂碼", "<b>你的帳號.github.io/你取的名字</b>"],
+    ["打開時", "先跳「由他人打造」提醒，要按繼續", "直接打開，像一般網站"],
+    ["之後要改", "回 Gemini 改，再分享一次", "上傳新檔蓋掉，<b>網址不變</b>"],
+    ["適合", "先給同學、督導試玩", "要長期用、印成 QR 貼在教具上"],
+], colors=["ink", "ink", "ink", "ink", "ink"]) + note("mag", "兩種都是公開的", "拿到網址的人都能打開。<b>不放孩子的姓名、照片、協會內部資料。</b>")))
+
+S.append(stepper("mag", "第三段　上架　GitHub 手動上架", "上架到 GitHub：五個步驟", "上架到 GitHub：下載檔案、開倉庫、上傳、打開 Pages", [
+    ("img/gem2/preview.jpg", "Canvas 右上角「匯出」→ 下載，得到一個 .html 檔", "從 Canvas 下載程式檔", "按「匯出」下載。把檔名改成 <b>index.html</b>（很重要，見第 4 步）。"),
+    ("img/gh/new.jpg", "github.com/new：只要填名字，選 Public", "開一個新倉庫", "登入 github.com，右上角＋ → New repository。名字用英文小寫和連字號，選 Public，按最下面 Create。"),
+    ("img/gh/repo.jpg", "倉庫頁：Add file → Upload files", "按 Add file → Upload files", "倉庫就是放這個 App 的資料夾。"),
+    ("img/gh/upload.jpg", "把 index.html 拖進來，按下面綠色的 Commit changes", "把檔案拖進去，按 Commit", "實測：檔名不是 index.html，網址打開會是 404，要在網址後面加檔名才看得到。"),
+    ("img/gh/pages.jpg", "Settings → Pages：Branch 選 main、/(root)，按 Save；一兩分鐘後上方出現網址", "Settings → Pages，選 main，按 Save", "等一兩分鐘重新整理，出現「Your site is live at…」，那就是你的 App 網址。"),
+], note("mag", "之後要更新", "同一個倉庫再上傳一次同名檔案，會直接蓋掉。網址不變，印好的 QR 不用重印。")))
+
+S.append(slide("上架到 GitHub：請 AI 代理人透過 Chrome 幫你做", "mag", "第三段　上架　AI 代理人", "不想自己按：請 AI 透過你的 Chrome 上架",
+'<div class="cols" style="--n:2"><div class="box" style="--c:var(--green)"><h3>要先準備</h3><ul><li>Chrome 先<b>登入 GitHub</b>（只要登入一次）</li><li>Chrome 安裝 AI 的<b>擴充功能</b>：ChatGPT 或 Claude</li><li>跟 AI 說清楚：<b>「透過 Chrome 瀏覽器」</b>上架</li></ul></div><div class="box" style="--c:var(--mag)"><h3>為什麼一定要說「透過 Chrome」</h3><ul><li>你的 Chrome 已經登入，AI <b>不用再登入</b>，直接接著做</li><li>ChatGPT、Claude 自己內建的瀏覽器是另一個環境，沒有你的登入，常卡在登入畫面</li><li>密碼、驗證碼永遠自己打，不交給 AI</li></ul></div></div>'
++ prompt("公版指令・請 AI 上架，把（　）填好再貼", "請透過我的 Chrome 瀏覽器，把這個 index.html 上架到我的 GitHub：開一個公開的新倉庫，名字叫（　　　），上傳檔案，打開 GitHub Pages（main 分支、根目錄）。完成後給我網址，並打開確認畫面正常。每一步要按下確定之前，先讓我看一下。")
++ note("amber", "老師實測", "12/21 凌晨老師用手動上傳和 AI 代理人，上架了三個小遊戲。AI 按下「建立」「Commit」之前<b>自己看一眼</b>：倉庫名字對不對、檔案裡有沒有個案資料。")))
+
 S.append(slide("路線 B：教案知識庫，下載程式檔請 AI 改", "green", "第三段　路線 B　改別人做好的", "教案知識庫：找到喜歡的教案，下載程式檔請 AI 改成你的",
 f'''  <div class="embed">
     <iframe src="{GH}lesson-kb/" title="教案知識庫" loading="lazy"></iframe>
