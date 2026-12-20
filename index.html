@@ -438,6 +438,7 @@ a.go{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-
 .kp{flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;border-left:6px solid var(--c)}.kp h3{font-size:26px;color:var(--c)}.kp p{font-size:19px;line-height:1.5}
 .lv3.big p{font-size:21px}.lv3.big h3{font-size:30px}.lv3.big .say{font-size:18px}
 .labr{display:flex;flex-direction:column;gap:14px;min-width:0;min-height:0;justify-content:space-between}.labr>*{flex:1 1 auto}.labr .prompt{font-size:19px;line-height:1.7}.labr .note{font-size:18.5px;align-items:center}.labr .ol{font-size:22px!important;justify-content:space-evenly}.labr .kp p{font-size:20px}
+section[data-title='App 指令六要素'] .prompt{font-size:21.5px!important;line-height:1.85!important;justify-content:flex-start!important}
 .shot{margin:0;min-height:0;border-radius:14px;overflow:hidden;background:#0b0b0d;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--line)}
 .shot img{max-width:100%;max-height:100%;object-fit:contain;display:block}
 /* 點一下放大 */
@@ -673,7 +674,7 @@ body.scroll .coverqr small{display:none}
       <li><label><input type="checkbox" id="p4"><span><b>圈出卡關的那一步</b><br><small class="muted">想一個孩子，他是在哪一步停下來的？</small></span></label></li>
     </ul>
     <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
-<div class="prompt"><div class="lab">指令・請 AI 幫忙拆（先自己拆，再對照）<button class="copy">複製</button></div>我是語言治療的研究生，在帶 4–6 歲的自閉症兒童。我的活動是：（讀完毛毛蟲繪本後，請孩子依指令拿水果貼紙，貼到毛毛蟲肚子上）。請幫我做活動分析：1. 拆成 6–8 個步驟，每步一個動作；2. 每一步列出需要的感覺、動作、認知、語言溝通、社會情緒能力；3. 指出自閉症兒童最可能卡住的 3 個步驟和原因。用表格、繁體中文。</div><div class="note" style="--c:var(--amber)"><b>保護孩子</b><span>不要輸入孩子的姓名、照片、診斷書內容。寫「5 歲、會說單詞、不喜歡黏黏的」就夠了。</span></div>
+<div class="prompt"><div class="lab">公版指令・把（　）填好再貼（先自己拆，再對照）<button class="copy">複製</button></div>我是語言治療的研究生，在帶（年齡）的自閉症兒童。我的活動是：（　　　）。請幫我做活動分析：1. 拆成 6–8 個步驟，每步一個動作；2. 每一步列出需要的感覺、動作、認知、語言溝通、社會情緒能力；3. 指出自閉症兒童最可能卡住的 3 個步驟和原因。用表格、繁體中文。</div><div class="note" style="--c:var(--amber)"><b>保護孩子</b><span>不要輸入孩子的姓名、照片、診斷書內容。寫「5 歲、會說單詞、不喜歡黏黏的」就夠了。</span></div>
     </div>
   </div>
 </section>
@@ -787,7 +788,7 @@ body.scroll .coverqr small{display:none}
       <tr><td>過關的樣子</td><td>　<small>例：不用提示，5 題對 4 題</small></td></tr>
     </table></div>
     <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
-<div class="prompt"><div class="lab">指令・請 AI 幫忙分級<button class="copy">複製</button></div>這是我的活動分析（貼上剛剛的表格）。孩子卡在第（3）步，原因是（選項太多找不到）。請依「選項數量、提示多寡、材料、語言要求」這些旋鈕，設計三個級別：每一級寫做法、老師說的一句話、給什麼提示、過關的樣子。一次只改變一個旋鈕，並再給一個「今天狀況不好」時用的最簡單版本。</div><div class="note" style="--c:var(--mag)"><b>兩個人互相看</b><span>把第 1 級念給旁邊的同學聽：他照著做，做得出來嗎？做不出來，就是還不夠具體。</span></div>
+<div class="prompt"><div class="lab">公版指令・把（　）填好再貼<button class="copy">複製</button></div>這是我的活動分析（貼上剛剛的表格）。孩子卡在第（　）步，原因是（　　　）。請依「選項數量、提示多寡、材料、語言要求」這些旋鈕，設計三個級別：每一級寫做法、老師說的一句話、給什麼提示、過關的樣子。一次只改變一個旋鈕，並再給一個「今天狀況不好」時用的最簡單版本。</div><div class="note" style="--c:var(--mag)"><b>兩個人互相看</b><span>把第 1 級念給旁邊的同學聽：他照著做，做得出來嗎？做不出來，就是還不夠具體。</span></div>
     </div>
   </div>
 </section>
@@ -925,7 +926,7 @@ body.scroll .coverqr small{display:none}
       <div class="bad" style="font-size:17px"><b>不夠清楚</b>　「幫我做一個教自閉症小孩的遊戲。」<br>→ AI 會做出有計時、有扣分、很花俏的遊戲。</div>
 <div class="note" style="--c:var(--blue)"><b>不知道怎麼寫</b><span>最後加一句：「開始做之前，先問我 5 個你需要知道的問題。」</span></div>
     </div>
-<div class="prompt"><div class="lab">完整指令（六要素都有）<button class="copy">複製</button></div>請用 Canvas 做一個平板上玩的教學小遊戲網頁「毛毛蟲吃水果」。①使用者：4–6 歲自閉症兒童，由老師一對一陪著玩。②目標：聽指令指認水果名稱。③題目：蘋果、梨子、草莓、橘子、香蕉、葡萄、西瓜，用表情符號當圖。④分三關，每關 5 題：第 1 關畫面上方有範例，2 選 1 找一樣的；第 2 關沒有範例，朗讀並顯示「毛毛蟲想吃○○」，3 選 1；第 3 關把 1 個、2 個、3 個水果從少排到多。⑤答對：星星加一句「答對了」；答錯：不扣分，錯的選項變淡，可以再選；第 2 關有「再聽一次」和「給我提示」按鈕。⑥外觀：米白底、大圖大按鈕、畫面乾淨不閃爍、不計時、右上角可以關聲音、每關結束有「完成了」畫面和「結束」按鈕。繁體中文。</div>
+<div class="prompt"><div class="lab">公版指令・六要素，把（　）填好再貼<button class="copy">複製</button></div>請用 Canvas 做一個平板上玩的教學小遊戲網頁「（遊戲名稱）」。①使用者：（年齡、能力）的兒童，由老師（一對一／小組）陪著玩。②目標：（要練的一件事）。③題目：（列出 5–8 個題目），用（表情符號／我上傳的圖片）當圖。④分三關，每關 5 題：第 1 關（最簡單的做法）；第 2 關（只改一個旋鈕）；第 3 關（再改一個旋鈕）。⑤答對：星星加一句「答對了」；答錯：不扣分，錯的選項變淡，可以再選；有「再聽一次」和「給我提示」按鈕。⑥外觀：米白底、大圖大按鈕、畫面乾淨不閃爍、不計時、右上角可以關聲音、每關結束有「完成了」畫面和「結束」按鈕。繁體中文。</div>
   </div>
 </section>
 <section class="slide" data-title="路線 A 實作：Gemini Canvas 五個步驟">
