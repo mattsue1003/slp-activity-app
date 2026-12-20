@@ -4,130 +4,340 @@
 <meta name="description" content="依配對、分類、排序、精細動作、生活自理、結構化教學整理的影片、Shorts 和圖文資源，給設計教案時找靈感。">
 <style>
 *{box-sizing:border-box;margin:0}
-body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:#F6F2E8;color:#2B2A28;line-height:1.55}
-header{padding:22px 24px 10px;max-width:1200px;margin:auto}
-h1{font-size:clamp(26px,4vw,38px)} header p{color:#6B665C;margin-top:6px;font-size:15px}
-.bar{position:sticky;top:0;z-index:2;background:#F6F2E8ee;backdrop-filter:blur(4px);padding:10px 24px;border-bottom:1px solid #E4DCCB}
-.bar .in{max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.bar button{font:inherit;font-weight:700;font-size:15px;border:2px solid #2B2A28;background:#fff;border-radius:999px;padding:5px 14px;cursor:pointer}
-.bar button.on{background:#2B2A28;color:#fff} .bar .sp{width:14px}
-.bar input{font:inherit;font-size:15px;border:2px solid #B9B09C;border-radius:999px;padding:5px 14px;min-width:12em}
-main{max-width:1200px;margin:auto;padding:18px 24px 40px}
-section{margin-bottom:26px} section h2{font-size:21px;margin-bottom:10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.it{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid #E4DCCB;border-radius:14px;padding:14px 16px;color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}
-.it:hover,.it:focus-visible{transform:translateY(-2px);box-shadow:0 6px 18px #0001;outline:none;border-color:#2B2A28}
-.it b{font-size:16px} .it .src{color:#6B665C;font-size:13px} .it p{font-size:14.5px;margin-top:2px}
-.tag{align-self:flex-start;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;color:#fff}
-.t-0{background:#D7306E}.t-1{background:#1773EA}.t-2{background:#3F8A5B}
+[hidden]{display:none!important}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:#F6F2E8;color:#1B1A18;line-height:1.55}
+header{padding:24px 24px 8px;max-width:1240px;margin:auto}
+h1{font-size:clamp(26px,4vw,40px);font-weight:900} header p{color:#66625B;margin-top:6px;font-size:15px;max-width:60em}
+.pick{max-width:1240px;margin:auto;padding:10px 24px 4px}
+.pick h2{font-size:15px;color:#66625B;font-weight:700;margin:10px 0 8px}
+.groups{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,220px));gap:10px}
+.gc,.tc{position:relative;font:inherit;text-align:left;cursor:pointer;background:#fff;border:2px solid #E4DCCB;border-radius:16px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:2px;color:#1B1A18;transition:transform .12s,border-color .12s,background .12s}
+.gc:hover,.tc:hover{transform:translateY(-2px);border-color:var(--c,#1B1A18)}
+.gc:focus-visible,.tc:focus-visible{outline:3px solid #FBA705;outline-offset:2px}
+.gc .ic{font-size:38px;line-height:1.1} .tc{flex-direction:row;align-items:center;gap:10px;padding:10px 14px} .tc .ic{font-size:26px}
+.gc b,.tc b{font-size:17px;line-height:1.25} .gc small,.tc small{color:#66625B;font-size:12.5px}
+.tc small{display:block} .tc em{position:static;margin-left:auto} .tc .tx{display:flex;flex-direction:column}
+.gc em,.tc em{position:absolute;top:8px;right:10px;font-style:normal;font-weight:800;font-size:13px;background:#F3F0E8;border-radius:999px;padding:0 8px}
+.gc.on{background:var(--c);border-color:var(--c);color:#fff} .gc.on small{color:#fffd} .gc.on em{background:#fff3;color:#fff}
+.tc.on{background:#1B1A18;border-color:#1B1A18;color:#fff} .tc.on small{color:#fffc} .tc.on em{background:#fff3}
+.tc{--c:#1B1A18}
+.bar{position:sticky;top:0;z-index:2;background:#F6F2E8f2;backdrop-filter:blur(4px);border-bottom:1px solid #E4DCCB;margin-top:12px}
+.bar .in{max-width:1240px;margin:auto;padding:10px 24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar input{font:inherit;font-size:16px;border:2px solid #B9B09C;border-radius:999px;padding:7px 16px;flex:1;min-width:12em;max-width:420px;background:#fff}
+#now{font-weight:700} #reset{font:inherit;font-size:14px;border:none;background:none;text-decoration:underline;cursor:pointer;color:#66625B}
+.chips{display:flex;gap:6px;flex-wrap:wrap} .chips button{font:inherit;font-size:13.5px;border:1px solid #D8CFBB;background:#fff;border-radius:999px;padding:3px 11px;cursor:pointer}
+.chips button:hover{border-color:#1B1A18}
+main{max-width:1240px;margin:auto;padding:16px 24px 40px}
 .tip{background:#FFF7E0;border:1px solid #F2D27A;border-radius:12px;padding:12px 16px;font-size:15px;margin-bottom:18px}
-footer{text-align:center;color:#6B665C;font-size:13px;padding:20px} footer a{color:inherit}
-.empty{color:#6B665C;padding:20px 0}
+section{margin-bottom:28px} section h2{font-size:22px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+section h2 span{font-size:28px} section h2 small{font-size:14px;color:#66625B;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.it{display:flex;flex-direction:column;background:#fff;border:1px solid #E4DCCB;border-radius:16px;overflow:hidden;color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.it:hover,.it:focus-visible{transform:translateY(-3px);box-shadow:0 8px 22px #0002;outline:none;border-color:var(--c)}
+.th{position:relative;aspect-ratio:16/9;background:#EDE7DA;overflow:hidden;display:block}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th.sh img{object-fit:contain;background:#111}
+.play{position:absolute;inset:0;margin:auto;width:46px;height:46px;border-radius:50%;background:#000a;color:#fff;display:grid;place-items:center;font-size:18px;padding-left:3px;opacity:.85;transition:transform .15s}
+.it:hover .play{transform:scale(1.12);background:var(--c)}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:52px;background:color-mix(in srgb,var(--c) 16%,#fff)}
+.ph i{font-size:13px;font-style:normal;color:#66625B;max-width:90%;text-align:center}
+.tag{position:absolute;left:8px;top:8px;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;color:#fff}
+.t-0{background:#D7306E}.t-1{background:#1773EA}.t-2{background:#3F8A5B}
+.bd{display:flex;flex-direction:column;gap:3px;padding:10px 14px 14px}
+.gl{font-size:12.5px;font-weight:700;color:var(--c)}
+.it b{font-size:15.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.it .src{color:#66625B;font-size:12.5px} .it p{font-size:14.5px;margin-top:4px;background:#F6F2E8;border-radius:8px;padding:6px 9px}
+footer{text-align:center;color:#66625B;font-size:13px;padding:20px} footer a{color:inherit}
+.empty{color:#66625B;padding:30px 0;text-align:center;font-size:17px}
+@media (max-width:980px){.groups{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:600px){.groups{grid-template-columns:repeat(2,1fr)}.types{grid-template-columns:1fr 1fr 1fr}.tc{flex-direction:column;align-items:flex-start}.tc small{display:none}header,.pick,.bar .in,main{padding-left:14px;padding-right:14px}}
 </style></head><body>
-<header><h1>靈感資料庫</h1><p>給特殊需求孩子設計教案時，先看看別人怎麼做。每個連結都在 2026 年 12 月實際打開確認過；影片內容由各頻道提供，使用前請自己看過一次。</p></header>
-<div class="bar"><div class="in" id="bar">
-<button class="on" data-g="">全部</button><button data-g="配對">配對</button><button data-g="分類">分類</button><button data-g="排序">排序</button><button data-g="精細動作">精細動作</button><button data-g="生活自理">生活自理</button><button data-g="結構化教學與視覺提示">結構化教學與視覺提示</button>
-<span class="sp"></span><button data-t="影片">影片</button><button data-t="Shorts">Shorts</button><button data-t="圖文">圖文</button>
-<input type="search" id="q" placeholder="搜尋，例如：洗手、剪刀" aria-label="搜尋">
+<header><h1>靈感資料庫</h1><p>給特殊需求孩子設計教案時，先看看別人怎麼做。點下面的圖卡挑類別和形式；每個連結都在 2026 年 12 月實際打開確認過，影片內容由各頻道提供，使用前請自己看過一次。</p></header>
+<div class="pick">
+<h2>① 想練什麼？（點一下選類別）</h2>
+<div class="groups" id="groups"><button class="gc on" data-g="" style="--c:#1B1A18"><span class="ic">🌈</span><b>全部</b><small>每一類都看</small><em>126</em></button><button class="gc" data-g="配對" style="--c:#D7306E"><span class="ic">🧦</span><b>配對</b><small>一樣的放一起</small><em>20</em></button><button class="gc" data-g="分類" style="--c:#1773EA"><span class="ic">🧺</span><b>分類</b><small>依顏色、用途分堆</small><em>21</em></button><button class="gc" data-g="排序" style="--c:#FBA705"><span class="ic">🔢</span><b>排序</b><small>先後順序、大小</small><em>21</em></button><button class="gc" data-g="精細動作" style="--c:#06C755"><span class="ic">✂️</span><b>精細動作</b><small>夾、捏、剪、串</small><em>21</em></button><button class="gc" data-g="生活自理" style="--c:#47B2E4"><span class="ic">🪥</span><b>生活自理</b><small>洗手、穿衣、刷牙</small><em>21</em></button><button class="gc" data-g="結構化教學與視覺提示" style="--c:#8B5CF6"><span class="ic">🗓️</span><b>結構化教學<br>與視覺提示</b><small>作息表、工作系統</small><em>22</em></button></div>
+<h2>② 想看哪種？（可不選）</h2>
+<div class="types" id="types"><button class="tc" data-t="影片"><span class="ic">▶</span><span class="tx"><b>影片</b><small>看完整示範</small></span><em>74</em></button><button class="tc" data-t="Shorts"><span class="ic">⚡</span><span class="tx"><b>Shorts</b><small>一分鐘短片</small></span><em>27</em></button><button class="tc" data-t="圖文"><span class="ic">📄</span><span class="tx"><b>圖文</b><small>圖片＋步驟</small></span><em>25</em></button></div>
+</div>
+<div class="bar"><div class="in">
+<span id="now"></span>
+<input type="search" id="q" placeholder="搜尋，例如：洗手、剪刀、作息表" aria-label="搜尋">
+<div class="chips" id="chips"><button>洗手</button><button>刷牙</button><button>穿衣</button><button>剪刀</button><button>夾子</button><button>顏色</button><button>形狀</button><button>作息表</button><button>社會故事</button><button>工作系統</button></div>
+<button id="reset" hidden>清除篩選</button>
 </div></div>
 <main>
 <div class="tip"><b>怎麼用</b>　看到喜歡的點子，用 Chrome 打開，請 AI 幫你做活動分析和分級（簡報裡有指令），再改成適合你那位孩子的版本。<b>不要照抄</b>：很多影片是給一般孩子的，要拿掉比快、計分、太吵的部分。</div>
-<section data-sec="配對"><h2>配對</h2><div class="grid"><a class="it" href="https://www.youtube.com/watch?v=NHwluMbxPnM" target="_blank" rel="noopener" data-g="配對" data-t="影片">
-  <span class="tag t-0">影片</span><b>Back To School Tips: The BEST Leveled Matching Activities for your Classroom</b>
-  <small class="src">The Autism Helper（YouTube）</small><p>分級配對：實物→照片→線條圖，逐步加難</p></a><a class="it" href="https://www.youtube.com/watch?v=qXMHZw4oblE" target="_blank" rel="noopener" data-g="配對" data-t="影片">
-  <span class="tag t-0">影片</span><b>Can You Spot the Shadow? Fun Matching Game for Toddlers</b>
-  <small class="src">RiddleRaccoon（YouTube）</small><p>影子配對題型，可改成平板點選或紙本連線</p></a><a class="it" href="https://www.youtube.com/watch?v=-08fakxgDL4" target="_blank" rel="noopener" data-g="配對" data-t="影片">
-  <span class="tag t-0">影片</span><b>Make Your Own Memory Game</b>
-  <small class="src">Janine Halloran（YouTube）</small><p>自製翻牌記憶卡，先從3對開始降低負擔</p></a><a class="it" href="https://www.youtube.com/watch?v=9WkwG6uxnBI" target="_blank" rel="noopener" data-g="配對" data-t="影片">
-  <span class="tag t-0">影片</span><b>How to teach Object to Picture Matching: ABA example</b>
-  <small class="src">Good Behavior Beginnings（YouTube）</small><p>ABA示範實物對圖卡配對的提示與增強流程</p></a><a class="it" href="https://www.youtube.com/shorts/qA63Pbb2Dac" target="_blank" rel="noopener" data-g="配對" data-t="Shorts">
-  <span class="tag t-1">Shorts</span><b>Wooden Color Sorting and Matching Game for Kids | Fine Motor Skills Activity#autism #adhd #preschool</b>
-  <small class="src">Neuroplaylab（YouTube）</small><p>木製顏色配對教具，配對兼練手部操作</p></a><a class="it" href="https://www.tes.com/en-us/teaching-resource/free-everyday-object-uses-matching-tasks-13491850" target="_blank" rel="noopener" data-g="配對" data-t="圖文">
-  <span class="tag t-2">圖文</span><b>Free Everyday Object Uses Matching Tasks</b>
-  <small class="src">Tes</small><p>「找相關」配對：物品對用途（如牙刷↔刷牙）；下載檔可能需登入</p></a></div></section><section data-sec="分類"><h2>分類</h2><div class="grid"><a class="it" href="https://www.youtube.com/watch?v=Xtucc-AyX0k" target="_blank" rel="noopener" data-g="分類" data-t="影片">
-  <span class="tag t-0">影片</span><b>Product Preview  - Sorting Nonidentical File Folders</b>
-  <small class="src">The Autism Helper（YouTube）</small><p>非完全相同物的分類資料夾，練習概念類化</p></a><a class="it" href="https://www.youtube.com/watch?v=I7NnCugwEQg" target="_blank" rel="noopener" data-g="分類" data-t="影片">
-  <span class="tag t-0">影片</span><b>Product Preview of File Folders to Sort by Habitat, Category, and Temperature</b>
-  <small class="src">The Autism Helper（YouTube）</small><p>依棲地、類別、冷熱分類，對應「線索分類」</p></a><a class="it" href="https://www.youtube.com/watch?v=vBzFR5TqMEA" target="_blank" rel="noopener" data-g="分類" data-t="影片">
-  <span class="tag t-0">影片</span><b>Product Preview  - Advanced Sorting File Folders</b>
-  <small class="src">The Autism Helper（YouTube）</small><p>進階分類資料夾，看如何拉高分類難度</p></a><a class="it" href="https://www.youtube.com/watch?v=Zg5AAxgf9qg" target="_blank" rel="noopener" data-g="分類" data-t="影片">
-  <span class="tag t-0">影片</span><b>Sort the Same Group Two Different Ways | Preschool and Kindergarten | Kids Academy</b>
-  <small class="src">Kids Academy（YouTube）</small><p>同一組物品換兩種規則分類，練彈性思考</p></a><a class="it" href="https://www.youtube.com/shorts/JKWX2fOjIhE" target="_blank" rel="noopener" data-g="分類" data-t="Shorts">
-  <span class="tag t-1">Shorts</span><b>5 EASY AT HOME ACTIVITIES FOR AUTISTIC CHILDREN</b>
-  <small class="src">Linden Clinics（YouTube）</small><p>用家中襪子積木按顏色分類，零成本教具</p></a><a class="it" href="https://orisonorchards.com/preschool-learning-activities-shapes-colors/" target="_blank" rel="noopener" data-g="分類" data-t="圖文">
-  <span class="tag t-2">圖文</span><b>Preschool Learning Activities: Shapes and Colors</b>
-  <small class="src">Orison Orchards</small><p>用蛋盒、冰塊盒做顏色形狀分類盤</p></a><a class="it" href="https://freekidsworksheets.com/blog/fun-shape-sorting-activities-for-early-learners" target="_blank" rel="noopener" data-g="分類" data-t="圖文">
-  <span class="tag t-2">圖文</span><b>Fun Shape Sorting Activities For Early Learners</b>
-  <small class="src">Free Kids Worksheets</small><p>形狀分類短時段練習與可列印學習單</p></a></div></section><section data-sec="排序"><h2>排序</h2><div class="grid"><a class="it" href="https://www.youtube.com/watch?v=wln8FwJ79BA" target="_blank" rel="noopener" data-g="排序" data-t="影片">
-  <span class="tag t-0">影片</span><b>Smallest to Biggest | Preschool Size Sorting</b>
-  <small class="src">Lil Shiny Star（YouTube）</small><p>由小到大三樣排序，影片中有停頓讓孩子作答</p></a><a class="it" href="https://www.youtube.com/watch?v=K53_bepQfXg" target="_blank" rel="noopener" data-g="排序" data-t="影片">
-  <span class="tag t-0">影片</span><b>Sorting by Size</b>
-  <small class="src">Teach for Life（YouTube）</small><p>大中小實物比較，先實物再進到圖卡</p></a><a class="it" href="https://www.youtube.com/watch?v=Cp3DQ09SDlg" target="_blank" rel="noopener" data-g="排序" data-t="影片">
-  <span class="tag t-0">影片</span><b>Story Sequencing Activities for Kids</b>
-  <small class="src">Twinkl Australia（YouTube）</small><p>故事順序卡活動，練首先、接著、最後</p></a><a class="it" href="https://www.youtube.com/watch?v=0ndmKPrORLs" target="_blank" rel="noopener" data-g="排序" data-t="影片">
-  <span class="tag t-0">影片</span><b>How to Teach Sequencing Skills to Children</b>
-  <small class="src">Carrie Clark, Speech and Language Kids（YouTube）</small><p>語言治療師講解如何由2步驟教到多步驟順序</p></a><a class="it" href="https://www.youtube.com/watch?v=KPq2QjMCtNk" target="_blank" rel="noopener" data-g="排序" data-t="影片">
-  <span class="tag t-0">影片</span><b>Brushing Teeth Sequencing Activities for Kindergarten and Speech Therapy</b>
-  <small class="src">The Gift of Gab Speech Therapy（YouTube）</small><p>刷牙步驟排序，生活自理結合順序概念</p></a><a class="it" href="https://www.youtube.com/watch?v=0H1-LGPYErc" target="_blank" rel="noopener" data-g="排序" data-t="影片">
-  <span class="tag t-0">影片</span><b>Product Preview - Sequencing File Folder Activities</b>
-  <small class="src">The Autism Helper（YouTube）</small><p>順序資料夾作業，可轉成獨立工作盒</p></a><a class="it" href="https://www.youtube.com/shorts/gJpcvTNlfOE" target="_blank" rel="noopener" data-g="排序" data-t="Shorts">
-  <span class="tag t-1">Shorts</span><b>How to Teach Numbers to Preschoolers #shorts #earlychildhoodeducation #earlymaths #preschool</b>
-  <small class="src">Intellakids（YouTube）</small><p>一對一點數與數量排序的操作示範</p></a></div></section><section data-sec="精細動作"><h2>精細動作</h2><div class="grid"><a class="it" href="https://www.youtube.com/watch?v=eJzSXjA9xgA" target="_blank" rel="noopener" data-g="精細動作" data-t="影片">
-  <span class="tag t-0">影片</span><b>Teach Toddler How To String Beads</b>
-  <small class="src">The OT Guide（YouTube）</small><p>串珠三步驟拆解，從粗繩大珠開始</p></a><a class="it" href="https://www.youtube.com/watch?v=9ahOwEuWDO4" target="_blank" rel="noopener" data-g="精細動作" data-t="影片">
-  <span class="tag t-0">影片</span><b>Montessori Activities: Threading</b>
-  <small class="src">Montessori Academy（YouTube）</small><p>蒙特梭利穿線：示範慢、步驟清楚</p></a><a class="it" href="https://www.youtube.com/shorts/cAr_74h7y9c" target="_blank" rel="noopener" data-g="精細動作" data-t="Shorts">
-  <span class="tag t-1">Shorts</span><b>pom pick-up activity with tongs &amp; clothespins helps toddlers develop fine motor skills,grip strength</b>
-  <small class="src">Good Day Tots Child care（YouTube）</small><p>用夾子、曬衣夾夾毛球，練握力與手眼協調</p></a><a class="it" href="https://www.youtube.com/watch?v=InQB0-58Tqo" target="_blank" rel="noopener" data-g="精細動作" data-t="影片">
-  <span class="tag t-0">影片</span><b>Kids Fine Motor Activities using Beads, Coins and Letters</b>
-  <small class="src">Integrated Learning Strategies（YouTube）</small><p>珠子、硬幣投放活動，為握筆書寫暖身</p></a><a class="it" href="https://www.youtube.com/shorts/G4ZdCXorWr4" target="_blank" rel="noopener" data-g="精細動作" data-t="Shorts">
-  <span class="tag t-1">Shorts</span><b>How to teach coloring within boundaries in kids #autism #improves #occupationaltherapy #handwriting</b>
-  <small class="src">Understanding Autism（YouTube）</small><p>用邊界提示教著色不出線</p></a><a class="it" href="https://www.youtube.com/watch?v=h8m7aFvWz4I" target="_blank" rel="noopener" data-g="精細動作" data-t="影片">
-  <span class="tag t-0">影片</span><b>Make Task Boxes for Kids at Home (Pediatric Therapy &amp; Special Education Ideas)</b>
-  <small class="src">Dr. Heather, DPT | Pediatric Therapy Essentials（YouTube）</small><p>居家自製任務盒，兼顧手部技巧與獨立</p></a><a class="it" href="https://www.theottoolbox.com/steps-of-scissor-skill-development/" target="_blank" rel="noopener" data-g="精細動作" data-t="圖文">
-  <span class="tag t-2">圖文</span><b>Steps of Scissor Skill Development</b>
-  <small class="src">The OT Toolbox</small><p>剪刀技能發展階段，依階段設計剪貼難度</p></a></div></section><section data-sec="生活自理"><h2>生活自理</h2><div class="grid"><a class="it" href="https://www.youtube.com/watch?v=YM6UnkFYUNM" target="_blank" rel="noopener" data-g="生活自理" data-t="影片">
-  <span class="tag t-0">影片</span><b>Video modelling: How to wash your hands step by step for autism</b>
-  <small class="src">The Garden School（YouTube）</small><p>洗手影片示範：先看完整再分步練習</p></a><a class="it" href="https://www.youtube.com/watch?v=RTm6hs8JDZw" target="_blank" rel="noopener" data-g="生活自理" data-t="影片">
-  <span class="tag t-0">影片</span><b>Brushing Teeth (Voice Instructions) - Penquis ADL Tools</b>
-  <small class="src">Penquis Autism Community Services（YouTube）</small><p>刷牙分步語音指令，可做成影片提示</p></a><a class="it" href="https://www.youtube.com/watch?v=Rf8WNnAPAFY" target="_blank" rel="noopener" data-g="生活自理" data-t="影片">
-  <span class="tag t-0">影片</span><b>How Visuals for Daily Living Skills Help with Getting Dressed</b>
-  <small class="src">Autism360（YouTube）</small><p>穿衣步驟圖卡的設計與使用方式</p></a><a class="it" href="https://www.youtube.com/watch?v=qwnEClU3fOY" target="_blank" rel="noopener" data-g="生活自理" data-t="影片">
-  <span class="tag t-0">影片</span><b>5 Must Have Visual Sequences For Autism (Home &amp; School)</b>
-  <small class="src">Autism Little Learners（YouTube）</small><p>五種必備視覺步驟圖：如廁、洗手、穿衣等</p></a><a class="it" href="https://www.youtube.com/shorts/Tj_xy8MCa9M" target="_blank" rel="noopener" data-g="生活自理" data-t="Shorts">
-  <span class="tag t-1">Shorts</span><b>Visual schedules: each step of a routine, in pictures</b>
-  <small class="src">Special Learning（YouTube）</small><p>把例行活動每一步畫成圖卡排成流程</p></a><a class="it" href="https://www.youtube.com/shorts/QCbzVtlFJ08" target="_blank" rel="noopener" data-g="生活自理" data-t="Shorts">
-  <span class="tag t-1">Shorts</span><b>Increase independence with hygiene task by using a task analysis with your autistic child</b>
-  <small class="src">The Autism Consultant（YouTube）</small><p>用工作分析提升盥洗獨立，找出卡關步驟</p></a><a class="it" href="https://blog.difflearn.com/2024/04/18/using-task-analysis-to-develop-independent-living-skills/" target="_blank" rel="noopener" data-g="生活自理" data-t="圖文">
-  <span class="tag t-2">圖文</span><b>Using Task Analysis to Develop Independent Living Skills</b>
-  <small class="src">Different Roads to Learning Blog</small><p>工作分析與連鎖教學的文字說明與範例</p></a></div></section><section data-sec="結構化教學與視覺提示"><h2>結構化教學與視覺提示</h2><div class="grid"><a class="it" href="https://www.youtube.com/watch?v=vkymZzmg4jw" target="_blank" rel="noopener" data-g="結構化教學與視覺提示" data-t="影片">
-  <span class="tag t-0">影片</span><b>The Teacch Approach</b>
-  <small class="src">CamdenCouncil（YouTube）</small><p>TEACCH概念與教室實景，適合入門</p></a><a class="it" href="https://www.youtube.com/watch?v=uiKGao8ZtK8" target="_blank" rel="noopener" data-g="結構化教學與視覺提示" data-t="影片">
-  <span class="tag t-0">影片</span><b>(3/4) 先看理論解釋 四大結構化原則：空間 時間 工作系統 視覺線索 【小學基礎能力培養系列】</b>
-  <small class="src">天使心給力講堂 Angel Heart Family E-learning Center（YouTube）</small><p>中文講解空間、時間、工作系統、視覺線索</p></a><a class="it" href="https://www.youtube.com/watch?v=MEEr8GmzDcA" target="_blank" rel="noopener" data-g="結構化教學與視覺提示" data-t="影片">
-  <span class="tag t-0">影片</span><b>Left to Right Work System -TEACCH Autism</b>
-  <small class="src">ANDREA NIEFORTH（YouTube）</small><p>左到右工作系統：左邊待做、右邊完成</p></a><a class="it" href="https://www.youtube.com/watch?v=2mKmrl8nsEs" target="_blank" rel="noopener" data-g="結構化教學與視覺提示" data-t="影片">
-  <span class="tag t-0">影片</span><b>TEACCH Task Box Set Up &amp; Demonstration</b>
-  <small class="src">Tyler Wright（YouTube）</small><p>TEACCH任務盒的擺放與示範</p></a><a class="it" href="https://www.youtube.com/shorts/1zsw46Ql9BY" target="_blank" rel="noopener" data-g="結構化教學與視覺提示" data-t="Shorts">
-  <span class="tag t-1">Shorts</span><b>Structured work system with drawer</b>
-  <small class="src">Little Miss Kim&#x27;s Class（YouTube）</small><p>抽屜式工作系統，數字對應抽屜取作業</p></a><a class="it" href="https://www.youtube.com/shorts/ttp_MQR7ytk" target="_blank" rel="noopener" data-g="結構化教學與視覺提示" data-t="Shorts">
-  <span class="tag t-1">Shorts</span><b>Structured Teaching DIY Activity</b>
-  <small class="src">Autism Little Learners（YouTube）</small><p>自製「放進去」任務，適合探索期孩子</p></a><a class="it" href="https://www.autism.org.tw/pagedetail.php?IDno=142" target="_blank" rel="noopener" data-g="結構化教學與視覺提示" data-t="圖文">
-  <span class="tag t-2">圖文</span><b>TEACCH自閉症結構性教學</b>
-  <small class="src">中華民國自閉症總會</small><p>國內自閉症總會整理的結構化教學四要素</p></a><a class="it" href="https://autismclassroomresources.com/visual-schedule-series-first-then/" target="_blank" rel="noopener" data-g="結構化教學與視覺提示" data-t="圖文">
-  <span class="tag t-2">圖文</span><b>First-Then Schedules for Autism (Free Printable)</b>
-  <small class="src">Autism Classroom Resources</small><p>先…再…板用法與免費列印模板</p></a></div></section>
-<p class="empty" id="empty" hidden>沒有符合的項目。</p>
+<section data-sec="配對"><h2><span>🧦</span>配對 <small>一樣的放一起</small></h2><div class="grid"><a class="it" href="https://www.youtube.com/watch?v=NHwluMbxPnM" target="_blank" rel="noopener" data-g="配對" data-t="影片" style="--c:#D7306E">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/NHwluMbxPnM/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🧦 配對</span><b>Back To School Tips: The BEST Leveled Matching Activities for your Classroom</b><small class="src">The Autism Helper（YouTube）</small><p>💡 分級配對：實物→照片→線條圖，逐步加難</p></span></a><a class="it" href="https://www.youtube.com/watch?v=qXMHZw4oblE" target="_blank" rel="noopener" data-g="配對" data-t="影片" style="--c:#D7306E">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/qXMHZw4oblE/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🧦 配對</span><b>Can You Spot the Shadow? Fun Matching Game for Toddlers</b><small class="src">RiddleRaccoon（YouTube）</small><p>💡 影子配對題型，可改成平板點選或紙本連線</p></span></a><a class="it" href="https://www.youtube.com/watch?v=-08fakxgDL4" target="_blank" rel="noopener" data-g="配對" data-t="影片" style="--c:#D7306E">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/-08fakxgDL4/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🧦 配對</span><b>Make Your Own Memory Game</b><small class="src">Janine Halloran（YouTube）</small><p>💡 自製翻牌記憶卡，先從3對開始降低負擔</p></span></a><a class="it" href="https://www.youtube.com/watch?v=9WkwG6uxnBI" target="_blank" rel="noopener" data-g="配對" data-t="影片" style="--c:#D7306E">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/9WkwG6uxnBI/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🧦 配對</span><b>How to teach Object to Picture Matching: ABA example</b><small class="src">Good Behavior Beginnings（YouTube）</small><p>💡 ABA示範實物對圖卡配對的提示與增強流程</p></span></a><a class="it" href="https://www.youtube.com/shorts/qA63Pbb2Dac" target="_blank" rel="noopener" data-g="配對" data-t="Shorts" style="--c:#D7306E">
+  <span class="th sh"><img loading="lazy" src="https://i.ytimg.com/vi/qA63Pbb2Dac/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-1">⚡ Shorts</span></span>
+  <span class="bd"><span class="gl">🧦 配對</span><b>Wooden Color Sorting and Matching Game for Kids | Fine Motor Skills Activity#autism #adhd #preschool</b><small class="src">Neuroplaylab（YouTube）</small><p>💡 木製顏色配對教具，配對兼練手部操作</p></span></a><a class="it" href="https://www.tes.com/en-us/teaching-resource/free-everyday-object-uses-matching-tasks-13491850" target="_blank" rel="noopener" data-g="配對" data-t="圖文" style="--c:#D7306E">
+  <span class="th"><span class="ph" style="--c:#D7306E">🧦<i>Tes</i></span><span class="tag t-2">📄 圖文</span></span>
+  <span class="bd"><span class="gl">🧦 配對</span><b>Free Everyday Object Uses Matching Tasks</b><small class="src">Tes</small><p>💡 「找相關」配對：物品對用途（如牙刷↔刷牙）；下載檔可能需登入</p></span></a><a class="it" href="https://www.youtube.com/watch?v=ChxKd8P3lNQ" target="_blank" rel="noopener" data-g="配對" data-t="影片" style="--c:#D7306E">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/ChxKd8P3lNQ/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🧦 配對</span><b>Teach Matching | Speech Therapy Activity | Kids Games</b><small class="src">Walkie Talkie Speech Therapy Inc.（YouTube）</small><p>💡 邊配對邊命名：配對同時示範詞彙</p></span></a><a class="it" href="https://www.youtube.com/watch?v=T6TBbmkEFEU" target="_blank" rel="noopener" data-g="配對" data-t="影片" style="--c:#D7306E">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/T6TBbmkEFEU/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🧦 配對</span><b>Identical matching (2D-2D)</b><small class="src">ABA Program（YouTube）</small><p>💡 圖卡對圖卡同一配對，從二選一逐步加干擾</p></span></a><a class="it" href="https://www.youtube.com/watch?v=ET_KL9bpw_0" target="_blank" rel="noopener" data-g="配對" data-t="影片" style="--c:#D7306E">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/ET_KL9bpw_0/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🧦 配對</span><b>How to Prep File Folder Activities</b><small class="src">The Autism Helper（YouTube）</small><p>💡 資料夾配對板：護貝＋魔鬼氈做成獨立工作</p></span></a><a class="it" href="https://www.youtube.com/watch?v=1kEN1u09je4" target="_blank" rel="noopener" data-g="配對" data-t="影片" style="--c:#D7306E">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/1kEN1u09je4/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🧦 配對</span><b>File Folder activity for Autism: Shapes and Colors</b><small class="src">Casey Chaffin（YouTube）</small><p>💡 形狀×顏色資料夾配對，適合桌面結構化工作</p></span></a><a class="it" href="https://www.youtube.com/watch?v=uPdeiJ6KkFQ" target="_blank" rel="noopener" data-g="配對" data-t="影片" style="--c:#D7306E">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/uPdeiJ6KkFQ/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🧦 配對</span><b>圖文配對大挑戰｜看圖讀字用身體回答</b><small class="src">鍾孟修 職能治療師（YouTube）</small><p>💡 圖文配對加身體動作回答，提升參與度</p></span></a><a class="it" href="https://www.youtube.com/watch?v=Layyv5Ew064" target="_blank" rel="noopener" data-g="配對" data-t="影片" style="--c:#D7306E">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/Layyv5Ew064/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🧦 配對</span><b>物品配對提示教學</b><small class="src">N1021N（YouTube）</small><p>💡 物品配對的提示層級示範，練習逐步褪除提示</p></span></a><a class="it" href="https://www.youtube.com/watch?v=u5qA-umzCx4" target="_blank" rel="noopener" data-g="配對" data-t="影片" style="--c:#D7306E">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/u5qA-umzCx4/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🧦 配對</span><b>【認知x色彩配對碰】停課不停學 在家玩一玩</b><small class="src">屏東友緣幼兒園（YouTube）</small><p>💡 居家色彩配對：用家中現有物品找同色</p></span></a><a class="it" href="https://www.youtube.com/watch?v=1iHlZzQ7dfA" target="_blank" rel="noopener" data-g="配對" data-t="影片" style="--c:#D7306E">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/1iHlZzQ7dfA/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🧦 配對</span><b>1-2歲幼兒小遊戲 ─ B41顏色形狀配對樂</b><small class="src">明愛學前兒童教育資料參考中心RC（YouTube）</small><p>💡 雙向度配對：同時比對顏色與形狀</p></span></a><a class="it" href="https://www.youtube.com/shorts/ZQLvM6QH3FE" target="_blank" rel="noopener" data-g="配對" data-t="Shorts" style="--c:#D7306E">
+  <span class="th sh"><img loading="lazy" src="https://i.ytimg.com/vi/ZQLvM6QH3FE/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-1">⚡ Shorts</span></span>
+  <span class="bd"><span class="gl">🧦 配對</span><b>How to teach object to object matching to children with autism #shorts</b><small class="src">Autismfamilystory（YouTube）</small><p>💡 實物對實物：最初階的配對起點</p></span></a><a class="it" href="https://www.youtube.com/shorts/3VoIz6emiZc" target="_blank" rel="noopener" data-g="配對" data-t="Shorts" style="--c:#D7306E">
+  <span class="th sh"><img loading="lazy" src="https://i.ytimg.com/vi/3VoIz6emiZc/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-1">⚡ Shorts</span></span>
+  <span class="bd"><span class="gl">🧦 配對</span><b>用生活物品玩超可愛配對遊戲 | 提升觀察力、語言能力、邏輯能力 #幼兒發展 #教育學習 #親子互動</b><small class="src">咕咕玩學屋（YouTube）</small><p>💡 生活物品配對，順勢擴充詞彙與描述</p></span></a><a class="it" href="https://www.youtube.com/shorts/yWRj8GtKRfE" target="_blank" rel="noopener" data-g="配對" data-t="Shorts" style="--c:#D7306E">
+  <span class="th sh"><img loading="lazy" src="https://i.ytimg.com/vi/yWRj8GtKRfE/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-1">⚡ Shorts</span></span>
+  <span class="bd"><span class="gl">🧦 配對</span><b>【職業治療活動】橡筋配對 － 雙翹與職業治療師媽媽</b><small class="src">三翹與職業治療師媽媽（YouTube）</small><p>💡 橡皮筋配對：配對任務結合手指精細動作</p></span></a><a class="it" href="https://stageslearning.com/connect/articles/basic-matching-activities" target="_blank" rel="noopener" data-g="配對" data-t="圖文" style="--c:#D7306E">
+  <span class="th"><span class="ph" style="--c:#D7306E">🧦<i>Stages Learning</i></span><span class="tag t-2">📄 圖文</span></span>
+  <span class="bd"><span class="gl">🧦 配對</span><b>Matching Activities for Autism: Why They Build Language</b><small class="src">Stages Learning</small><p>💡 教學順序：同物配對→3D對2D，連結語言</p></span></a><a class="it" href="https://iamoscarbb.blogspot.com/2017/02/diy.html" target="_blank" rel="noopener" data-g="配對" data-t="圖文" style="--c:#D7306E">
+  <span class="th"><span class="ph" style="--c:#D7306E">🧦<i>奧斯卡報報 Oscar&#x27;s Post（Blogger）</i></span><span class="tag t-2">📄 圖文</span></span>
+  <span class="bd"><span class="gl">🧦 配對</span><b>幼兒學習 | 免費育兒資源DIY教學工具分享-顏色配對篇</b><small class="src">奧斯卡報報 Oscar&#x27;s Post（Blogger）</small><p>💡 護貝＋魔鬼氈顏色配對板，可重複操作</p></span></a><a class="it" href="https://tw.toybrains.com/blog/oscarbb-diy-shape" target="_blank" rel="noopener" data-g="配對" data-t="圖文" style="--c:#D7306E">
+  <span class="th"><span class="ph" style="--c:#D7306E">🧦<i>玩具腦</i></span><span class="tag t-2">📄 圖文</span></span>
+  <span class="bd"><span class="gl">🧦 配對</span><b>自己來做教具 ! 奧斯卡媽媽教你自己做形狀配對的教具!</b><small class="src">玩具腦</small><p>💡 自製觸覺形狀配對板，讓形狀概念具體化</p></span></a></div></section><section data-sec="分類"><h2><span>🧺</span>分類 <small>依顏色、用途分堆</small></h2><div class="grid"><a class="it" href="https://www.youtube.com/watch?v=Xtucc-AyX0k" target="_blank" rel="noopener" data-g="分類" data-t="影片" style="--c:#1773EA">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/Xtucc-AyX0k/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🧺 分類</span><b>Product Preview  - Sorting Nonidentical File Folders</b><small class="src">The Autism Helper（YouTube）</small><p>💡 非完全相同物的分類資料夾，練習概念類化</p></span></a><a class="it" href="https://www.youtube.com/watch?v=I7NnCugwEQg" target="_blank" rel="noopener" data-g="分類" data-t="影片" style="--c:#1773EA">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/I7NnCugwEQg/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🧺 分類</span><b>Product Preview of File Folders to Sort by Habitat, Category, and Temperature</b><small class="src">The Autism Helper（YouTube）</small><p>💡 依棲地、類別、冷熱分類，對應「線索分類」</p></span></a><a class="it" href="https://www.youtube.com/watch?v=vBzFR5TqMEA" target="_blank" rel="noopener" data-g="分類" data-t="影片" style="--c:#1773EA">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/vBzFR5TqMEA/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🧺 分類</span><b>Product Preview  - Advanced Sorting File Folders</b><small class="src">The Autism Helper（YouTube）</small><p>💡 進階分類資料夾，看如何拉高分類難度</p></span></a><a class="it" href="https://www.youtube.com/watch?v=Zg5AAxgf9qg" target="_blank" rel="noopener" data-g="分類" data-t="影片" style="--c:#1773EA">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/Zg5AAxgf9qg/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🧺 分類</span><b>Sort the Same Group Two Different Ways | Preschool and Kindergarten | Kids Academy</b><small class="src">Kids Academy（YouTube）</small><p>💡 同一組物品換兩種規則分類，練彈性思考</p></span></a><a class="it" href="https://www.youtube.com/shorts/JKWX2fOjIhE" target="_blank" rel="noopener" data-g="分類" data-t="Shorts" style="--c:#1773EA">
+  <span class="th sh"><img loading="lazy" src="https://i.ytimg.com/vi/JKWX2fOjIhE/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-1">⚡ Shorts</span></span>
+  <span class="bd"><span class="gl">🧺 分類</span><b>5 EASY AT HOME ACTIVITIES FOR AUTISTIC CHILDREN</b><small class="src">Linden Clinics（YouTube）</small><p>💡 用家中襪子積木按顏色分類，零成本教具</p></span></a><a class="it" href="https://orisonorchards.com/preschool-learning-activities-shapes-colors/" target="_blank" rel="noopener" data-g="分類" data-t="圖文" style="--c:#1773EA">
+  <span class="th"><span class="ph" style="--c:#1773EA">🧺<i>Orison Orchards</i></span><span class="tag t-2">📄 圖文</span></span>
+  <span class="bd"><span class="gl">🧺 分類</span><b>Preschool Learning Activities: Shapes and Colors</b><small class="src">Orison Orchards</small><p>💡 用蛋盒、冰塊盒做顏色形狀分類盤</p></span></a><a class="it" href="https://freekidsworksheets.com/blog/fun-shape-sorting-activities-for-early-learners" target="_blank" rel="noopener" data-g="分類" data-t="圖文" style="--c:#1773EA">
+  <span class="th"><span class="ph" style="--c:#1773EA">🧺<i>Free Kids Worksheets</i></span><span class="tag t-2">📄 圖文</span></span>
+  <span class="bd"><span class="gl">🧺 分類</span><b>Fun Shape Sorting Activities For Early Learners</b><small class="src">Free Kids Worksheets</small><p>💡 形狀分類短時段練習與可列印學習單</p></span></a><a class="it" href="https://www.youtube.com/watch?v=voi09lOSovU" target="_blank" rel="noopener" data-g="分類" data-t="影片" style="--c:#1773EA">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/voi09lOSovU/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🧺 分類</span><b>How to: Teach Categories using ABA</b><small class="src">How to ABA（YouTube）</small><p>💡 ABA教類別：示範後逐步撤除提示</p></span></a><a class="it" href="https://www.youtube.com/watch?v=1LN2Fsp6xgQ" target="_blank" rel="noopener" data-g="分類" data-t="影片" style="--c:#1773EA">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/1LN2Fsp6xgQ/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🧺 分類</span><b>Learning About Categories by Peachie Speechie</b><small class="src">Peachie Speechie（YouTube）</small><p>💡 類別概念講解，可延伸「說出同類」命名</p></span></a><a class="it" href="https://www.youtube.com/watch?v=s-XU5iZwr4c" target="_blank" rel="noopener" data-g="分類" data-t="影片" style="--c:#1773EA">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/s-XU5iZwr4c/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🧺 分類</span><b>Sorting (4/7) | Autism at Home</b><small class="src">Early Autism Project Malaysia（YouTube）</small><p>💡 居家分類教學示範：先從兩類開始</p></span></a><a class="it" href="https://www.youtube.com/watch?v=H0UQpwqFhZk" target="_blank" rel="noopener" data-g="分類" data-t="影片" style="--c:#1773EA">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/H0UQpwqFhZk/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🧺 分類</span><b>LIFE SKILLS AT HOME:  Sorting Laundry</b><small class="src">Therapeutic Links（YouTube）</small><p>💡 功能性分類：洗衣分深淺色、配襪子</p></span></a><a class="it" href="https://www.youtube.com/watch?v=kbZAZfU48dA" target="_blank" rel="noopener" data-g="分類" data-t="影片" style="--c:#1773EA">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/kbZAZfU48dA/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🧺 分類</span><b>Sorting in Preschool (Early Math Collaborative at Erikson)</b><small class="src">eriksonmath（YouTube）</small><p>💡 讓孩子自訂分類規則並說出理由</p></span></a><a class="it" href="https://www.youtube.com/watch?v=qRbnpGD0nVw" target="_blank" rel="noopener" data-g="分類" data-t="影片" style="--c:#1773EA">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/qRbnpGD0nVw/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🧺 分類</span><b>波波玩中學︱顏色分類-百寶箱遊戲︱1-2歲</b><small class="src">波波日記（YouTube）</small><p>💡 百寶箱物品依顏色分類，適合低齡起步</p></span></a><a class="it" href="https://www.youtube.com/watch?v=g8CTmKOjYRg" target="_blank" rel="noopener" data-g="分類" data-t="影片" style="--c:#1773EA">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/g8CTmKOjYRg/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🧺 分類</span><b>114年新北國小特教身障教甄-一年級數學-簡單分類-5</b><small class="src">齊UT（YouTube）</small><p>💡 特教試教示範：分類教學流程與提問</p></span></a><a class="it" href="https://www.youtube.com/watch?v=UPjYX_Y9yxE" target="_blank" rel="noopener" data-g="分類" data-t="影片" style="--c:#1773EA">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/UPjYX_Y9yxE/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🧺 分類</span><b>【親子小遊戲】Fun門別類 Classification game</b><small class="src">香港教育大學.兒童與家庭科學中心 CCFS（YouTube）</small><p>💡 親子分門別類遊戲：生活物品歸類</p></span></a><a class="it" href="https://www.youtube.com/shorts/lnNwHvA4M-U" target="_blank" rel="noopener" data-g="分類" data-t="Shorts" style="--c:#1773EA">
+  <span class="th sh"><img loading="lazy" src="https://i.ytimg.com/vi/lnNwHvA4M-U/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-1">⚡ Shorts</span></span>
+  <span class="bd"><span class="gl">🧺 分類</span><b>Which One Doesn&#x27;t Belong? | Categories Game for Speech</b><small class="src">All Therapy Resources（YouTube）</small><p>💡 找出不同類：反向練習類別推理</p></span></a><a class="it" href="https://www.youtube.com/shorts/4SNh320FimU" target="_blank" rel="noopener" data-g="分類" data-t="Shorts" style="--c:#1773EA">
+  <span class="th sh"><img loading="lazy" src="https://i.ytimg.com/vi/4SNh320FimU/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-1">⚡ Shorts</span></span>
+  <span class="bd"><span class="gl">🧺 分類</span><b>小毛球分類遊戲 ～ 酸酸老師</b><small class="src">伍簣立 Sam Ng kwai lap（YouTube）</small><p>💡 毛球依顏色分類，可加夾子練精細動作</p></span></a><a class="it" href="https://www.youtube.com/shorts/pb7oYswm-5M" target="_blank" rel="noopener" data-g="分類" data-t="Shorts" style="--c:#1773EA">
+  <span class="th sh"><img loading="lazy" src="https://i.ytimg.com/vi/pb7oYswm-5M/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-1">⚡ Shorts</span></span>
+  <span class="bd"><span class="gl">🧺 分類</span><b>夾熊熊分類遊戲-為幼兒生活自理能力打基礎</b><small class="src">童心園（YouTube）</small><p>💡 夾小熊分類：分類結合手部操作</p></span></a><a class="it" href="https://theautismhelper.com/file-folder-activities-for-non-identical-sorting/" target="_blank" rel="noopener" data-g="分類" data-t="圖文" style="--c:#1773EA">
+  <span class="th"><span class="ph" style="--c:#1773EA">🧺<i>The Autism Helper</i></span><span class="tag t-2">📄 圖文</span></span>
+  <span class="bd"><span class="gl">🧺 分類</span><b>File Folder Activities for Non-Identical Sorting</b><small class="src">The Autism Helper</small><p>💡 同類不同樣的分類，練習類化能力</p></span></a><a class="it" href="https://kid-pro.com/cssort" target="_blank" rel="noopener" data-g="分類" data-t="圖文" style="--c:#1773EA">
+  <span class="th"><span class="ph" style="--c:#1773EA">🧺<i>KidPro醫學級兒童發展教育團隊</i></span><span class="tag t-2">📄 圖文</span></span>
+  <span class="bd"><span class="gl">🧺 分類</span><b>【0-5歲顏色形狀、分類概念 何時學?】</b><small class="src">KidPro醫學級兒童發展教育團隊</small><p>💡 依發展年齡安排顏色、形狀、分類目標</p></span></a><a class="it" href="https://tw.toybrains.com/blog/nursevi-mom-color-jar" target="_blank" rel="noopener" data-g="分類" data-t="圖文" style="--c:#1773EA">
+  <span class="th"><span class="ph" style="--c:#1773EA">🧺<i>玩具腦</i></span><span class="tag t-2">📄 圖文</span></span>
+  <span class="bd"><span class="gl">🧺 分類</span><b>顏色分類遊戲！跟著Vi媽做彩色…玩顏色配對（免費下載）</b><small class="src">玩具腦</small><p>💡 顏色分類撕貼書：護貝魔鬼氈可重複玩</p></span></a></div></section><section data-sec="排序"><h2><span>🔢</span>排序 <small>先後順序、大小</small></h2><div class="grid"><a class="it" href="https://www.youtube.com/watch?v=wln8FwJ79BA" target="_blank" rel="noopener" data-g="排序" data-t="影片" style="--c:#FBA705">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/wln8FwJ79BA/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🔢 排序</span><b>Smallest to Biggest | Preschool Size Sorting</b><small class="src">Lil Shiny Star（YouTube）</small><p>💡 由小到大三樣排序，影片中有停頓讓孩子作答</p></span></a><a class="it" href="https://www.youtube.com/watch?v=K53_bepQfXg" target="_blank" rel="noopener" data-g="排序" data-t="影片" style="--c:#FBA705">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/K53_bepQfXg/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🔢 排序</span><b>Sorting by Size</b><small class="src">Teach for Life（YouTube）</small><p>💡 大中小實物比較，先實物再進到圖卡</p></span></a><a class="it" href="https://www.youtube.com/watch?v=Cp3DQ09SDlg" target="_blank" rel="noopener" data-g="排序" data-t="影片" style="--c:#FBA705">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/Cp3DQ09SDlg/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🔢 排序</span><b>Story Sequencing Activities for Kids</b><small class="src">Twinkl Australia（YouTube）</small><p>💡 故事順序卡活動，練首先、接著、最後</p></span></a><a class="it" href="https://www.youtube.com/watch?v=0ndmKPrORLs" target="_blank" rel="noopener" data-g="排序" data-t="影片" style="--c:#FBA705">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/0ndmKPrORLs/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🔢 排序</span><b>How to Teach Sequencing Skills to Children</b><small class="src">Carrie Clark, Speech and Language Kids（YouTube）</small><p>💡 語言治療師講解如何由2步驟教到多步驟順序</p></span></a><a class="it" href="https://www.youtube.com/watch?v=KPq2QjMCtNk" target="_blank" rel="noopener" data-g="排序" data-t="影片" style="--c:#FBA705">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/KPq2QjMCtNk/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🔢 排序</span><b>Brushing Teeth Sequencing Activities for Kindergarten and Speech Therapy</b><small class="src">The Gift of Gab Speech Therapy（YouTube）</small><p>💡 刷牙步驟排序，生活自理結合順序概念</p></span></a><a class="it" href="https://www.youtube.com/watch?v=0H1-LGPYErc" target="_blank" rel="noopener" data-g="排序" data-t="影片" style="--c:#FBA705">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/0H1-LGPYErc/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🔢 排序</span><b>Product Preview - Sequencing File Folder Activities</b><small class="src">The Autism Helper（YouTube）</small><p>💡 順序資料夾作業，可轉成獨立工作盒</p></span></a><a class="it" href="https://www.youtube.com/shorts/gJpcvTNlfOE" target="_blank" rel="noopener" data-g="排序" data-t="Shorts" style="--c:#FBA705">
+  <span class="th sh"><img loading="lazy" src="https://i.ytimg.com/vi/gJpcvTNlfOE/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-1">⚡ Shorts</span></span>
+  <span class="bd"><span class="gl">🔢 排序</span><b>How to Teach Numbers to Preschoolers #shorts #earlychildhoodeducation #earlymaths #preschool</b><small class="src">Intellakids（YouTube）</small><p>💡 一對一點數與數量排序的操作示範</p></span></a><a class="it" href="https://www.youtube.com/watch?v=YAHrIiSYc5c" target="_blank" rel="noopener" data-g="排序" data-t="影片" style="--c:#FBA705">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/YAHrIiSYc5c/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🔢 排序</span><b>Story Sequencing Activities  First Next Last  Special Education &amp; Visual Learners</b><small class="src">Visual LearnersNZ（YouTube）</small><p>💡 First/Next/Last三格板，視覺化排序</p></span></a><a class="it" href="https://www.youtube.com/watch?v=LxC9bgtPfWQ" target="_blank" rel="noopener" data-g="排序" data-t="影片" style="--c:#FBA705">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/LxC9bgtPfWQ/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🔢 排序</span><b>4-Picture Story Sequencing for Kids | Speech &amp; Language Practice | Episode 1</b><small class="src">The Cozy English（YouTube）</small><p>💡 四格圖排序後練習完整句說故事</p></span></a><a class="it" href="https://www.youtube.com/watch?v=4Iz5Gmkz8BQ" target="_blank" rel="noopener" data-g="排序" data-t="影片" style="--c:#FBA705">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/4Iz5Gmkz8BQ/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🔢 排序</span><b>Retelling with Sequence Words: How to Draw an Apple Tree</b><small class="src">WordScientists（YouTube）</small><p>💡 實作後用順序詞重述步驟</p></span></a><a class="it" href="https://www.youtube.com/watch?v=IvAlcLWdmKM" target="_blank" rel="noopener" data-g="排序" data-t="影片" style="--c:#FBA705">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/IvAlcLWdmKM/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🔢 排序</span><b>理特尚LITTLE SUN親子圖卡│SASA姐姐玩圖卡│排圖卡說故事系列</b><small class="src">LITTLE SUN理特尚 親子圖卡（YouTube）</small><p>💡 先排圖卡再串成故事，練敘事</p></span></a><a class="it" href="https://www.youtube.com/watch?v=fHHBjCTm5dg" target="_blank" rel="noopener" data-g="排序" data-t="影片" style="--c:#FBA705">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/fHHBjCTm5dg/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🔢 排序</span><b>理特尚LITTLE SUN親子圖卡│生活連續圖卡 媽媽說故事掃地篇</b><small class="src">LITTLE SUN理特尚 親子圖卡（YouTube）</small><p>💡 生活連續圖卡：家務步驟排序與描述</p></span></a><a class="it" href="https://www.youtube.com/watch?v=aBzh9Dvd4TI" target="_blank" rel="noopener" data-g="排序" data-t="影片" style="--c:#FBA705">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/aBzh9Dvd4TI/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🔢 排序</span><b>特需：連續圖卡說故事2</b><small class="src">503 五年三班（YouTube）</small><p>💡 特需學生連續圖卡說故事課堂示範</p></span></a><a class="it" href="https://www.youtube.com/watch?v=Xpvh37kHdS8" target="_blank" rel="noopener" data-g="排序" data-t="影片" style="--c:#FBA705">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/Xpvh37kHdS8/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🔢 排序</span><b>語言訓練-排序說故事</b><small class="src">奧加教育出版（YouTube）</small><p>💡 排序說故事：用連接詞串起句子</p></span></a><a class="it" href="https://www.youtube.com/watch?v=jLxPO_HTukk" target="_blank" rel="noopener" data-g="排序" data-t="影片" style="--c:#FBA705">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/jLxPO_HTukk/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🔢 排序</span><b>20170420身心障礙教材教法-洗手步驟(搓)</b><small class="src">Leo（YouTube）</small><p>💡 洗手步驟工作分析，逐步教學示範</p></span></a><a class="it" href="https://www.youtube.com/shorts/1uueZa0nwH4" target="_blank" rel="noopener" data-g="排序" data-t="Shorts" style="--c:#FBA705">
+  <span class="th sh"><img loading="lazy" src="https://i.ytimg.com/vi/1uueZa0nwH4/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-1">⚡ Shorts</span></span>
+  <span class="bd"><span class="gl">🔢 排序</span><b>Speech Therapy for Sequencing and Retelling</b><small class="src">Carrie Clark, Speech and Language Kids（YouTube）</small><p>💡 排序後重述：用圖片支持敘事</p></span></a><a class="it" href="https://www.youtube.com/shorts/HP3G1eOMVPg" target="_blank" rel="noopener" data-g="排序" data-t="Shorts" style="--c:#FBA705">
+  <span class="th sh"><img loading="lazy" src="https://i.ytimg.com/vi/HP3G1eOMVPg/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-1">⚡ Shorts</span></span>
+  <span class="bd"><span class="gl">🔢 排序</span><b>#speechtherapy snowman sequencing activity!</b><small class="src">Petite Speech Geek（YouTube）</small><p>💡 堆雪人主題排序，結合季節活動</p></span></a><a class="it" href="https://www.youtube.com/shorts/UrttWENJCb0" target="_blank" rel="noopener" data-g="排序" data-t="Shorts" style="--c:#FBA705">
+  <span class="th sh"><img loading="lazy" src="https://i.ytimg.com/vi/UrttWENJCb0/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-1">⚡ Shorts</span></span>
+  <span class="bd"><span class="gl">🔢 排序</span><b>Taking a Shower Visual Sequence Cards #shorts</b><small class="src">Autism Grown Up（YouTube）</small><p>💡 洗澡步驟圖卡：生活流程排序</p></span></a><a class="it" href="https://theautismhelper.com/1st-2nd-3rd-teaching-sequencing-at-all-levels/" target="_blank" rel="noopener" data-g="排序" data-t="圖文" style="--c:#FBA705">
+  <span class="th"><span class="ph" style="--c:#FBA705">🔢<i>The Autism Helper</i></span><span class="tag t-2">📄 圖文</span></span>
+  <span class="bd"><span class="gl">🔢 排序</span><b>1st, 2nd, 3rd..... {Teaching Sequencing At All Levels}</b><small class="src">The Autism Helper</small><p>💡 3/4/6張分級排序卡，搭配視覺提示</p></span></a><a class="it" href="https://www.stacycrouse.com/post/sequencing-activities-speech-therapy" target="_blank" rel="noopener" data-g="排序" data-t="圖文" style="--c:#FBA705">
+  <span class="th"><span class="ph" style="--c:#FBA705">🔢<i>Stacy Crouse</i></span><span class="tag t-2">📄 圖文</span></span>
+  <span class="bd"><span class="gl">🔢 排序</span><b>Sequencing Activities for Kids in Speech Therapy</b><small class="src">Stacy Crouse</small><p>💡 多元排序活動點子：實作、繪本、遊戲</p></span></a><a class="it" href="https://vocus.cc/article/653c5380fd89780001ea02d2" target="_blank" rel="noopener" data-g="排序" data-t="圖文" style="--c:#FBA705">
+  <span class="th"><span class="ph" style="--c:#FBA705">🔢<i>方格子 vocus（語言治療邱邱老師的沙龍）</i></span><span class="tag t-2">📄 圖文</span></span>
+  <span class="bd"><span class="gl">🔢 排序</span><b>【順序圖卡排序引導】碎碎念~</b><small class="src">方格子 vocus（語言治療邱邱老師的沙龍）</small><p>💡 圖卡排序前先累積生活步驟經驗</p></span></a></div></section><section data-sec="精細動作"><h2><span>✂️</span>精細動作 <small>夾、捏、剪、串</small></h2><div class="grid"><a class="it" href="https://www.youtube.com/watch?v=eJzSXjA9xgA" target="_blank" rel="noopener" data-g="精細動作" data-t="影片" style="--c:#06C755">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/eJzSXjA9xgA/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">✂️ 精細動作</span><b>Teach Toddler How To String Beads</b><small class="src">The OT Guide（YouTube）</small><p>💡 串珠三步驟拆解，從粗繩大珠開始</p></span></a><a class="it" href="https://www.youtube.com/watch?v=9ahOwEuWDO4" target="_blank" rel="noopener" data-g="精細動作" data-t="影片" style="--c:#06C755">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/9ahOwEuWDO4/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">✂️ 精細動作</span><b>Montessori Activities: Threading</b><small class="src">Montessori Academy（YouTube）</small><p>💡 蒙特梭利穿線：示範慢、步驟清楚</p></span></a><a class="it" href="https://www.youtube.com/shorts/cAr_74h7y9c" target="_blank" rel="noopener" data-g="精細動作" data-t="Shorts" style="--c:#06C755">
+  <span class="th sh"><img loading="lazy" src="https://i.ytimg.com/vi/cAr_74h7y9c/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-1">⚡ Shorts</span></span>
+  <span class="bd"><span class="gl">✂️ 精細動作</span><b>pom pick-up activity with tongs &amp; clothespins helps toddlers develop fine motor skills,grip strength</b><small class="src">Good Day Tots Child care（YouTube）</small><p>💡 用夾子、曬衣夾夾毛球，練握力與手眼協調</p></span></a><a class="it" href="https://www.youtube.com/watch?v=InQB0-58Tqo" target="_blank" rel="noopener" data-g="精細動作" data-t="影片" style="--c:#06C755">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/InQB0-58Tqo/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">✂️ 精細動作</span><b>Kids Fine Motor Activities using Beads, Coins and Letters</b><small class="src">Integrated Learning Strategies（YouTube）</small><p>💡 珠子、硬幣投放活動，為握筆書寫暖身</p></span></a><a class="it" href="https://www.youtube.com/shorts/G4ZdCXorWr4" target="_blank" rel="noopener" data-g="精細動作" data-t="Shorts" style="--c:#06C755">
+  <span class="th sh"><img loading="lazy" src="https://i.ytimg.com/vi/G4ZdCXorWr4/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-1">⚡ Shorts</span></span>
+  <span class="bd"><span class="gl">✂️ 精細動作</span><b>How to teach coloring within boundaries in kids #autism #improves #occupationaltherapy #handwriting</b><small class="src">Understanding Autism（YouTube）</small><p>💡 用邊界提示教著色不出線</p></span></a><a class="it" href="https://www.youtube.com/watch?v=h8m7aFvWz4I" target="_blank" rel="noopener" data-g="精細動作" data-t="影片" style="--c:#06C755">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/h8m7aFvWz4I/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">✂️ 精細動作</span><b>Make Task Boxes for Kids at Home (Pediatric Therapy &amp; Special Education Ideas)</b><small class="src">Dr. Heather, DPT | Pediatric Therapy Essentials（YouTube）</small><p>💡 居家自製任務盒，兼顧手部技巧與獨立</p></span></a><a class="it" href="https://www.theottoolbox.com/steps-of-scissor-skill-development/" target="_blank" rel="noopener" data-g="精細動作" data-t="圖文" style="--c:#06C755">
+  <span class="th"><span class="ph" style="--c:#06C755">✂️<i>The OT Toolbox</i></span><span class="tag t-2">📄 圖文</span></span>
+  <span class="bd"><span class="gl">✂️ 精細動作</span><b>Steps of Scissor Skill Development</b><small class="src">The OT Toolbox</small><p>💡 剪刀技能發展階段，依階段設計剪貼難度</p></span></a><a class="it" href="https://www.youtube.com/watch?v=0bd3v0a5xSA" target="_blank" rel="noopener" data-g="精細動作" data-t="影片" style="--c:#06C755">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/0bd3v0a5xSA/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">✂️ 精細動作</span><b>旋轉密碼鎖 - 精細動作活動</b><small class="src">兒童職能治療師 吳宜燁 All for Kids（YouTube）</small><p>💡 回收材料做旋轉密碼鎖，練手指旋轉操作</p></span></a><a class="it" href="https://www.youtube.com/watch?v=jsLnxEzQA6E" target="_blank" rel="noopener" data-g="精細動作" data-t="影片" style="--c:#06C755">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/jsLnxEzQA6E/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">✂️ 精細動作</span><b>讓孩子手指更加穩定有力～大創意想不到的育兒好物!｜【夾子遊戲】適合2-5歲的遊戲｜恬兒職能治療師</b><small class="src">KidPro醫學級兒童發展教育團隊-恬兒職能治療師（YouTube）</small><p>💡 夾子遊戲練指力，可改夾詞卡做命名練習</p></span></a><a class="it" href="https://www.youtube.com/watch?v=GhSI9qflolw" target="_blank" rel="noopener" data-g="精細動作" data-t="影片" style="--c:#06C755">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/GhSI9qflolw/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">✂️ 精細動作</span><b>訓練手部肌肉以及注意力的育兒遊戲｜【骰子遊戲】適合3-4歲的注意力遊戲｜治療師的腦力遊戲室</b><small class="src">KidPro醫學級兒童發展教育團隊-恬兒職能治療師（YouTube）</small><p>💡 骰子遊戲練手部肌力，可加入數量與輪流</p></span></a><a class="it" href="https://www.youtube.com/watch?v=bWuhwQUJ7uI" target="_blank" rel="noopener" data-g="精細動作" data-t="影片" style="--c:#06C755">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/bWuhwQUJ7uI/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">✂️ 精細動作</span><b>【在家練習Ep2】訓練孩子的精細動作能力、在家也能練！兒童治療師教你培養孩子「握筆寫字」能力</b><small class="src">Heho（YouTube）</small><p>💡 握筆前備：手部小遊戲在家練，可分級</p></span></a><a class="it" href="https://www.youtube.com/watch?v=uDyPilZWTh0" target="_blank" rel="noopener" data-g="精細動作" data-t="影片" style="--c:#06C755">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/uDyPilZWTh0/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">✂️ 精細動作</span><b>18 THERAPEUTIC TOYS FOR HAND SKILLS l Occupational Therapy Activities</b><small class="src">OT Closet（YouTube）</small><p>💡 18種療育玩具，挑2-3種做成活動站輪流玩</p></span></a><a class="it" href="https://www.youtube.com/watch?v=lcplGQq3zu8" target="_blank" rel="noopener" data-g="精細動作" data-t="影片" style="--c:#06C755">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/lcplGQq3zu8/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">✂️ 精細動作</span><b>FINE MOTOR Number Game with Paper Clips l Occupational Therapy Remote Learning for kids at home</b><small class="src">OT Closet（YouTube）</small><p>💡 迴紋針夾數字卡：精細動作結合數量概念</p></span></a><a class="it" href="https://www.youtube.com/watch?v=bvRpYXrXsQw" target="_blank" rel="noopener" data-g="精細動作" data-t="影片" style="--c:#06C755">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/bvRpYXrXsQw/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">✂️ 精細動作</span><b>3 Theraputty Activities For Kids | Fine Motor Skills |</b><small class="src">Jess - My OT &amp; Me（YouTube）</small><p>💡 治療黏土3玩法，可藏小詞卡邊找邊命名</p></span></a><a class="it" href="https://www.youtube.com/watch?v=GR1NcB14RXc" target="_blank" rel="noopener" data-g="精細動作" data-t="影片" style="--c:#06C755">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/GR1NcB14RXc/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">✂️ 精細動作</span><b>Fine Motor Freeze Dance | Fine Motor Activities for Kids</b><small class="src">Dr. Heather, DPT | Pediatric Therapy Essentials（YouTube）</small><p>💡 音樂停就做手指動作，加入跟隨指令練習</p></span></a><a class="it" href="https://www.youtube.com/shorts/Xo1JIJy2Zbw" target="_blank" rel="noopener" data-g="精細動作" data-t="Shorts" style="--c:#06C755">
+  <span class="th sh"><img loading="lazy" src="https://i.ytimg.com/vi/Xo1JIJy2Zbw/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-1">⚡ Shorts</span></span>
+  <span class="bd"><span class="gl">✂️ 精細動作</span><b>職能治療｜精細動作訓練 - 挑豆子</b><small class="src">Healing Life with Yvette &amp; Maya（YouTube）</small><p>💡 挑豆子練指尖捏取，可由大顆漸換小顆</p></span></a><a class="it" href="https://www.youtube.com/shorts/GNeVZyTNOxg" target="_blank" rel="noopener" data-g="精細動作" data-t="Shorts" style="--c:#06C755">
+  <span class="th sh"><img loading="lazy" src="https://i.ytimg.com/vi/GNeVZyTNOxg/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-1">⚡ Shorts</span></span>
+  <span class="bd"><span class="gl">✂️ 精細動作</span><b>一支鑷子，讓孩子越玩越聰明 | 強化精細動作技能、手眼協調能力、視覺處理能力 #教育學習 #精細動作 #感覺統合</b><small class="src">咕咕玩學屋（YouTube）</small><p>💡 鑷子夾小物分類，同時練顏色/類別命名</p></span></a><a class="it" href="https://www.youtube.com/shorts/IkJrxsWQNuo" target="_blank" rel="noopener" data-g="精細動作" data-t="Shorts" style="--c:#06C755">
+  <span class="th sh"><img loading="lazy" src="https://i.ytimg.com/vi/IkJrxsWQNuo/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-1">⚡ Shorts</span></span>
+  <span class="bd"><span class="gl">✂️ 精細動作</span><b>Squeeze Water From a Sponge | Fine Motor Skills Activity Occupational Therapy for Kids #shots #viral</b><small class="src">*New Cherry Blossoms therapy centre*（YouTube）</small><p>💡 海綿擠水搬運，強化手掌力量又好玩</p></span></a><a class="it" href="https://e-carebaby.com/health_education-75-404/" target="_blank" rel="noopener" data-g="精細動作" data-t="圖文" style="--c:#06C755">
+  <span class="th"><span class="ph" style="--c:#06C755">✂️<i>安兒康小兒專科診所</i></span><span class="tag t-2">📄 圖文</span></span>
+  <span class="bd"><span class="gl">✂️ 精細動作</span><b>適合3~4歲孩子的精細動作任務</b><small class="src">安兒康小兒專科診所</small><p>💡 依年齡列精細任務表，可直接選活動當目標</p></span></a><a class="it" href="https://wu681012.pixnet.net/blog/posts/11405481871" target="_blank" rel="noopener" data-g="精細動作" data-t="圖文" style="--c:#06C755">
+  <span class="th"><span class="ph" style="--c:#06C755">✂️<i>雙寶&amp;治療師阿木育兒戰（痞客邦）</i></span><span class="tag t-2">📄 圖文</span></span>
+  <span class="bd"><span class="gl">✂️ 精細動作</span><b>【居家遊戲】讓1-10歲孩子在家能玩.很.久的「精細動作美勞遊戲」~職能治療師教你簡單玩~</b><small class="src">雙寶&amp;治療師阿木育兒戰（痞客邦）</small><p>💡 居家美勞：剪、貼、撕、捏，材料易取得</p></span></a><a class="it" href="https://grow.heho.com.tw/archives/4709" target="_blank" rel="noopener" data-g="精細動作" data-t="圖文" style="--c:#06C755">
+  <span class="th"><span class="ph" style="--c:#06C755">✂️<i>Heho親子</i></span><span class="tag t-2">📄 圖文</span></span>
+  <span class="bd"><span class="gl">✂️ 精細動作</span><b>訓練孩子的精細動作、在家也能練！兒童治療師教你培養孩子的「握筆寫字」能力</b><small class="src">Heho親子</small><p>💡 握筆能力分項拆解，對照設計前備活動</p></span></a></div></section><section data-sec="生活自理"><h2><span>🪥</span>生活自理 <small>洗手、穿衣、刷牙</small></h2><div class="grid"><a class="it" href="https://www.youtube.com/watch?v=YM6UnkFYUNM" target="_blank" rel="noopener" data-g="生活自理" data-t="影片" style="--c:#47B2E4">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/YM6UnkFYUNM/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🪥 生活自理</span><b>Video modelling: How to wash your hands step by step for autism</b><small class="src">The Garden School（YouTube）</small><p>💡 洗手影片示範：先看完整再分步練習</p></span></a><a class="it" href="https://www.youtube.com/watch?v=RTm6hs8JDZw" target="_blank" rel="noopener" data-g="生活自理" data-t="影片" style="--c:#47B2E4">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/RTm6hs8JDZw/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🪥 生活自理</span><b>Brushing Teeth (Voice Instructions) - Penquis ADL Tools</b><small class="src">Penquis Autism Community Services（YouTube）</small><p>💡 刷牙分步語音指令，可做成影片提示</p></span></a><a class="it" href="https://www.youtube.com/watch?v=Rf8WNnAPAFY" target="_blank" rel="noopener" data-g="生活自理" data-t="影片" style="--c:#47B2E4">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/Rf8WNnAPAFY/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🪥 生活自理</span><b>How Visuals for Daily Living Skills Help with Getting Dressed</b><small class="src">Autism360（YouTube）</small><p>💡 穿衣步驟圖卡的設計與使用方式</p></span></a><a class="it" href="https://www.youtube.com/watch?v=qwnEClU3fOY" target="_blank" rel="noopener" data-g="生活自理" data-t="影片" style="--c:#47B2E4">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/qwnEClU3fOY/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🪥 生活自理</span><b>5 Must Have Visual Sequences For Autism (Home &amp; School)</b><small class="src">Autism Little Learners（YouTube）</small><p>💡 五種必備視覺步驟圖：如廁、洗手、穿衣等</p></span></a><a class="it" href="https://www.youtube.com/shorts/Tj_xy8MCa9M" target="_blank" rel="noopener" data-g="生活自理" data-t="Shorts" style="--c:#47B2E4">
+  <span class="th sh"><img loading="lazy" src="https://i.ytimg.com/vi/Tj_xy8MCa9M/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-1">⚡ Shorts</span></span>
+  <span class="bd"><span class="gl">🪥 生活自理</span><b>Visual schedules: each step of a routine, in pictures</b><small class="src">Special Learning（YouTube）</small><p>💡 把例行活動每一步畫成圖卡排成流程</p></span></a><a class="it" href="https://www.youtube.com/shorts/QCbzVtlFJ08" target="_blank" rel="noopener" data-g="生活自理" data-t="Shorts" style="--c:#47B2E4">
+  <span class="th sh"><img loading="lazy" src="https://i.ytimg.com/vi/QCbzVtlFJ08/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-1">⚡ Shorts</span></span>
+  <span class="bd"><span class="gl">🪥 生活自理</span><b>Increase independence with hygiene task by using a task analysis with your autistic child</b><small class="src">The Autism Consultant（YouTube）</small><p>💡 用工作分析提升盥洗獨立，找出卡關步驟</p></span></a><a class="it" href="https://blog.difflearn.com/2024/04/18/using-task-analysis-to-develop-independent-living-skills/" target="_blank" rel="noopener" data-g="生活自理" data-t="圖文" style="--c:#47B2E4">
+  <span class="th"><span class="ph" style="--c:#47B2E4">🪥<i>Different Roads to Learning Blog</i></span><span class="tag t-2">📄 圖文</span></span>
+  <span class="bd"><span class="gl">🪥 生活自理</span><b>Using Task Analysis to Develop Independent Living Skills</b><small class="src">Different Roads to Learning Blog</small><p>💡 工作分析與連鎖教學的文字說明與範例</p></span></a><a class="it" href="https://www.youtube.com/watch?v=VK1VGu83U44" target="_blank" rel="noopener" data-g="生活自理" data-t="影片" style="--c:#47B2E4">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/VK1VGu83U44/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🪥 生活自理</span><b>如何教導孩子正確洗手步驟？｜洗手步驟｜家長說明版｜戴老吃的特教任意門</b><small class="src">戴老吃的特教任意門（YouTube）</small><p>💡 洗手步驟家長版，搭配孩子練習版影片用</p></span></a><a class="it" href="https://www.youtube.com/watch?v=9az3Hd47ZNo" target="_blank" rel="noopener" data-g="生活自理" data-t="影片" style="--c:#47B2E4">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/9az3Hd47ZNo/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🪥 生活自理</span><b>綁鞋帶 怎麼教｜治療師的腦力實驗室｜恬兒職能治療師</b><small class="src">KidPro醫學級兒童發展教育團隊-恬兒職能治療師（YouTube）</small><p>💡 綁鞋帶分段教：先練打結再練圈圈</p></span></a><a class="it" href="https://www.youtube.com/watch?v=oms8swsBDlA" target="_blank" rel="noopener" data-g="生活自理" data-t="影片" style="--c:#47B2E4">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/oms8swsBDlA/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🪥 生活自理</span><b>【孩子的生活自理好棒棒系列第一集】三招讓孩子學會用湯匙，職能治療師象象老師來聊聊囉!</b><small class="src">治療師來聊聊Let’s talk about Life（YouTube）</small><p>💡 三招學用湯匙，可拆成用餐步驟逐步教</p></span></a><a class="it" href="https://www.youtube.com/watch?v=Kz11klXfvcE" target="_blank" rel="noopener" data-g="生活自理" data-t="影片" style="--c:#47B2E4">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/Kz11klXfvcE/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🪥 生活自理</span><b>(4/5)重度障礙孩子也能大聲說「我可以」!! 這樣教孩子穿脫襪子【團體生活能力訓練1-加強孩子的生活自理能力】</b><small class="src">天使心給力講堂 Angel Heart Family E-learning Center（YouTube）</small><p>💡 穿脫襪子分步教，可用倒序連鎖逐步放手</p></span></a><a class="it" href="https://www.youtube.com/watch?v=0i-_QpakDHA" target="_blank" rel="noopener" data-g="生活自理" data-t="影片" style="--c:#47B2E4">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/0i-_QpakDHA/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🪥 生活自理</span><b>03 密集式獨立如廁訓練</b><small class="src">Autism Partnership Hong Kong（YouTube）</small><p>💡 密集式如廁訓練流程，搭配增強與紀錄</p></span></a><a class="it" href="https://www.youtube.com/watch?v=Guf-xjo1pJM" target="_blank" rel="noopener" data-g="生活自理" data-t="影片" style="--c:#47B2E4">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/Guf-xjo1pJM/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🪥 生活自理</span><b>拒絕看牙、刷牙崩潰？自閉症口腔照護與減敏練習指南，幫自閉症建立看牙SOP！</b><small class="src">栩悅牙醫（YouTube）</small><p>💡 刷牙減敏循序練習，建立固定口腔照護流程</p></span></a><a class="it" href="https://www.youtube.com/watch?v=HaOgT9QPv2Y" target="_blank" rel="noopener" data-g="生活自理" data-t="影片" style="--c:#47B2E4">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/HaOgT9QPv2Y/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🪥 生活自理</span><b>Daily Living Skills: Teaching Children with Autism How to Wash Hands (1/8) | Autism at Home</b><small class="src">Early Autism Project Malaysia（YouTube）</small><p>💡 洗手工作分析示範，可製成步驟圖卡</p></span></a><a class="it" href="https://www.youtube.com/watch?v=BNjqaJfkjrA" target="_blank" rel="noopener" data-g="生活自理" data-t="影片" style="--c:#47B2E4">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/BNjqaJfkjrA/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🪥 生活自理</span><b>Techniques to Teach your Toddler How to get Dressed!</b><small class="src">The OT Guide（YouTube）</small><p>💡 穿脫上衣褲子技巧，可做成步驟圖卡</p></span></a><a class="it" href="https://www.youtube.com/shorts/HVTCI-zzyPQ" target="_blank" rel="noopener" data-g="生活自理" data-t="Shorts" style="--c:#47B2E4">
+  <span class="th sh"><img loading="lazy" src="https://i.ytimg.com/vi/HVTCI-zzyPQ/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-1">⚡ Shorts</span></span>
+  <span class="bd"><span class="gl">🪥 生活自理</span><b>OT Zipper Practice | Independent Dressing | #shorts #AanchalOTHub #otstudent</b><small class="src">Aanchal OT Hub（YouTube）</small><p>💡 拉鍊練習板：先大拉鍊再換外套上實作</p></span></a><a class="it" href="https://www.youtube.com/shorts/AD-C7CmdY6A" target="_blank" rel="noopener" data-g="生活自理" data-t="Shorts" style="--c:#47B2E4">
+  <span class="th sh"><img loading="lazy" src="https://i.ytimg.com/vi/AD-C7CmdY6A/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-1">⚡ Shorts</span></span>
+  <span class="bd"><span class="gl">🪥 生活自理</span><b>👕 Pre-Dressing Skills Activity | Overhead Ring Placement | Occupational Therapy for Kids #Shorts</b><small class="src">Gyanti Child Development Center（YouTube）</small><p>💡 套圈過頭練穿套頭衣的前備動作</p></span></a><a class="it" href="https://www.youtube.com/shorts/iAbL7HBezls" target="_blank" rel="noopener" data-g="生活自理" data-t="Shorts" style="--c:#47B2E4">
+  <span class="th sh"><img loading="lazy" src="https://i.ytimg.com/vi/iAbL7HBezls/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-1">⚡ Shorts</span></span>
+  <span class="bd"><span class="gl">🪥 生活自理</span><b>100種親子小遊戲｜EP25 掃地小幫手_孩子不會掃地？姵儀老師 3 步驟教學，讓孩子 1 分半學會居家自理      #親子小遊戲 #生活自理能力 #蒙特梭利 #家事教學 #幼兒手眼協調 #生活教育</b><small class="src">姵儀老師 | 鏡像關係學（YouTube）</small><p>💡 掃地三步驟教學，家事也能做工作分析</p></span></a><a class="it" href="https://montessorilifeda.com/2021/07/15/follow-xiao-ai-to-learn-to-take-care-of-yourself-dressing/" target="_blank" rel="noopener" data-g="生活自理" data-t="圖文" style="--c:#47B2E4">
+  <span class="th"><span class="ph" style="--c:#47B2E4">🪥<i>小艾的育兒日誌｜Montessori Life</i></span><span class="tag t-2">📄 圖文</span></span>
+  <span class="bd"><span class="gl">🪥 生活自理</span><b>跟著小艾學自理-穿衣服篇</b><small class="src">小艾的育兒日誌｜Montessori Life</small><p>💡 穿衣口訣＋分解照片，可改成步驟圖卡</p></span></a><a class="it" href="https://sites.google.com/view/theotclassroom/self-care/dressing-skills" target="_blank" rel="noopener" data-g="生活自理" data-t="圖文" style="--c:#47B2E4">
+  <span class="th"><span class="ph" style="--c:#47B2E4">🪥<i>The OT Classroom</i></span><span class="tag t-2">📄 圖文</span></span>
+  <span class="bd"><span class="gl">🪥 生活自理</span><b>Dressing Skills</b><small class="src">The OT Classroom</small><p>💡 免費穿衣步驟條，可貼在置物櫃當提示</p></span></a><a class="it" href="https://www.yourkidsot.com/blog/archives/01-2015" target="_blank" rel="noopener" data-g="生活自理" data-t="圖文" style="--c:#47B2E4">
+  <span class="th"><span class="ph" style="--c:#47B2E4">🪥<i>Your Kids OT</i></span><span class="tag t-2">📄 圖文</span></span>
+  <span class="bd"><span class="gl">🪥 生活自理</span><b>Shoe Tying techniques from Therapy Fun Zone</b><small class="src">Your Kids OT</small><p>💡 綁鞋帶兩種方法比較，挑適合孩子的版本</p></span></a></div></section><section data-sec="結構化教學與視覺提示"><h2><span>🗓️</span>結構化教學與視覺提示 <small>作息表、工作系統</small></h2><div class="grid"><a class="it" href="https://www.youtube.com/watch?v=vkymZzmg4jw" target="_blank" rel="noopener" data-g="結構化教學與視覺提示" data-t="影片" style="--c:#8B5CF6">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/vkymZzmg4jw/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🗓️ 結構化教學與視覺提示</span><b>The Teacch Approach</b><small class="src">CamdenCouncil（YouTube）</small><p>💡 TEACCH概念與教室實景，適合入門</p></span></a><a class="it" href="https://www.youtube.com/watch?v=uiKGao8ZtK8" target="_blank" rel="noopener" data-g="結構化教學與視覺提示" data-t="影片" style="--c:#8B5CF6">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/uiKGao8ZtK8/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🗓️ 結構化教學與視覺提示</span><b>(3/4) 先看理論解釋 四大結構化原則：空間 時間 工作系統 視覺線索 【小學基礎能力培養系列】</b><small class="src">天使心給力講堂 Angel Heart Family E-learning Center（YouTube）</small><p>💡 中文講解空間、時間、工作系統、視覺線索</p></span></a><a class="it" href="https://www.youtube.com/watch?v=MEEr8GmzDcA" target="_blank" rel="noopener" data-g="結構化教學與視覺提示" data-t="影片" style="--c:#8B5CF6">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/MEEr8GmzDcA/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🗓️ 結構化教學與視覺提示</span><b>Left to Right Work System -TEACCH Autism</b><small class="src">ANDREA NIEFORTH（YouTube）</small><p>💡 左到右工作系統：左邊待做、右邊完成</p></span></a><a class="it" href="https://www.youtube.com/watch?v=2mKmrl8nsEs" target="_blank" rel="noopener" data-g="結構化教學與視覺提示" data-t="影片" style="--c:#8B5CF6">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/2mKmrl8nsEs/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🗓️ 結構化教學與視覺提示</span><b>TEACCH Task Box Set Up &amp; Demonstration</b><small class="src">Tyler Wright（YouTube）</small><p>💡 TEACCH任務盒的擺放與示範</p></span></a><a class="it" href="https://www.youtube.com/shorts/1zsw46Ql9BY" target="_blank" rel="noopener" data-g="結構化教學與視覺提示" data-t="Shorts" style="--c:#8B5CF6">
+  <span class="th sh"><img loading="lazy" src="https://i.ytimg.com/vi/1zsw46Ql9BY/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-1">⚡ Shorts</span></span>
+  <span class="bd"><span class="gl">🗓️ 結構化教學與視覺提示</span><b>Structured work system with drawer</b><small class="src">Little Miss Kim&#x27;s Class（YouTube）</small><p>💡 抽屜式工作系統，數字對應抽屜取作業</p></span></a><a class="it" href="https://www.youtube.com/shorts/ttp_MQR7ytk" target="_blank" rel="noopener" data-g="結構化教學與視覺提示" data-t="Shorts" style="--c:#8B5CF6">
+  <span class="th sh"><img loading="lazy" src="https://i.ytimg.com/vi/ttp_MQR7ytk/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-1">⚡ Shorts</span></span>
+  <span class="bd"><span class="gl">🗓️ 結構化教學與視覺提示</span><b>Structured Teaching DIY Activity</b><small class="src">Autism Little Learners（YouTube）</small><p>💡 自製「放進去」任務，適合探索期孩子</p></span></a><a class="it" href="https://www.autism.org.tw/pagedetail.php?IDno=142" target="_blank" rel="noopener" data-g="結構化教學與視覺提示" data-t="圖文" style="--c:#8B5CF6">
+  <span class="th"><span class="ph" style="--c:#8B5CF6">🗓️<i>中華民國自閉症總會</i></span><span class="tag t-2">📄 圖文</span></span>
+  <span class="bd"><span class="gl">🗓️ 結構化教學與視覺提示</span><b>TEACCH自閉症結構性教學</b><small class="src">中華民國自閉症總會</small><p>💡 國內自閉症總會整理的結構化教學四要素</p></span></a><a class="it" href="https://autismclassroomresources.com/visual-schedule-series-first-then/" target="_blank" rel="noopener" data-g="結構化教學與視覺提示" data-t="圖文" style="--c:#8B5CF6">
+  <span class="th"><span class="ph" style="--c:#8B5CF6">🗓️<i>Autism Classroom Resources</i></span><span class="tag t-2">📄 圖文</span></span>
+  <span class="bd"><span class="gl">🗓️ 結構化教學與視覺提示</span><b>First-Then Schedules for Autism (Free Printable)</b><small class="src">Autism Classroom Resources</small><p>💡 先…再…板用法與免費列印模板</p></span></a><a class="it" href="https://www.youtube.com/watch?v=uTIPe9vHz_0" target="_blank" rel="noopener" data-g="結構化教學與視覺提示" data-t="影片" style="--c:#8B5CF6">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/uTIPe9vHz_0/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🗓️ 結構化教學與視覺提示</span><b>1 結構化教學法介紹</b><small class="src">學而&amp;學兒&amp;Share（YouTube）</small><p>💡 結構化教學概論，設計活動前先檢核四要素</p></span></a><a class="it" href="https://www.youtube.com/watch?v=U5xWDeq3qyQ" target="_blank" rel="noopener" data-g="結構化教學與視覺提示" data-t="影片" style="--c:#8B5CF6">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/U5xWDeq3qyQ/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🗓️ 結構化教學與視覺提示</span><b>2 結構化教學介紹 視覺化</b><small class="src">學而&amp;學兒&amp;Share（YouTube）</small><p>💡 視覺化原則：檢核教材是否一看就懂</p></span></a><a class="it" href="https://www.youtube.com/watch?v=wVGXqK1Izxc" target="_blank" rel="noopener" data-g="結構化教學與視覺提示" data-t="影片" style="--c:#8B5CF6">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/wVGXqK1Izxc/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🗓️ 結構化教學與視覺提示</span><b>「視覺提示」的5個主要的工具和6個常用的情況 Unlocking Autism: 5 Essential Visual Support Tools and Techniques | Sally Yim</b><small class="src">【不閉翳親子教養 | Autism &amp; Parenting】（YouTube）</small><p>💡 5種視覺提示工具，依情境選用</p></span></a><a class="it" href="https://www.youtube.com/watch?v=iUgcDgmSwiQ" target="_blank" rel="noopener" data-g="結構化教學與視覺提示" data-t="影片" style="--c:#8B5CF6">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/iUgcDgmSwiQ/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🗓️ 結構化教學與視覺提示</span><b>視覺溝通策略再升級！迷你時間表之應用！</b><small class="src">羊先生心理日常（YouTube）</small><p>💡 迷你時間表：把一節活動拆成小步驟圖卡</p></span></a><a class="it" href="https://www.youtube.com/watch?v=_sHVYMjfeS0" target="_blank" rel="noopener" data-g="結構化教學與視覺提示" data-t="影片" style="--c:#8B5CF6">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/_sHVYMjfeS0/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🗓️ 結構化教學與視覺提示</span><b>TEACCH Schedule or Work System? Break it down Youtube</b><small class="src">UNC TEACCH Autism Program（YouTube）</small><p>💡 分清作息表(去哪)與工作系統(做什麼)</p></span></a><a class="it" href="https://www.youtube.com/watch?v=NYciuct0Xy8" target="_blank" rel="noopener" data-g="結構化教學與視覺提示" data-t="影片" style="--c:#8B5CF6">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/NYciuct0Xy8/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🗓️ 結構化教學與視覺提示</span><b>Task Boxes and The TEACCH Method for Students w/Autism</b><small class="src">The OT Guide（YouTube）</small><p>💡 工作盒：一盒一任務，獨立完成再換下一盒</p></span></a><a class="it" href="https://www.youtube.com/watch?v=E26taIXybjM" target="_blank" rel="noopener" data-g="結構化教學與視覺提示" data-t="影片" style="--c:#8B5CF6">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/E26taIXybjM/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🗓️ 結構化教學與視覺提示</span><b>First-Then Boards for Children with Autism Spectrum Disorder</b><small class="src">ATN/AIR-P Network（YouTube）</small><p>💡 先…再…板：先做目標活動再換喜歡的</p></span></a><a class="it" href="https://www.youtube.com/watch?v=LbpaGtqQVW4" target="_blank" rel="noopener" data-g="結構化教學與視覺提示" data-t="影片" style="--c:#8B5CF6">
+  <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/LbpaGtqQVW4/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-0">▶ 影片</span></span>
+  <span class="bd"><span class="gl">🗓️ 結構化教學與視覺提示</span><b>How to Make Social Stories for Children with Autism - Teaching Materials (3/5) | Autism at Home</b><small class="src">Early Autism Project Malaysia（YouTube）</small><p>💡 自製社會性故事教材，配照片寫成短句</p></span></a><a class="it" href="https://www.youtube.com/shorts/qwPr-08hIms" target="_blank" rel="noopener" data-g="結構化教學與視覺提示" data-t="Shorts" style="--c:#8B5CF6">
+  <span class="th sh"><img loading="lazy" src="https://i.ytimg.com/vi/qwPr-08hIms/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-1">⚡ Shorts</span></span>
+  <span class="bd"><span class="gl">🗓️ 結構化教學與視覺提示</span><b>How to start a visual schedule in 3 steps #shorts</b><small class="src">My Autism Miracles School（YouTube）</small><p>💡 三步驟開始用作息表，從2張圖卡起步</p></span></a><a class="it" href="https://www.youtube.com/shorts/eCxJKn2mRzI" target="_blank" rel="noopener" data-g="結構化教學與視覺提示" data-t="Shorts" style="--c:#8B5CF6">
+  <span class="th sh"><img loading="lazy" src="https://i.ytimg.com/vi/eCxJKn2mRzI/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-1">⚡ Shorts</span></span>
+  <span class="bd"><span class="gl">🗓️ 結構化教學與視覺提示</span><b>Inside My Autism Classroom: Task Box Setup</b><small class="src">Borderless and Boundless With Sonja（YouTube）</small><p>💡 工作盒收納與編號，方便輪替與分級</p></span></a><a class="it" href="https://www.youtube.com/shorts/N7yqib8vDxE" target="_blank" rel="noopener" data-g="結構化教學與視覺提示" data-t="Shorts" style="--c:#8B5CF6">
+  <span class="th sh"><img loading="lazy" src="https://i.ytimg.com/vi/N7yqib8vDxE/mqdefault.jpg" alt=""><span class="play">▶</span><span class="tag t-1">⚡ Shorts</span></span>
+  <span class="bd"><span class="gl">🗓️ 結構化教學與視覺提示</span><b>How to Help Your Child Get Tasks Done: Try a First-Then Board | Autism &amp; ADHD #Shorts</b><small class="src">Neurodivergent Parenting Nest（YouTube）</small><p>💡 先後板用在不喜歡的任務，減少拖延</p></span></a><a class="it" href="https://senmilyhk.com/%E3%80%8A%E7%A4%BE%E4%BA%A4%E6%95%85%E4%BA%8B-%E7%B7%A8%E5%AF%AB%E6%AD%A5%E9%A9%9F%E7%AF%87%E3%80%8B/" target="_blank" rel="noopener" data-g="結構化教學與視覺提示" data-t="圖文" style="--c:#8B5CF6">
+  <span class="th"><span class="ph" style="--c:#8B5CF6">🗓️<i>童SEN同戲</i></span><span class="tag t-2">📄 圖文</span></span>
+  <span class="bd"><span class="gl">🗓️ 結構化教學與視覺提示</span><b>《社交故事- 編寫步驟篇》</b><small class="src">童SEN同戲</small><p>💡 圖解社交故事編寫步驟，照句型套用</p></span></a><a class="it" href="https://www.autismstarparents.com/%E8%87%AA%E9%96%89%E7%97%87%E6%95%99%E5%AE%A4%E8%A1%8C%E4%B8%BA%E7%AD%96%E7%95%A5/" target="_blank" rel="noopener" data-g="結構化教學與視覺提示" data-t="圖文" style="--c:#8B5CF6">
+  <span class="th"><span class="ph" style="--c:#8B5CF6">🗓️<i>星星父母</i></span><span class="tag t-2">📄 圖文</span></span>
+  <span class="bd"><span class="gl">🗓️ 結構化教學與視覺提示</span><b>自閉症教室行为策略</b><small class="src">星星父母</small><p>💡 教室視覺策略清單，挑一兩項融入活動</p></span></a><a class="it" href="https://theautismhelper.com/work-task-organization-and-data/" target="_blank" rel="noopener" data-g="結構化教學與視覺提示" data-t="圖文" style="--c:#8B5CF6">
+  <span class="th"><span class="ph" style="--c:#8B5CF6">🗓️<i>The Autism Helper</i></span><span class="tag t-2">📄 圖文</span></span>
+  <span class="bd"><span class="gl">🗓️ 結構化教學與視覺提示</span><b>Work Task Organization and Data</b><small class="src">The Autism Helper</small><p>💡 工作任務分色編號＋紀錄表，方便追蹤</p></span></a></div></section>
+<p class="empty" id="empty" hidden>沒有符合的項目，換一張圖卡或清除篩選試試看。</p>
 </main>
-<footer>42 筆　｜　<a href="https://mattsue1003.github.io/slp-activity-app/">回到簡報</a></footer>
+<footer>126 筆　｜　<a href="https://mattsue1003.github.io/slp-activity-app/">回到簡報</a></footer>
 <script>
-let g='',t='';const q=document.getElementById('q');
+let g='',t='';const q=document.getElementById('q'),now=document.getElementById('now'),reset=document.getElementById('reset');
 function apply(){const s=q.value.trim().toLowerCase();let n=0;
  document.querySelectorAll('.it').forEach(a=>{const ok=(!g||a.dataset.g===g)&&(!t||a.dataset.t===t)&&(!s||a.textContent.toLowerCase().includes(s));a.hidden=!ok;if(ok)n++});
  document.querySelectorAll('section').forEach(sec=>sec.hidden=![...sec.querySelectorAll('.it')].some(a=>!a.hidden));
- document.getElementById('empty').hidden=n>0}
-document.getElementById('bar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if('g' in b.dataset){g=b.dataset.g;document.querySelectorAll('[data-g]').forEach(x=>x.tagName==='BUTTON'&&x.classList.toggle('on',x===b))}
- else{t=t===b.dataset.t?'':b.dataset.t;document.querySelectorAll('button[data-t]').forEach(x=>x.classList.toggle('on',x.dataset.t===t))} apply()});
-q.oninput=apply;
+ document.getElementById('empty').hidden=n>0;
+ now.textContent=[g||'全部類別',t,s&&'「'+s+'」'].filter(Boolean).join(' · ')+'：'+n+' 筆';
+ reset.hidden=!(g||t||s)}
+document.getElementById('groups').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ g=b.dataset.g;document.querySelectorAll('.gc').forEach(x=>x.classList.toggle('on',x===b));apply();
+ document.querySelector('.bar').scrollIntoView({behavior:'smooth'})});
+document.getElementById('types').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ t=t===b.dataset.t?'':b.dataset.t;document.querySelectorAll('.tc').forEach(x=>x.classList.toggle('on',x.dataset.t===t));apply()});
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;q.value=q.value===b.textContent?'':b.textContent;apply()});
+reset.onclick=()=>{g='';t='';q.value='';document.querySelectorAll('.gc').forEach((x,i)=>x.classList.toggle('on',i===0));document.querySelectorAll('.tc').forEach(x=>x.classList.remove('on'));apply()};
+q.oninput=apply;apply();
 </script></body></html>
