@@ -24,14 +24,14 @@ tail = tail.rstrip() + """
 })();
 /* 點一下放大：文字方塊、表格、圖片在原地放大到整頁，再點一下或按 Esc 縮回 */
 (function(){
-  var SEL='.box,.note,.prompt,table,.gal>*,.vs>*,.five>*,.dev>*,.stair>*,.kp,figure,img', cur=null, undo=[];
+  var SEL='.box,.note,.prompt,table,.gal>*,.vs>*,.five>*,.dev>*,.stair>*,.kp,figure,img,ol.ol>li,.learn>*,.cover-main .meta>div,.end-zoom', cur=null, undo=[];
   function ok(el){ return el && !el.closest('a,button,input,textarea,select,label,iframe,.embed aside .qrbtn,nav,header') && !el.matches('img.q'); }
   function close(){ if(!cur) return; cur.classList.remove('zoomed'); cur.style.transform=''; undo.forEach(function(u){u[0].style.overflow=u[1]; u[0].style.zIndex=u[2];}); undo=[]; cur=null; }
   function open(el){
     var sl=el.closest('section.slide'); if(!sl) return;
-    var R=sl.getBoundingClientRect(), E=el.getBoundingClientRect();
+    el.classList.add('zoomed'); var R=sl.getBoundingClientRect(), E=el.getBoundingClientRect();
     var x0=Math.max(R.left,0), y0=Math.max(R.top,0), x1=Math.min(R.right,innerWidth), y1=Math.min(R.bottom,innerHeight);
-    var k=Math.min((x1-x0)*0.94/E.width,(y1-y0)*0.92/E.height,3.4); if(k<1.08) return;
+    var k=Math.min((x1-x0)*0.94/E.width,(y1-y0)*0.92/E.height,3.4); if(k<1.08){ el.classList.remove('zoomed'); return; }
     var st=document.querySelector('.stage')||sl, S=st.offsetWidth? st.getBoundingClientRect().width/st.offsetWidth : 1;
     var tx=((x0+x1)/2-(E.left+E.width/2))/S, ty=((y0+y1)/2-(E.top+E.height/2))/S;
     for(var a=el.parentElement;a&&a!==sl.parentElement;a=a.parentElement){ undo.push([a,a.style.overflow,a.style.zIndex]); a.style.overflow='visible'; if(a!==sl) a.style.zIndex='50'; }
@@ -39,7 +39,7 @@ tail = tail.rstrip() + """
   }
   document.addEventListener('click',function(e){
     if(cur){ e.preventDefault(); e.stopPropagation(); close(); return; }
-    if(!ok(e.target)) return; var el=e.target.closest('.ic>div')||e.target.closest(SEL); if(!el||!ok(el)) return;
+    if(!ok(e.target)) return; var el=e.target.closest('.ic>div')||e.target.closest(SEL); if(!el||!ok(el)) return; if(el.matches('li')){ if(el.closest('[data-stepper]')) return; el=el.closest('.box,.note,.kp')||el; }
     if(String(getSelection())) return; open(el);
   },true);
   addEventListener('keydown',function(e){ if(cur){ close(); if(e.key==='Escape'){e.stopPropagation();} } },true);
@@ -57,13 +57,16 @@ tail = tail.rstrip() + """
   function reset(sl){ sl.querySelectorAll('[data-af]').forEach(function(e){ e.style.removeProperty('font-size'); e.removeAttribute('data-af'); }); }
   function fitSlide(sl){
     reset(sl); var T=texts(sl); if(!T.length) return 1;
+    var G=T.map(function(){return 1});
+    [].forEach.call(sl.querySelectorAll(BLK),function(b){ var o=getComputedStyle(b).overflowY; if(o==='auto'||o==='scroll'||b.scrollHeight-b.clientHeight<=2) return;
+      var idx=[]; T.forEach(function(e,i){ if(b.contains(e)) idx.push(i); }); var k=1;
+      while(k>0.72&&b.scrollHeight-b.clientHeight>2){ k-=0.03; idx.forEach(function(i){ G[i]=k; T[i].style.setProperty('font-size',(base.get(T[i])*k).toFixed(2)+'px','important'); T[i].setAttribute('data-af',''); }); } });
     var watch=[sl], seen=new Set([sl]);
     T.forEach(function(e){ for(var a=e;a&&a!==sl;a=a.parentElement){ if(seen.has(a)) break; seen.add(a); watch.push(a); } });
     watch=watch.filter(function(a){return a.clientHeight>0}).map(function(a){ return [a, Math.max(0,a.scrollHeight-a.clientHeight)+1, Math.max(0,a.scrollWidth-a.clientWidth)+1]; });
     var media=[].map.call(sl.querySelectorAll('img,iframe,figure,video'),function(m){ return [m,m.offsetHeight,m.offsetWidth]; }).filter(function(m){return m[1]>0});
     function bad(){ for(var i=0;i<watch.length;i++){ var w=watch[i]; if(w[0].scrollHeight-w[0].clientHeight>w[1]||w[0].scrollWidth-w[0].clientWidth>w[2]) return true; }
       for(i=0;i<media.length;i++){ var m=media[i]; if(m[0].offsetHeight<m[1]*0.93||m[0].offsetWidth<m[2]*0.93) return true; } return false; }
-    var G=T.map(function(){return 1});
     function apply(){ T.forEach(function(e,i){ e.style.setProperty('font-size',(base.get(e)*G[i]).toFixed(2)+'px','important'); e.setAttribute('data-af',''); }); }
     function search(idx,from,cap){ var lo=1, hi=cap, keep=idx.map(function(i){return G[i]});
       function set(k){ idx.forEach(function(i,j){ G[i]=keep[j]*k; }); apply(); }
@@ -79,6 +82,8 @@ tail = tail.rstrip() + """
   if(document.fonts&&document.fonts.addEventListener) document.fonts.addEventListener('loadingdone',function(){later(60,true)});
   document.addEventListener('load',function(e){ if(e.target&&e.target.tagName==='IMG'&&e.target.closest('section.slide.on')) later(80,true); },true);
   window.__autofit=fitSlide;
+  function clip(){ var sl=document.querySelector('section.slide.on'); if(!sl) return; [].forEach.call(sl.querySelectorAll('.embed aside .prompt'),function(p){ if(!p.classList.contains('zoomed')) p.classList.toggle('clip',p.scrollHeight-p.clientHeight>8); }); }
+  addEventListener('hashchange',function(){setTimeout(clip,500)}); addEventListener('load',function(){setTimeout(clip,900)}); addEventListener('resize',function(){setTimeout(clip,400)});
   (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){ later(200); });
   addEventListener('hashchange',function(){later(40)}); addEventListener('resize',function(){later(200)});
   document.addEventListener('click',function(){later(140)}); document.addEventListener('keyup',function(){later(140)});
@@ -110,7 +115,8 @@ section[data-title='App 指令六要素'] .prompt{font-size:21.5px!important;lin
 .labshot{margin:0;min-height:0;border-radius:14px;overflow:hidden;background:#0b0b0d;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--line)}
 .labshot img{max-width:100%;max-height:100%;object-fit:contain;display:block}
 /* 點一下放大 */
-.slide :is(.box,.note,.prompt,table,.gal>*,.vs>*,.five>*,.dev>*,.stair>*,.kp,figure,img:not(.q)){cursor:zoom-in;transition:transform .22s ease,box-shadow .22s ease}
+.slide li.zoomed,.slide .learn>.zoomed,.slide .meta>.zoomed{background:var(--paper);padding:10px 16px}
+.slide :is(.box,.note,.prompt,table,.gal>*,.vs>*,.five>*,.dev>*,.stair>*,.kp,figure,img:not(.q),ol.ol>li,.learn>*){cursor:zoom-in;transition:transform .22s ease,box-shadow .22s ease}
 .slide a :is(.box,.note,img),.slide a img,.slide label *{cursor:pointer}
 .slide .zoomed{position:relative;z-index:900!important;cursor:zoom-out!important;box-shadow:0 0 0 300vmax rgba(27,26,24,.62),0 18px 50px rgba(0,0,0,.35)!important;border-radius:14px}
 .slide img.zoomed{background:#fff}
@@ -122,6 +128,8 @@ section[data-title='App 指令六要素'] .prompt{font-size:21.5px!important;lin
 .embed{grid-template-rows:minmax(0,1fr);min-height:0}
 .embed aside{justify-content:space-between;min-height:0;overflow:hidden}
 .embed aside .prompt{flex:1 1 0;min-height:0;max-height:none;overflow:auto}
+.embed aside .prompt.zoomed{flex:none;overflow:visible;width:min(640px,50vw);height:max-content;align-self:flex-end}
+.embed aside .prompt.clip:not(.zoomed)::after{content:'點一下看完整指令';position:sticky;bottom:-14px;display:block;margin:8px -16px -14px;padding:7px 0;text-align:center;font:800 13px var(--f-display);letter-spacing:.08em;color:var(--ink);background:linear-gradient(transparent,var(--code) 35%)}
 .qrbtn{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center;background:var(--paper);border:1.5px solid var(--ink);border-radius:10px;padding:10px;text-decoration:none;color:var(--ink);font-weight:900;font-size:16px;line-height:1.4}
 .qrbtn:hover{background:var(--soft)}
 .qrbtn img{width:84px;height:84px;display:block;background:#fff;border-radius:4px}
@@ -564,7 +572,7 @@ S.append(slide("App 指令六要素", "mag", "第三段　路線 A　下指令",
       <div class="bad" style="font-size:17px"><b>不夠清楚</b>　「幫我做一個教自閉症小孩的遊戲。」<br>→ AI 會做出有計時、有扣分、很花俏的遊戲。</div>
 ''' + note("blue", "不知道怎麼寫", "最後加一句：「開始做之前，先問我 5 個你需要知道的問題。」") + '''
     </div>
-''' + prompt("公版指令・六要素，把（　）填好再貼", "請用 Canvas 做一個平板上玩的教學小遊戲網頁「（遊戲名稱）」。①使用者：（年齡、能力）的兒童，由老師（一對一／小組）陪著玩。②目標：（要練的一件事）。③題目：（列出 5–8 個題目），圖片用我上傳的圖，不要用表情符號。④分三關，每關 5 題：第 1 關（最簡單的做法）；第 2 關（只改一個旋鈕）；第 3 關（再改一個旋鈕）。⑤答對：星星加一句「答對了」；答錯：不扣分，錯的選項變淡，可以再選；有「再聽一次」和「給我提示」按鈕。⑥外觀：米白底、大圖大按鈕、不閃爍、不計時、可以關聲音、每關有「完成了」畫面。⑦老師設定：右上角可以調每關幾題、選項數量、答錯幾次後亮出答案；幾乎全對時自動進下一關。繁體中文。") + '''
+''' + prompt("公版指令・六要素，把（　）填好再貼", "請用 Canvas 做一個平板上玩的教學小遊戲網頁「（遊戲名稱）」。①使用者：（年齡、能力）的兒童，由老師（一對一／小組）陪著玩。②目標：（要練的一件事）。③題目：（列出 5–8 個題目），圖片用我上傳的圖，不要用表情符號。④分三關，每關 5 題：第 1 關（最簡單的做法）；第 2 關（只改一個旋鈕）；第 3 關（再改一個旋鈕）。⑤答對：星星加一句「答對了」；答錯：不扣分，錯的選項變淡，可以再選；有「再聽一次」和「給我提示」按鈕。⑥外觀：米白底、大圖大按鈕、不閃爍、不計時、可以關聲音、每關有「完成了」畫面；右上角加「老師設定」，可以調每關幾題、選項數量、答錯幾次後亮出答案；幾乎全對時自動進下一關。繁體中文。") + '''
   </div>'''))
 
 S.append(stepper("amber", "第三段　路線 A　實作：Gemini Canvas", "路線 A 實作：Gemini Canvas 六個步驟", "Gemini Canvas：貼上指令，兩分鐘做出 App", [
@@ -700,7 +708,7 @@ S.append(slide("一張大圖出好幾格：五張成品", "amber", "第三段　
     <figure><img src="img/gem/plant.jpg" alt="小熊種花四格故事"><figcaption><b>故事順序卡</b>放種子、澆水、發芽、開花</figcaption></figure>
     <figure><img src="img/gem/wash.jpg" alt="洗手四步驟分格圖"><figcaption><b>生活流程卡</b>弄濕、搓泡泡、沖乾淨、擦乾</figcaption></figure>
     <figure><img src="img/gem/park.jpg" alt="公園情境圖"><figcaption><b>情境圖</b>五個角色各做一件事，看圖說話</figcaption></figure>
-    <div class="gnote">''' + note("amber", "為什麼一次生一整張", "一格一格分開生，角色每次都會長得不太一樣。<b>同一張圖裡的六格，天生就是同一隻。</b>") +
+    <div class="gnote">''' + note("amber", "為什麼一次生一整張", "一格一格分開生，角色每次都會長得不太一樣。<b>同一張圖裡的每一格，天生就是同一隻。</b>") +
 note("blue", "切圖不用修圖軟體", "後面的「圖卡工坊」會自動照格子切。手機相簿的裁切也可以。") + "</div>\n  </div>"))
 
 S.append(slide("五種圖卡，五種教案設計", "amber", "第三段　升級　教案設計", "五種圖卡對上語言目標：每一種都有三關，也都能印出來變回手作",
@@ -963,7 +971,7 @@ ag = [("mag", "開場", "三個常見的卡關、你們帶過的活動", "8′",
       ("blue", "活動分析", "拆步驟、看需求｜體驗站①＋影片練習①＋實作①", "25′", "活動分析是什麼"),
       ("mag", "活動分級", "能力階梯、八個旋鈕、三個級別＋影片練習②＋實作②", "25′", "活動分級是什麼"),
       ("green", "體驗站②", "玩五個示範 App，看三關怎麼對上三個級別", "10′", "體驗站②：五個示範 App，每個都是三關"),
-      ("mag", "路線 A、B＋Gemini 生圖", "六要素指令、Canvas；Gemini 生圖做圖卡；老師實測：繪本、PDF、PPT", "20′", "路線 A 先玩一下：示範 App「毛毛蟲吃水果」"),
+      ("mag", "路線 A、B＋Gemini 生圖", "六要素指令、Canvas；Gemini 生圖做圖卡；老師實測：繪本、PDF、PPT", "20′", "兩條路線：AI 做專屬 App、改別人做好的"),
       ("green", "實作③　手作教案變 App", "兩人一組做出來、交換試玩、分享連結", "25′", "實作③：把一個手作教案變成 App"),
       ("sky", "收尾", "檢查清單、提示詞庫、設計單、更多教案", "7′", "帶到協會之前的檢查清單")]
 links = "".join(f'<a href="#s{idx(t)}"><span class="no" style="--c:var(--{c})">{i}</span><span><strong>{a}</strong><small>{b}</small></span><em>{m}</em></a>'
